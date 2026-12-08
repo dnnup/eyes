@@ -115,6 +115,11 @@ details.off{opacity:.4;pointer-events:none}
 [data-tabh]{display:none!important}#tabE{color:#888;text-align:center;margin:30px 0;font-size:15px}
 #prBan{display:none;background:#3a2a00;border:1px solid #c90;border-radius:12px;padding:8px 10px;margin:0 0 6px}#prBan b{display:block;font-size:15px;color:#fc6}#prBan small{display:block;color:#dca;margin:2px 0 6px}#prBan .row button{padding:9px 0}
 .prC{background:#1b1b1b;border-radius:14px;padding:10px 12px;margin-top:10px}.prC b{font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prC small{color:#999;display:block;margin:2px 0 8px}.prC .row{margin-top:6px}.prC .row button{padding:9px 2px;font-size:14px}
+
+#scBar{display:flex;gap:6px;margin:0 0 6px;align-items:center}#scBar button{flex:1;padding:7px 2px;font-size:13px;border-radius:10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}#scBar #scCfg{flex:0 0 38px}
+#scDlg{display:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(420px,94vw);z-index:20;background:#1c1c22;border:1px solid #555;border-radius:14px;padding:12px;box-shadow:0 8px 30px #000}
+#scDlg select{width:100%;padding:9px;margin:4px 0;background:#111;color:#eee;border:1px solid #444;border-radius:8px;font-size:15px}
+#fjZ,#fjG{position:absolute;top:-9px;width:30px;height:30px;border-radius:50%;background:#1c1c22;border:1px solid #555;color:#ddd;font-size:15px;padding:0;display:flex;align-items:center;justify-content:center;z-index:2;touch-action:none}#fjZ{right:-9px}#fjG{right:26px;cursor:move}#fj.min #fjZ,#fj.min #fjG{display:none}
 </style></head><body>
 <h1>Sharingan <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
@@ -219,10 +224,11 @@ details.off{opacity:.4;pointer-events:none}
 <div class="lab">Movimientos</div><div class="row" id="agM"><button data-b="0">Lados</button><button data-b="1">Arriba / abajo</button><button data-b="2">Diagonal</button></div>
 <div class="row" id="agM2"><button data-b="3">Bizcos</button><button data-b="4">Separados</button><button data-b="5">Al centro</button></div>
 <div class="row" id="agM3"><button data-b="6">Vistazo</button><button data-b="7">Nervioso</button></div>
+<small class="hint">Cada bot&oacute;n prendido es un tipo de movimiento que puede salir al azar (solo con &laquo;Los ojos miran solos&raquo; encendido). <b>Vistazo</b>: mira r&aacute;pido a un lado y regresa al centro en menos de un segundo. <b>Nervioso</b>: hace de 4 a 7 movimientos chiquitos y r&aacute;pidos seguidos y vuelve al centro. No tienes que hacer nada m&aacute;s; el joystick de la p&aacute;gina solo muestra a d&oacute;nde est&aacute;n mirando.</small>
 <div class="sld"><div class="sh"><span>Espera m&iacute;nima</span><output id="vAgMn"></output></div><input type="range" id="agMn" min="2" max="100"><div class="ends"><span>0.2 s</span><span>10 s</span></div></div>
 <div class="sld"><div class="sh"><span>Espera m&aacute;xima</span><output id="vAgMx"></output></div><input type="range" id="agMx" min="2" max="100"><div class="ends"><span>0.2 s</span><span>10 s</span></div></div>
 <div class="sld"><div class="sh"><span>Qu&eacute; tan lejos mira</span><output id="vAgAm"></output></div><input type="range" id="agAm" min="10" max="100"><div class="ends"><span>poco</span><span>al borde</span></div></div>
-<small class="hint">Tambi&eacute;n puedes meter hasta 8 presets en la mirada autom&aacute;tica: en la pesta&ntilde;a Presets, bot&oacute;n &laquo;Auto&raquo;.</small>
+<small class="hint">Tambi&eacute;n entran tus presets marcados con &laquo;Auto&raquo; (pesta&ntilde;a Presets), hasta 8 a la vez: para cambiar uno, apaga el &laquo;Auto&raquo; de uno y prende el de otro. Mientras creas o editas un preset, la mirada y el parpadeo autom&aacute;ticos se pausan.</small>
 <div class="lab">Velocidad del movimiento</div><div class="row" id="agSp"><button data-v="0">Lenta</button><button data-v="1">Normal</button><button data-v="2">R&aacute;pida</button><button data-v="3">Instant&aacute;nea</button></div>
 <small class="hint">Elige los movimientos que quieras: los ojos cambian al azar entre ellos, esperando entre la espera m&iacute;nima y la m&aacute;xima. Si mueves el joystick se pausa 4 s y luego sigue. Funciona aunque no haya tel&eacute;fono ni tablet conectados. Se guarda solo.</small></details>
 <div class="lab">Mirada (el joystick está abajo a la derecha)</div><div class="card" id="ldc">
@@ -282,6 +288,7 @@ details.off{opacity:.4;pointer-events:none}
 <small class="hint" id="prInfo"></small>
 <div id="prL"></div>
 <small class="hint">Un preset guarda todo lo que se ve: modo de cada ojo, dise&ntilde;o, expresi&oacute;n, colores, efectos, p&aacute;rpados, persianas y mirada. &laquo;Ver&raquo; lo muestra 4 segundos y regresa. &laquo;Izq.&raquo; / &laquo;Der.&raquo; lo ponen solo en ese ojo. &laquo;Auto&raquo; lo mete en la mirada autom&aacute;tica (hasta 8).</small></div>
+<div id="scDlg"><b style="display:block;font-size:16px;margin-bottom:6px">Atajos (hasta 5)</b><div id="scSel"></div><small class="hint">Se guardan en este tel&eacute;fono o tablet. Los presets aparecen al final de la lista.</small><div class="row" style="margin-top:8px"><button id="scOk">Listo</button></div></div>
 <div id="tabE" data-tabh="1">En este modo no hay nada que ajustar en esta pesta&ntilde;a.</div>
 <details id="pwD"><summary>Pantalla y energía</summary>
 <div class="sld" id="pBr"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Brillo de las pantallas</span><output id="vBr">100 %</output></div><input type="range" id="briS" min="5" max="100" value="100"><div class="ends"><span>m&aacute;s tenue</span><span>m&aacute;ximo</span></div></div>
@@ -323,7 +330,7 @@ details.off{opacity:.4;pointer-events:none}
 </details>
 
 <div id="dbg" style="font-size:11px;color:#777;text-align:center;margin:16px 0 12px;line-height:1.5"></div></details>
-<div id="fj"><button id="fjM" title="Minimizar">&ndash;</button><div id="pad"><div id="pi"><div id="pk"></div></div></div><div class="pv" id="ldv">0 , 0</div></div><div style="height:150px"></div>
+<div id="fj"><button id="fjM" title="Minimizar">&ndash;</button><button id="fjG" title="Mover (arrastra)">&#10021;</button><button id="fjZ" title="Tama&ntilde;o">&#8645;</button><div id="pad"><div id="pi"><div id="pk"></div></div></div><div class="pv" id="ldv">0 , 0</div></div><div style="height:150px"></div>
 <script>
 (function(){var F=window.fetch.bind(window),act=0,Q=[];function nx(){while(act<2&&Q.length){var j=Q.shift(),o=j.o||{},t=null;if(o.to){var c=new AbortController();t=setTimeout(function(){c.abort();},o.to);o=Object.assign({},o,{signal:c.signal});}act++;(function(j,t){F(j.u,o).then(function(r){clearTimeout(t);act--;nx();j.ok(r);},function(e){clearTimeout(t);act--;nx();j.no(e);});})(j,t);}}window.fetch=function(u,o){return new Promise(function(ok,no){Q.push({u:u,o:o,ok:ok,no:no});nx();});};})();   // como maximo 2 peticiones a la placa a la vez: al abrir la pagina se pedian 6-8 de golpe y cada una ocupa memoria del WiFi
 var eye=2,S=null,drag={l:0,r:0},O={l:0,r:0};
@@ -357,7 +364,7 @@ function tick(now){var dt=(now-tl)/1000;tl=now;if(dt>0.2||dt<0)dt=0.2;
    var tg2=mine?md(PO[e.p]+O[k]/10-PB[e.p],P):e.rb;e.a+=df(e.a,tg2,P)*Math.min(1,dt*10);e.err=0;}
   e.a=md(e.a,P);e.ie=md(e.ie);$('g'+k).style.transform=$('g'+k).dataset.em?'':'rotate('+e.a.toFixed(2)+'deg)';
   if(e.p==5)$('q'+k).style.transform='rotate('+md(e.a+e.ie).toFixed(2)+'deg)';});
- requestAnimationFrame(tick);}
+ setTimeout(function(){requestAnimationFrame(tick);},28);}
 var GLI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:/'+'/www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset="0.12" stop-color="#ffb0b0"/><stop offset="0.4" stop-color="#ff1e1e"/><stop offset="1" stop-color="#100000"/></radialGradient></defs><rect width="100" height="100" fill="#000"/><circle cx="50" cy="50" r="48" fill="url(#g)"/><path d="M50 6V94M6 50H94" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/></svg>');
 var RGI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:/'+'/www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="48" fill="#2fffe2"/><circle cx="50" cy="50" r="36" fill="#ff2d78"/><circle cx="50" cy="50" r="25" fill="#2fffe2"/><circle cx="50" cy="50" r="14" fill="#ff2d78"/><circle cx="50" cy="50" r="6" fill="#2fffe2"/></svg>');
 $('rgT').src=RGI;
@@ -785,7 +792,7 @@ $('kcR').onclick=function(){kcT0=0;req('/lid?eye='+eye+'&kcr=1');};
 $('mrB').onclick=function(){if(!S||!S.ld)return;var d=S.ld,mi=(eye==2)?(d.mr0&&d.mr1):(eye==1?d.mr1:d.mr0),v=mi?0:1;if(eye!=1)d.mr0=v;if(eye!=0)d.mr1=v;ldT0=Date.now();ldPaint();req('/lid?mi'+(eye==2?'b':eye)+'='+v);};
 function kNudge(d){var v=Math.max(-1800,Math.min(1800,(+$('ldK').value)+d));ldApply('K',v);ldFill();}
 $('kM').onclick=function(){kNudge(-1);};$('kP').onclick=function(){kNudge(1);};
-document.querySelectorAll('#lds .rz,#lds2 .rz,#lds3 .rz,#lds4 .rz,#lds5 .rz').forEach(function(b){b.onclick=function(){ldApplyL(b.dataset.k,LD[b.dataset.k].d);ldFill();};});
+document.querySelectorAll('#lds .rz,#lds2 .rz,#lds3 .rz,#lds4 .rz,#lds5 .rz').forEach(function(b){if(!b.dataset.k||!LD[b.dataset.k])return;b.onclick=function(){ldApplyL(b.dataset.k,LD[b.dataset.k].d);ldFill();};});
 $('sepRz').onclick=function(){ldSet('sep',0);ldFill();};$('irRz').onclick=function(){ipSet(0,0);};
 q('sg').forEach(function(b){b.onclick=function(){eye=+b.dataset.e;ldT0=0;paint();};});
 $('ldCl').onclick=function(){if(!S||!S.ld)return;var cs=(eye==2)?[S.ld.c0,S.ld.c1]:[eye==0?S.ld.c0:S.ld.c1],v=cs.every(function(x){return x;})?0:1;if(eye!=1)S.ld.c0=v;if(eye!=0)S.ld.c1=v;ldPaint();req('/lid?eye='+eye+'&cl='+v);};
@@ -798,10 +805,10 @@ var sclTm=0;$('sclC').oninput=function(){var c=parseInt(this.value.slice(1),16);
 $('bkB').onclick=function(){req('/lid?eye='+eye+'&bk=1');};$('bkA').onclick=function(){if(!S||!S.ld||!S.bl)return;var v=(S.ld.ab||S.bl.a)?0:1;S.ld.ab=v;S.bl.a=v;ldT0=Date.now();ldPaint();req('/lid?ab='+v+'&qa='+v);};
 $('ldC').onclick=function(){lkSet(0,0);sel().forEach(function(o){o.lx=0;o.ly=0;});req('/lid?eye='+eye+'&x=0&y=0');};
 function poll(){if(busy||sending||pend||document.hidden)return;busy=true;
- get('/s').then(function(r){return r.json();}).then(function(j){S=j;if(S.l.p==7&&S.l.ns)S.l.p=S.l.ns==4?14:(S.l.ns==3?13:(S.l.ns==2?12:11));if(S.r.p==7&&S.r.ns)S.r.p=S.r.ns==4?14:(S.r.ns==3?13:(S.r.ns==2?12:11));link(true);paint();}).catch(function(){link(false);}).then(function(){busy=false;});}
+ get('/s').then(function(r){return r.text();}).then(function(t){var j=JSON.parse(t),k=t.replace(/"(up|fh|mh|lm|tp|fps|tt)":-?[0-9]+,?/g,''),same=!!(S&&k===poll.k&&Date.now()>(poll.f||0));poll.k=k;S=j;if(S.l.p==7&&S.l.ns)S.l.p=S.l.ns==4?14:(S.l.ns==3?13:(S.l.ns==2?12:11));if(S.r.p==7&&S.r.ns)S.r.p=S.r.ns==4?14:(S.r.ns==3?13:(S.r.ns==2?12:11));if(same){link(true);if(S.tp!==undefined)$('hs').textContent=Math.round(S.tp/10)+' \u00b0C \u00b7 '+(S.fps>=10?Math.round(S.fps/10)+' FPS':'quieto')+(S.tt?' \u00b7 enfriando':'');}else{link(true);paint();}}).catch(function(){link(false);}).then(function(){busy=false;});}
 function tryGet(u,n){return get(u).catch(function(e){if(n<=1)throw e;return new Promise(function(r){setTimeout(r,200);}).then(function(){return tryGet(u,n-1);});});}
 var fastUntil=0;
-function req(u){fastUntil=Date.now()+4000;chain=chain.then(function(){return tryGet(u,4);}).catch(function(){}).then(poll);return chain;}
+function req(u){fastUntil=Date.now()+4000;poll.f=Date.now()+4000;chain=chain.then(function(){return tryGet(u,4);}).catch(function(){}).then(poll);return chain;}
 function send(k,v){req('/set?eye='+eye+'&'+k+'='+v);}
 $('el').onclick=function(){eye=0;ldT0=0;paint();};$('er').onclick=function(){eye=1;ldT0=0;paint();};
 var ciT0=0,ciTm={};
@@ -896,9 +903,9 @@ function prDesc(p){function one(m,pt){var t=PRM[m]||'';if(m!=5&&m!=1){var n=prPa
 function prRefreshAll(){try{SF=null;}catch(e){}try{FX=null;}catch(e){}try{GL=null;}catch(e){}try{RE=null;}catch(e){}try{BK=null;bkLoad();}catch(e){}try{AG=null;agLoad();}catch(e){}fastUntil=Date.now()+3000;setTimeout(poll,150);}
 function prCmd(qs,ok,refresh){get('/pr'+(qs?'?'+qs:'')).then(function(r){return r.json();}).then(function(j){PR=j;prPaint();if(j.err)toast(j.err,2500);else if(ok)ok();if(refresh)prRefreshAll();}).catch(function(){toast('La placa no respondi\u00f3',2000);});}
 function prLoad(){prCmd('');}
-function prPaint(){if(!PR)return;var ban=$('prBan');
+function prPaint(){if(!PR)return;if(window.scDraw)scDraw();var ban=$('prBan');
  if(PR.ed!=-1){ban.style.display='block';var nm='';(PR.l||[]).forEach(function(p){if(p[0]==PR.ed)nm=p[1];});$('prBt').textContent=PR.ed==-2?'Creando preset nuevo':'Editando \u00ab'+nm+'\u00bb';}else ban.style.display='none';
- $('prInfo').textContent=PR.ok?((PR.l||[]).length+' presets \u00b7 '+PR.fr+' KB libres (cada uno ocupa unos 4 KB)'):'La memoria de presets no est\u00e1 disponible.';
+ $('prInfo').textContent=PR.ok?((PR.l||[]).length+' presets \u00b7 en la mirada autom\u00e1tica: '+(PR.l||[]).filter(function(p){return p[2];}).length+' de 8 \u00b7 '+PR.fr+' KB libres'):'La memoria de presets no est\u00e1 disponible.';
  var L=(PR.l||[]).slice().sort(function(a,b){return a[1].localeCompare(b[1]);});
  $('prL').innerHTML=L.length?L.map(function(p){var id=p[0];return '<div class="prC"><b>'+prEsc(p[1])+'</b><small>'+prEsc(prDesc(p))+'</small>'+
   '<div class="row"><button data-k="ap" data-i="'+id+'">Aplicar</button><button data-k="l" data-i="'+id+'">Solo Izq.</button><button data-k="r" data-i="'+id+'">Solo Der.</button><button data-k="pv" data-i="'+id+'">Ver</button></div>'+
@@ -921,4 +928,42 @@ $('prBs').onclick=function(){if(!PR)return;var q='sv=1';if(PR.ed==-2){var n=prom
  prCmd(q,function(){toast('Preset guardado',1600);});};
 $('prBc').onclick=function(){if(!PR)return;if(!confirm(PR.ed==-2?'\u00bfCancelar el preset nuevo? Los ojos vuelven a como estaban.':'\u00bfCancelar los cambios? Los ojos vuelven a como estaban antes de editar.'))return;prCmd('cx=1',null,true);};
 prLoad();setInterval(function(){if(!document.hidden&&(!PR||PR.ed!=-1))prLoad();},6000);
+
+(function(){
+ var bar=document.createElement('div');bar.id='scBar';$('mbar').appendChild(bar);
+ function md(v){var b=document.querySelector('#md [data-v="'+v+'"]');if(b)b.click();}
+ function sw(id){var e=$(id);return !!(e&&/\bon\b/.test(e.className));}
+ var A={
+  bk:['Parpadeo',function(){$('bkA').click();},function(){return sw('bkA');}],
+  bk1:['Parpadear',function(){$('bkB').click();}],
+  cen:['Centrar',function(){$('ldC').click();}],
+  cl:['Cerrar ojos',function(){$('ldCl').click();},function(){return !!(S&&S.ld&&(eye==1?S.ld.c1:(eye==0?S.ld.c0:(S.ld.c0&&S.ld.c1))));}],
+  ag:['Mirada auto',function(){$('agOn').click();},function(){return !!(AG&&AG.on);}],
+  scr:['Pantallas',function(){if(S)req('/pw?scr='+(S.so?0:1));},function(){return !!(S&&S.so);}],
+  m4:['Ojo completo',function(){md(4);}],m5:['Emote',function(){md(5);}],m0:['P\u00e1rpados',function(){md(0);}],m1:['Expresi\u00f3n',function(){md(1);}],m2:['Persianas',function(){md(2);}]
+ };
+ var cfg=['bk','cen','ag'];try{var v=JSON.parse(localStorage.getItem('atajos')||'null');if(v&&v.length!==undefined)cfg=v.slice(0,5);}catch(e){}
+ function act(k){if(A[k])return A[k];if(/^p[0-9]+$/.test(k)){var id=+k.slice(1),nm=null;(PR&&PR.l||[]).forEach(function(p){if(p[0]==id)nm=p[1];});return nm===null?null:[nm,function(){prCmd('ap='+id+'&e=2',function(){toast('Preset: '+nm,1200);},true);}];}return null;}
+ function draw(){var h='';cfg.forEach(function(k,i){var a=act(k);if(a)h+='<button data-i="'+i+'">'+prEsc(a[0])+'</button>';});h+='<button id="scCfg" title="Configurar atajos">&#9881;</button>';bar.innerHTML=h;
+  bar.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var a=act(cfg[+b.dataset.i]);if(a){a[1]();setTimeout(state,400);}};});$('scCfg').onclick=open;state();}
+ function state(){bar.querySelectorAll('[data-i]').forEach(function(b){var a=act(cfg[+b.dataset.i]);b.className=(a&&a[2]&&a[2]())?'on':'';});}
+ function open(){var opts=[['','(vac\u00edo)']].concat(Object.keys(A).map(function(k){return [k,A[k][0]];}));(PR&&PR.l||[]).forEach(function(p){opts.push(['p'+p[0],'Preset: '+p[1]]);});
+  var h='';for(var i=0;i<5;i++){h+='<select data-i="'+i+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+((cfg[i]||'')==o[0]?' selected':'')+'>'+prEsc(o[1])+'</option>';}).join('')+'</select>';}
+  $('scSel').innerHTML=h;$('scDlg').style.display='block';}
+ $('scOk').onclick=function(){cfg=[].map.call($('scSel').querySelectorAll('select'),function(s){return s.value;}).filter(function(v){return v;});try{localStorage.setItem('atajos',JSON.stringify(cfg));}catch(e){}$('scDlg').style.display='none';draw();};
+ window.scDraw=draw;draw();setInterval(state,900);
+})();
+(function(){var f=$('fj'),pad=$('pad'),K=[1,1.5,2,2.6],k=0,pos=null;
+ try{k=+localStorage.getItem('fjK')||0;pos=JSON.parse(localStorage.getItem('fjP')||'null');}catch(e){}
+ function size(){var z=K[k]||1;f.style.width=Math.round(108*z)+'px';pad.style.width=pad.style.height=Math.round(94*z)+'px';$('pk').style.width=$('pk').style.height=Math.round(20*z)+'px';$('pk').style.margin=Math.round(-10*z)+'px 0 0 '+Math.round(-10*z)+'px';clamp();}
+ function clamp(){if(!pos)return;var w=f.offsetWidth||108,h=f.offsetHeight||130;pos.x=Math.max(4,Math.min(innerWidth-w-4,pos.x));pos.y=Math.max(4,Math.min(innerHeight-h-4,pos.y));f.style.left=pos.x+'px';f.style.top=pos.y+'px';f.style.right='auto';f.style.bottom='auto';}
+ function save(){try{localStorage.setItem('fjK',k);localStorage.setItem('fjP',JSON.stringify(pos));}catch(e){}}
+ $('fjZ').onclick=function(e){e.preventDefault();e.stopPropagation();k=(k+1)%K.length;size();save();};
+ var g=$('fjG'),dx=0,dy=0,drag=false;
+ g.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();drag=true;try{g.setPointerCapture(e.pointerId);}catch(x){}var r=f.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;});
+ g.addEventListener('pointermove',function(e){if(!drag)return;e.preventDefault();pos={x:e.clientX-dx,y:e.clientY-dy};clamp();});
+ ['pointerup','pointercancel'].forEach(function(ev){g.addEventListener(ev,function(){if(drag){drag=false;save();}});});
+ g.addEventListener('dblclick',function(){pos=null;f.style.left=f.style.top='';f.style.right='8px';f.style.bottom='8px';save();});
+ addEventListener('resize',clamp);size();
+})();
 </script><div id="ldTo" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c1c22;border:1px solid #555;color:#eee;padding:10px 16px;border-radius:12px;z-index:9;font-size:15px"></div></body></html>
