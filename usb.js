@@ -2,11 +2,11 @@
 // Las ordenes de la pagina ("/set?...", "/s", ...) se mandan por el cable en vez de por WiFi.
 //   tablet -> ESP32:  <0x01><id> /ruta?consulta\n
 //   ESP32 -> tablet:  <0x02>R<id> <codigo> <largo> <gz> <tipo>\n  + <largo> bytes
-// En Android se usa WebUSB (serial.js, de Google); en PC, Web Serial de Chrome.
+// En Android se usa WebUSB (directo, sin librerias); en PC, Web Serial de Chrome.
 (function () {
   'use strict';
   var NF = window.fetch.bind(window);
-  var port = null, rd = null, wr = null, enc = new TextEncoder(), dec = new TextDecoder();
+  var enc = new TextEncoder(), dec = new TextDecoder();
   var nid = 0, Q = [], cur = null, buf = new Uint8Array(0), need = -1, hdr = null;
   var USB = window.USB = { on: false, log: [] };
 
@@ -42,7 +42,7 @@
       if (!j.done) { j.done = 1; j.no(new TypeError('El ESP32 no respondio')); }
       pump();
     }, 3000);
-    wr.write(enc.encode('\x01' + j.id + ' ' + j.u + '\n')).catch(lost);
+    T.write(enc.encode('\x01' + j.id + ' ' + j.u + '\n')).catch(function (e) { USB.log.push('envio: ' + e.message); lost(); });
   }
 
   function add(v) {
@@ -75,28 +75,85 @@
     }
   }
 
-  async function readLoop() {
-    try {
-      for (;;) {
-        var r = await rd.read();
-        if (r.done) break;
-        if (r.value && r.value.length) { add(r.value); parse(); }
-      }
-    } catch (e) { }
-    lost();
-  }
-
+  // ---- Conexion: T = { write(bytes), close() } (la misma para WebUSB y Web Serial) ----
+  var T = null, gen = 0;
   function lost() {
-    if (!USB.on && !port) return;
-    USB.on = false;
+    if (!USB.on && !T) return;
+    USB.on = false; gen++;
     var all = (cur ? [cur] : []).concat(Q); cur = null; Q = [];
     all.forEach(function (j) { clearTimeout(j.t); if (!j.done) { j.done = 1; j.no(new TypeError('USB desconectado')); } });
-    var p = port; port = null;
-    try { rd && rd.releaseLock(); } catch (e) { }
-    try { wr && wr.releaseLock(); } catch (e) { }
-    rd = wr = null; buf = new Uint8Array(0); need = -1; hdr = null;
-    if (p) p.close().catch(function () { });
+    var t = T; T = null; buf = new Uint8Array(0); need = -1; hdr = null;
+    if (t) t.close().catch(function () { });
     ui();
+  }
+  function up(t) {
+    T = t; USB.on = true; ui(); pump(); wifiState();
+  }
+  function step(s) { msg(s); }
+  function withTo(p, ms, que) {                                  // si un paso se queda atorado, se avisa cual
+    return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error('se quedo atorado en: ' + que)); }, ms); })]);
+  }
+
+  // Web Serial (PC con Chrome)
+  async function openSerial(p) {
+    step('Abriendo puerto...');
+    await withTo(p.open({ baudRate: 115200 }), 5000, 'abrir puerto');
+    try { await p.setSignals({ dataTerminalReady: true, requestToSend: false }); } catch (e) { }   // sin RTS: el ESP32 no se reinicia
+    var w = p.writable.getWriter(), r = p.readable.getReader(), g = gen + 1;
+    up({
+      write: function (b) { return w.write(b); },
+      close: async function () { try { r.cancel(); } catch (e) { } try { r.releaseLock(); w.releaseLock(); } catch (e) { } await p.close(); }
+    });
+    gen = g;
+    (async function () {
+      try { for (;;) { var x = await r.read(); if (x.done || gen !== g) break; if (x.value && x.value.length) { add(x.value); parse(); } } } catch (e) { }
+      if (gen === g) lost();
+    })();
+  }
+
+  // WebUSB (tablet Android): se habla directo con el USB del ESP32-S3 (interfaz CDC)
+  async function openUsb(d) {
+    step('Abriendo USB...');
+    if (!d.opened) await withTo(d.open(), 5000, 'abrir el dispositivo');
+    step('Configurando...');
+    if (!d.configuration) await withTo(d.selectConfiguration(1), 5000, 'elegir configuracion');
+    var ctrl = -1, data = -1, epIn = 0, epOut = 0, pk = 64;
+    d.configuration.interfaces.forEach(function (it) {
+      var a = it.alternates[0]; if (!a) return;
+      if (a.interfaceClass === 2 && ctrl < 0) ctrl = it.interfaceNumber;
+      if (a.interfaceClass === 10 && data < 0) {
+        data = it.interfaceNumber;
+        a.endpoints.forEach(function (e) { if (e.type === 'bulk') { if (e.direction === 'in') { epIn = e.endpointNumber; pk = e.packetSize || 64; } else epOut = e.endpointNumber; } });
+      }
+    });
+    if (data < 0 || !epIn || !epOut) throw new Error('la placa no tiene puerto serie USB (interfaz CDC)');
+    step('Reclamando interfaz...');
+    if (ctrl >= 0) { try { await withTo(d.claimInterface(ctrl), 5000, 'reclamar control'); } catch (e) { if (!/claimed/i.test(e.message || '')) throw e; } }
+    try { await withTo(d.claimInterface(data), 5000, 'reclamar datos'); } catch (e) { if (!/claimed/i.test(e.message || '')) throw e; }
+    if (ctrl >= 0) {
+      step('Activando puerto...');
+      try {                                                      // velocidad 115200 8N1 y DTR=1, RTS=0 (asi no se reinicia)
+        var lc = new DataView(new ArrayBuffer(7)); lc.setUint32(0, 115200, true); lc.setUint8(4, 0); lc.setUint8(5, 0); lc.setUint8(6, 8);
+        await withTo(d.controlTransferOut({ requestType: 'class', recipient: 'interface', request: 0x20, value: 0, index: ctrl }, lc.buffer), 3000, 'velocidad');
+        await withTo(d.controlTransferOut({ requestType: 'class', recipient: 'interface', request: 0x22, value: 1, index: ctrl }), 3000, 'senales');
+      } catch (e) { USB.log.push('aviso: ' + e.message); }
+    }
+    var g = gen + 1;
+    up({
+      write: function (b) { return d.transferOut(epOut, b); },
+      close: async function () { try { await d.releaseInterface(data); } catch (e) { } try { await d.close(); } catch (e) { } }
+    });
+    gen = g;
+    (async function () {
+      try {
+        while (gen === g) {
+          var r = await d.transferIn(epIn, pk * 8);
+          if (r.status === 'stall') { await d.clearHalt('in', epIn); continue; }
+          if (r.data && r.data.byteLength) { add(new Uint8Array(r.data.buffer, r.data.byteOffset, r.data.byteLength)); parse(); }
+        }
+      } catch (e) { USB.log.push('lectura: ' + e.message); }
+      if (gen === g) lost();
+    })();
   }
 
   // Chrome en tablets abre en "modo escritorio" y dice ser una PC: se revisan varias senales
@@ -115,52 +172,49 @@
     if (navigator.usb && (isAndroid() || !navigator.serial)) return 'usb';
     return navigator.serial ? 'serial' : (navigator.usb ? 'usb' : null);
   }
-  async function api(m) {
-    if (m === 'usb') return (await import('./serial.js')).serial;
-    if (m === 'serial') return navigator.serial;
-    return null;
-  }
-
-  async function open(p) {
-    await p.open({ baudRate: 115200 });
-    try { await p.setSignals({ dataTerminalReady: true, requestToSend: false }); } catch (e) { }   // sin RTS: asi el ESP32 no se reinicia
-    port = p; wr = p.writable.getWriter(); rd = p.readable.getReader();
-    USB.on = true; ui(); readLoop(); pump(); wifiState();
-  }
 
   async function connect(m) {
     m = (typeof m === 'string') ? m : modo();
+    if (USB.on) return;
     try {
-      var S = await api(m);
-      if (!S) { msg('Este navegador no puede usar USB. Abre la pagina en Chrome.'); return; }
-      var p = await S.requestPort({ filters: [{ usbVendorId: 0x303a }] });
-      await open(p);
+      if (m === 'usb') {
+        var d = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x303a }] });
+        await openUsb(d);
+      } else if (m === 'serial') {
+        var p = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+        await openSerial(p);
+      } else { msg('Este navegador no puede usar USB. Abre la pagina en Chrome.'); return; }
       lsSet(m);
     } catch (e) {
-      if (e && e.name === 'NotFoundError') {                     // no aparecio la placa (o se cerro la ventana): se ofrece el otro modo
+      if (e && e.name === 'NotFoundError' && !/atorado/.test(e.message || '')) {   // no aparecio la placa (o se cerro la ventana): se ofrece el otro modo
         var otro = m === 'usb' ? 'serial' : 'usb';
         if ((otro === 'usb' && navigator.usb) || (otro === 'serial' && navigator.serial)) {
           bAlt.dataset.m = otro; bAlt.textContent = otro === 'usb' ? 'Probar modo tablet (WebUSB)' : 'Probar modo PC (Web Serial)';
           bAlt.style.display = '';
           msg('No aparecio la placa. Revisa el cable y toca "' + bAlt.textContent + '".');
-        }
+        } else msg('');
         return;
       }
-      msg('No se pudo conectar: ' + (e && e.message ? e.message : e));
+      var txt = (e && e.name && e.name !== 'Error' ? e.name + ': ' : '') + (e && e.message ? e.message : e);
+      if (/claim|Unable to claim|in use|NetworkError|SecurityError|Access denied/i.test(txt))
+        txt += ' -- Otra app esta usando la placa (por ejemplo "Serial USB Terminal"): cierrala, desconecta y vuelve a conectar el cable.';
+      msg('No se pudo conectar: ' + txt);
+      try { if (d && d.opened) await d.close(); } catch (x) { }
     }
   }
 
   async function auto() {                                        // si ya se dio permiso antes, se conecta solo
-    var ms = ['usb', 'serial'];
-    for (var i = 0; i < ms.length; i++) {
-      if (USB.on) return;
-      if ((ms[i] === 'usb' && !navigator.usb) || (ms[i] === 'serial' && !navigator.serial)) continue;
-      try {
-        var S = await api(ms[i]);
-        var ps = await S.getPorts();
-        if (ps && ps.length) { await open(ps[0]); lsSet(ms[i]); return; }
-      } catch (e) { }
-    }
+    if (USB.on) return;
+    try {
+      if (navigator.usb && modo() === 'usb') {
+        var ds = (await navigator.usb.getDevices()).filter(function (d) { return d.vendorId === 0x303a; });
+        if (ds.length) { await openUsb(ds[0]); lsSet('usb'); return; }
+      }
+      if (navigator.serial && modo() === 'serial') {
+        var ps = await navigator.serial.getPorts();
+        if (ps.length) { await openSerial(ps[0]); lsSet('serial'); }
+      }
+    } catch (e) { msg('No se pudo conectar solo: ' + (e && e.message ? e.message : e) + ' -- toca "Conectar USB".'); }
   }
 
   // ---- Barra de arriba: conectar, estado y WiFi ----
