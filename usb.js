@@ -7,7 +7,7 @@
   'use strict';
   var NF = window.fetch.bind(window);
   var enc = new TextEncoder(), dec = new TextDecoder();
-  var nid = 0, Q = [], cur = null, buf = new Uint8Array(0), need = -1, hdr = null;
+  var nid = 0, Q = [], buf = new Uint8Array(0), need = -1, hdr = null;
   var USB = window.USB = { on: false, log: [] };
 
   function local(u) { u = String(u); return u.charAt(0) === '/' && u.charAt(1) !== '/'; }
@@ -31,14 +31,18 @@
     });
   };
 
+  var FLY = [], MAXF = 3;                                       // hasta 3 ordenes en camino a la vez (el ESP32 las contesta en orden)
   function pump() {
-    if (cur || !USB.on) return;
-    while (Q.length && Q[0].done) Q.shift();
-    if (!Q.length) return;
-    var j = cur = Q.shift();
-    j.id = ++nid;
+    while (USB.on && FLY.length < MAXF) {
+      while (Q.length && Q[0].done) Q.shift();
+      if (!Q.length) return;
+      send(Q.shift());
+    }
+  }
+  function send(j) {
+    j.id = ++nid; FLY.push(j);
     j.t = setTimeout(function () {
-      if (cur === j) cur = null;
+      var i = FLY.indexOf(j); if (i >= 0) FLY.splice(i, 1);
       if (!j.done) { j.done = 1; j.no(new TypeError('El ESP32 no respondio')); }
       pump();
     }, 3000);
@@ -54,10 +58,10 @@
         if (buf.length < need) return;
         var body = buf.slice(0, need); buf = buf.slice(need); need = -1;
         var h = hdr; hdr = null;
-        if (cur && h.id === cur.id) {
-          var j = cur; cur = null; clearTimeout(j.t);
+        for (var k = 0; k < FLY.length; k++) if (FLY[k].id === h.id) {
+          var j = FLY[k]; FLY.splice(k, 1); clearTimeout(j.t);
           if (!j.done) { j.done = 1; j.ok(new Response(body.length ? body : null, { status: h.code, headers: { 'Content-Type': h.type } })); }
-          pump();
+          pump(); break;
         }
         continue;
       }
@@ -80,7 +84,7 @@
   function lost() {
     if (!USB.on && !T) return;
     USB.on = false; gen++;
-    var all = (cur ? [cur] : []).concat(Q); cur = null; Q = [];
+    var all = FLY.concat(Q); FLY = []; Q = [];
     all.forEach(function (j) { clearTimeout(j.t); if (!j.done) { j.done = 1; j.no(new TypeError('USB desconectado')); } });
     var t = T; T = null; buf = new Uint8Array(0); need = -1; hdr = null;
     if (t) t.close().catch(function () { });
