@@ -99,11 +99,25 @@
     ui();
   }
 
-  async function api() {
-    var android = /Android/i.test(navigator.userAgent);
-    if (navigator.serial && !android) return navigator.serial;
-    if (navigator.usb) return (await import('./serial.js')).serial;
-    if (navigator.serial) return navigator.serial;
+  // Chrome en tablets abre en "modo escritorio" y dice ser una PC: se revisan varias senales
+  function isAndroid() {
+    var d = navigator.userAgentData;
+    return /Android/i.test(navigator.userAgent) || !!(d && /android/i.test(d.platform || '')) ||
+      (/Linux/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+  }
+  var MK = 'usbModo';                                            // 'usb' (WebUSB, tablet) o 'serial' (Web Serial, PC): el que funciono la ultima vez
+  function lsGet() { try { return localStorage.getItem(MK); } catch (e) { return null; } }
+  function lsSet(v) { try { localStorage.setItem(MK, v); } catch (e) { } }
+  function modo() {
+    var m = lsGet();
+    if (m === 'usb' && navigator.usb) return 'usb';
+    if (m === 'serial' && navigator.serial) return 'serial';
+    if (navigator.usb && (isAndroid() || !navigator.serial)) return 'usb';
+    return navigator.serial ? 'serial' : (navigator.usb ? 'usb' : null);
+  }
+  async function api(m) {
+    if (m === 'usb') return (await import('./serial.js')).serial;
+    if (m === 'serial') return navigator.serial;
     return null;
   }
 
@@ -114,34 +128,50 @@
     USB.on = true; ui(); readLoop(); pump(); wifiState();
   }
 
-  async function connect() {
+  async function connect(m) {
+    m = (typeof m === 'string') ? m : modo();
     try {
-      var S = await api();
+      var S = await api(m);
       if (!S) { msg('Este navegador no puede usar USB. Abre la pagina en Chrome.'); return; }
       var p = await S.requestPort({ filters: [{ usbVendorId: 0x303a }] });
       await open(p);
+      lsSet(m);
     } catch (e) {
-      if (e && e.name === 'NotFoundError') return;              // se cerro la ventana sin elegir
+      if (e && e.name === 'NotFoundError') {                     // no aparecio la placa (o se cerro la ventana): se ofrece el otro modo
+        var otro = m === 'usb' ? 'serial' : 'usb';
+        if ((otro === 'usb' && navigator.usb) || (otro === 'serial' && navigator.serial)) {
+          bAlt.dataset.m = otro; bAlt.textContent = otro === 'usb' ? 'Probar modo tablet (WebUSB)' : 'Probar modo PC (Web Serial)';
+          bAlt.style.display = '';
+          msg('No aparecio la placa. Revisa el cable y toca "' + bAlt.textContent + '".');
+        }
+        return;
+      }
       msg('No se pudo conectar: ' + (e && e.message ? e.message : e));
     }
   }
 
   async function auto() {                                        // si ya se dio permiso antes, se conecta solo
-    try {
-      var S = await api(); if (!S || USB.on) return;
-      var ps = await S.getPorts();
-      if (ps && ps.length) await open(ps[0]);
-    } catch (e) { }
+    var ms = ['usb', 'serial'];
+    for (var i = 0; i < ms.length; i++) {
+      if (USB.on) return;
+      if ((ms[i] === 'usb' && !navigator.usb) || (ms[i] === 'serial' && !navigator.serial)) continue;
+      try {
+        var S = await api(ms[i]);
+        var ps = await S.getPorts();
+        if (ps && ps.length) { await open(ps[0]); lsSet(ms[i]); return; }
+      } catch (e) { }
+    }
   }
 
   // ---- Barra de arriba: conectar, estado y WiFi ----
-  var bar, bConn, bWifi, tSt, tWf, tMsg;
+  var bar, bConn, bAlt, bWifi, tSt, tWf, tMsg;
   function msg(s) { if (tMsg) { tMsg.textContent = s; tMsg.style.display = s ? '' : 'none'; } }
   function ui() {
     if (!bar) return;
     tSt.textContent = USB.on ? 'Conectado por USB' : 'Sin conexion';
     tSt.style.color = USB.on ? '#5d5' : '#e66';
     bConn.style.display = USB.on ? 'none' : '';
+    if (USB.on) bAlt.style.display = 'none';
     bWifi.style.display = USB.on ? '' : 'none';
     tWf.style.display = USB.on ? '' : 'none';
     if (USB.on) msg('');
@@ -161,7 +191,9 @@
     var bs = 'background:#c0262d;color:#fff;border:0;border-radius:9px;padding:8px 12px;font-size:14px';
     bar = document.createElement('div'); bar.style.cssText = css;
     tSt = document.createElement('b');
-    bConn = document.createElement('button'); bConn.textContent = 'Conectar USB'; bConn.style.cssText = bs; bConn.onclick = connect;
+    bConn = document.createElement('button'); bConn.textContent = 'Conectar USB'; bConn.style.cssText = bs; bConn.onclick = function () { connect(); };
+    bAlt = document.createElement('button'); bAlt.style.cssText = bs.replace('#c0262d', '#555'); bAlt.style.display = 'none';
+    bAlt.onclick = function () { connect(bAlt.dataset.m); };
     tWf = document.createElement('span'); tWf.style.cssText = 'color:#aaa;margin-left:auto';
     bWifi = document.createElement('button'); bWifi.textContent = 'Encender WiFi'; bWifi.style.cssText = bs.replace('#c0262d', '#2d5fc0');
     bWifi.onclick = function () {
@@ -169,7 +201,7 @@
       window.fetch('/pw?wf=1').then(function () { tWf.textContent = 'Encendiendo WiFi...'; setTimeout(wifiState, 2500); }).catch(function () { });
     };
     tMsg = document.createElement('div'); tMsg.style.cssText = 'flex-basis:100%;color:#fb4;display:none';
-    bar.appendChild(tSt); bar.appendChild(bConn); bar.appendChild(tWf); bar.appendChild(bWifi); bar.appendChild(tMsg);
+    bar.appendChild(tSt); bar.appendChild(bConn); bar.appendChild(bAlt); bar.appendChild(tWf); bar.appendChild(bWifi); bar.appendChild(tMsg);
     document.body.insertBefore(bar, document.body.firstChild);
     if (!navigator.usb && !navigator.serial) msg('Este navegador no puede usar USB. Abre la pagina en Chrome.');
     ui();
