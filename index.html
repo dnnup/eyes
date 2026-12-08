@@ -1,0 +1,830 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Sharingan</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111"><script src="usb.js"></script>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font-family:sans-serif;background:#111;color:#eee;margin:0 auto;padding:14px;max-width:480px}
+h1{font-size:20px;margin:2px 0 10px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3a3;display:inline-block}.dot.bad{background:#d33}
+h1 small{font-size:12px;color:#d66;font-weight:normal}
+#hs{margin-left:auto;font-size:12px;color:#ccc;background:#1c1c22;border:1px solid #333;border-radius:10px;padding:3px 9px;font-weight:400;white-space:nowrap}#hs:empty{display:none}
+.lab{margin:10px 0 5px;font-size:12px;color:#f77;letter-spacing:1px;text-transform:uppercase}
+.row{display:flex;gap:8px}
+#mbar{position:sticky;top:0;z-index:6;background:#111;margin:0 -14px;padding:6px 14px 2px;box-shadow:0 6px 8px #111}#mbar .seg{margin-bottom:6px}#mbar .hint{margin:2px 0 4px}#md{flex-wrap:wrap;margin-bottom:6px}#md button{padding:10px 2px;font-size:14px;min-width:0}#md button.sub{border-color:#c00}
+#md button[data-v="4"],#md button[data-v="5"]{flex:1 1 40%}#md .brk{flex:0 0 100%;height:0;margin:-8px 0 0}
+.bcv{display:flex;justify-content:center;gap:14px;margin:6px 0 10px}.bcv div{text-align:center}.bcv canvas{display:block;border-radius:12px;background:#2a2a30;outline:2px solid transparent}.bcv small{color:#999;font-size:12px}
+.rg{position:relative}.gh{position:absolute;top:50%;width:4px;height:24px;margin:-12px 0 0 -2px;background:#ff9d00;border-radius:2px;pointer-events:none}.gsw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #666;vertical-align:middle;margin-left:4px}
+.mxc{display:flex;justify-content:space-between;align-items:center;background:#1c1c1e;border-radius:14px;padding:10px 12px;margin:6px 0}.mxc b{display:block;font-size:15px}.mxc span{font-size:12px;color:#999}.mxc button{padding:8px 0;width:96px;flex:0 0 96px}.mxc>div{flex:1}
+button{flex:1;padding:10px 4px;font-size:15px;border:2px solid #444;border-radius:12px;background:#222;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+button.on{background:#c00;border-color:#f55;font-weight:bold}
+button:active{filter:brightness(1.4)}
+button small{font-size:11px;font-weight:normal;color:#aaa}
+button.on small{color:#fcc}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lab.lr{display:flex;align-items:center;gap:6px}.lab.lr svg{width:14px;height:14px}
+.swc{margin-top:0;padding:4px 14px}
+.swr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px}
+.swr+.swr{border-top:1px solid #2a2a2a}
+button.sw{flex:none;width:46px;height:28px;padding:0;border:0;border-radius:16px;background:#444;position:relative;transition:background .2s}
+button.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px #0008}
+button.sw.on{background:#c00}
+button.sw.on::after{left:21px}
+#pad{position:relative;width:min(100%,230px);height:230px;margin:0 auto;background:#111 linear-gradient(#333,#333) center/1px 100% no-repeat;border:2px solid #444;border-radius:16px;touch-action:none}
+#pad::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#333}
+#pi{position:absolute;left:17px;right:17px;top:17px;bottom:17px}
+.nsh{flex:1;height:46px;padding:0;border-radius:10px}.nsh svg{width:30px;height:30px}.nsh.on{border-color:#c00;background:#3a1515}
+.skp{flex:none;width:calc(20% - 7px);height:34px;padding:0;border-radius:10px;border:2px solid #555}
+#ipad{position:relative;width:min(100%,180px);height:180px;margin:8px auto 0;background:#111;border:2px solid #444;border-radius:16px;touch-action:none}
+#ipad::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#333}
+#ipad::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#333}
+#ii{position:absolute;left:17px;right:17px;top:17px;bottom:17px}
+#ik{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#c00;border:2px solid #f55;left:50%;top:50%;pointer-events:none;box-shadow:0 2px 6px #000a}
+#pk{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#c00;border:2px solid #f55;left:50%;top:50%;pointer-events:none;box-shadow:0 2px 6px #000a}
+input[type=range]{width:55%;accent-color:#c00}
+.card{background:#1b1b1b;border-radius:14px;padding:10px 12px;margin-top:10px}
+.card.off{opacity:.4;pointer-events:none}
+.card.act{outline:2px solid #f55}
+.ct{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ct b{font-size:15px;display:flex;align-items:center;gap:6px}.ct span{font-size:12px;color:#999}
+.ct b svg{width:16px;height:16px;color:#f77;display:none}
+.card.off .ct b svg{display:block;animation:sp 1.6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ad{display:flex;gap:8px;align-items:center}
+.ad button{flex:0 0 58px;padding:12px 0}
+.ad .num{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:20px}
+input[type=number]{width:96px;font-size:22px;text-align:center;background:#111;color:#fff;border:2px solid #444;border-radius:10px;padding:8px 2px;-webkit-user-select:text;user-select:text}
+input[type=range]{width:100%;margin:8px 0 2px;height:44px;-webkit-appearance:none;appearance:none;background:transparent;outline:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#444}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#444}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:#eee;border:4px solid #c00;box-shadow:0 1px 4px #000a}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#eee;border:4px solid #c00;box-shadow:0 1px 4px #000a}
+input[type=range]:active::-webkit-slider-thumb{background:#fff;border-color:#f55}
+input[type=range]:active::-moz-range-thumb{background:#fff;border-color:#f55}
+.seg{display:flex;background:#111;border-radius:12px;padding:3px;gap:3px;margin-bottom:10px}
+.seg button{flex-direction:row;gap:6px;padding:9px 2px;font-size:14px;border:0;background:transparent;border-radius:9px;color:#aaa}
+.seg button svg{width:20px;height:20px}
+.seg button.on{background:#c00;color:#fff;font-weight:normal}
+.pv{text-align:center;font-size:12px;color:#777;margin-top:6px}
+.acts{display:flex;gap:8px;margin-top:6px}
+.acts button{padding:12px 2px 9px;font-size:13px;gap:5px;border-radius:14px}
+.acts button svg{width:26px;height:26px}
+#ldCl .io{display:none}#ldCl.on .io{display:block}#ldCl.on .ic{display:none}
+.sld{padding:6px 0 4px}.sld+.sld{border-top:1px solid #2a2a2a}
+.sh{display:flex;align-items:center;gap:8px;font-size:15px}.sh span{flex:1}
+.sh svg{width:20px;height:20px;color:#888}
+.sh output{color:#f77;font-size:14px;text-align:right}
+.rz{flex:none;width:38px;height:32px;padding:0;font-size:18px;border-radius:9px;border-width:1px}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:#777;margin-top:-2px}
+.hint{color:#888;font-size:12px;display:block;margin:6px 0}
+.joy{display:flex;align-items:center;gap:6px;color:#888}
+.joy input{flex:1;width:auto}
+.sm button{padding:11px 2px;font-size:15px}
+.eyec{flex:1;min-width:0;background:#1b1b1b;border-radius:16px;padding:8px;border:2px solid transparent;display:flex;align-items:center;gap:8px;text-align:left}
+.eyec.sel{border-color:#f55}
+.eyec b{display:block;font-size:10px;color:#f77;letter-spacing:1px;text-transform:uppercase;font-weight:normal}
+.eyec span{font-size:14px;display:block;line-height:1.25}.eyec small{font-size:11px;color:#999}
+.eyec .tx{min-width:0;flex:1}
+.ring{width:74px;flex:none;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000}
+.ring{position:relative}
+.ring img{width:100%;height:100%;display:block}
+.ring .ov{position:absolute;left:0;top:0;display:none}
+button.lk{width:100%;flex:none;margin-top:6px;padding:8px;font-size:13px;flex-direction:row;gap:8px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.grid button:disabled{opacity:.28;filter:grayscale(1)}
+.grid button{padding:4px 1px 3px;font-size:9px;gap:3px;border-radius:10px;border-width:2px;min-width:0}
+.grid button{position:relative}.bg{position:absolute;top:2px;display:none;font:bold 10px/14px sans-serif;font-style:normal;color:#c00;background:#fff;border-radius:7px;min-width:14px;text-align:center}.bl{left:2px}.br{right:2px}
+.grid img{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;background:#000;display:block}
+.grid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+details{background:#1b1b1b;border-radius:14px;margin-top:12px;padding:0 12px}
+summary{padding:13px 0;font-size:15px;color:#ccc;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"\25BE";color:#888}details[open]>summary::after{content:"\25B4"}
+summary::-webkit-details-marker{display:none}
+details .card{background:#222}
+details details{background:#262626}
+#fj{position:fixed;right:8px;bottom:8px;width:108px;z-index:8;background:#111d;border:1px solid #333;border-radius:18px;padding:6px;box-shadow:0 4px 14px #000a}
+#fj #pad{width:94px;height:94px;border-width:1px}
+#fj #pi{left:10px;right:10px;top:10px;bottom:10px}
+#fj #pk{width:20px;height:20px;margin:-10px 0 0 -10px}
+#fj .pv{margin-top:2px}
+#fjM{position:absolute;top:-9px;left:-9px;width:26px;height:26px;min-width:0;padding:0;border-radius:50%;font-size:15px;line-height:1;background:#222;border:1px solid #555;color:#ccc;z-index:1}
+#fj.min{width:auto;padding:0;border-radius:50%;background:none;border:none;box-shadow:none}#fj.min #pad,#fj.min .pv{display:none}#fj.min #fjM{position:static;width:46px;height:46px;font-size:22px;background:#1c1c22d0;border-color:#666}
+details.off{opacity:.4;pointer-events:none}
+#eyeSet details{background:none;padding:0;margin-top:0}#reP>summary,#glP>summary,#rgP>summary,#lds7>summary{display:none}#eyeSet #secSpin{margin-top:10px}#eyeSet.emoM>*:not(#anC):not(summary){display:none!important}#eyeSet #neEd{background:#262626;padding:0 12px;margin-top:10px}
+.cp button{padding:10px 2px;font-size:14px}
+</style></head><body>
+<h1>Sharingan <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
+<div class="row">
+<div class="eyec" id="el"><div class="ring"><img id="gl" alt=""><img id="ql" class="ov" alt=""></div><div class="tx"><b>Izquierdo</b><span id="nl">&nbsp;</span><small id="tl">&nbsp;</small></div></div>
+<div class="eyec" id="er"><div class="ring"><img id="gr" alt=""><img id="qr" class="ov" alt=""></div><div class="tx"><b>Derecho</b><span id="nr">&nbsp;</span><small id="tr">&nbsp;</small></div></div></div>
+<div id="mbar"><div class="seg" id="sgT"><button data-e="2">Ambos</button><button data-e="0">Izq.</button><button data-e="1">Der.</button></div>
+<div class="row" id="md"><button data-v="4">Ojo completo</button><button data-v="5">Emote</button><i class="brk"></i><button data-v="0">Párpados</button><button data-v="1">Expresión</button><button data-v="2">Persianas</button><button data-v="3">Ojos reales</button></div>
+<div id="mixC" style="display:none"></div></div>
+<div id="bkS"><div class="swr"><span>Parpadeo</span><button id="bkA" class="sw"></button></div>
+<details id="bkP"><summary>Ajustes avanzados del parpadeo</summary>
+<div class="acts"><button id="bkB"><span>Parpadear ahora</span></button></div>
+<div id="bkD"><div class="lab">Los dos ojos parpadean</div><div class="row" id="bkM"><button data-v="0">Juntos</button><button data-v="1">Desfasados</button></div>
+<div id="bkO" style="display:none"><div class="sld"><div class="sh"><span>Desfase entre ojos</span><output id="vbkO"></output></div><input type="range" id="bkOs" min="20" max="1000" step="10"><div class="ends"><span>20 ms</span><span>1 s</span></div></div>
+<div class="swr"><span>Primero parpadea el derecho</span><button id="bkR" class="sw"></button></div></div></div>
+<div class="lab">Parpadeo al azar</div>
+<div class="sld"><div class="sh"><span>Tiempo mínimo entre parpadeos</span><output id="vbk0"></output></div><input type="range" id="bkS0" min="5" max="100"></div>
+<div class="sld"><div class="sh"><span>Tiempo máximo entre parpadeos</span><output id="vbk1"></output></div><input type="range" id="bkS1" min="10" max="200"></div>
+<div class="lab">Al cambiar de patrón</div>
+<div class="swr"><span>Parpadear al cambiar</span><button id="bkTa" class="sw"></button></div>
+<div class="swr"><span>Ojo cerrado durante el cambio</span><button id="bkTb" class="sw"></button></div>
+<div class="sld"><div class="sh"><span>Tiempo cerrado (% de la transición)</span><output id="vbk2"></output></div><input type="range" id="bkS2" min="10" max="100" step="5"></div>
+<div class="sld"><div class="sh"><span>Cuánto crece el contorno al abrir</span><output id="vbk3"></output></div><input type="range" id="bkS3" min="0" max="30"></div>
+<div class="sld"><div class="sh"><span>Duración del contorno grande</span><output id="vbk4"></output></div><input type="range" id="bkS4" min="3" max="40"></div>
+<small class="hint" id="bkW"></small>
+<small class="hint">El botón «Parpadeo» enciende o apaga el parpadeo al azar (1 o 2 parpadeos cada vez, con un tiempo entre el mínimo y el máximo). Vale para párpados, expresiones, persianas y ojos reales. «Desfasados»: el segundo ojo parpadea unos instantes después del primero. Las dos opciones de «Al cambiar de patrón» son independientes (una, las dos o ninguna); la segunda mantiene el ojo cerrado esa parte de la transición y al abrirlo agranda el contorno.</small></details></div>
+<div id="secPhG"><div class="lab">Ojo real (foto)</div><div class="grid" id="phG"><button data-p="0"><img decoding="async" data-s="ph/0.jpg" alt=""><span>Humano</span></button><button data-p="1"><img decoding="async" data-s="ph/1.jpg" alt=""><span>Zombi</span></button><button data-p="2"><img decoding="async" data-s="ph/2.jpg" alt=""><span>Alien</span></button><button data-p="3"><img decoding="async" data-s="ph/3.jpg" alt=""><span>B&uacute;ho</span></button></div>
+<small class="hint">Elige el ojo real (la foto es el párpado y el iris se elige en «Diseño»). Funcionan: inclinación, párpado de arriba (hasta 160 %), giro de calibración, posición/separación, tamaño del iris y mirada.</small>
+<div class="lab" id="phLab" style="display:none">Color de piel de la foto</div><div class="row" id="phRow" style="display:none"><input type="color" id="phC" value="#ac7a6a"><button id="phO">Original</button></div>
+</div>
+<div id="secEmo"><div class="lab">Emotes</div><div class="grid" id="emo"><button data-n="0"><img decoding="async" data-s="i/f.svg?v=9" alt=""><span>Fuego</span></button><button data-n="1"><img decoding="async" data-s="i/g.svg?v=9" alt=""><span>Cerrado lágrima</span></button><button data-n="2"><img decoding="async" data-s="i/h.svg?v=9" alt=""><span>Dizzy</span></button><button data-n="3"><img decoding="async" data-s="i/i.svg?v=9" alt=""><span>Ilusionado</span></button><button data-n="4"><img decoding="async" data-s="i/j.svg?v=9" alt=""><span>Llorando 1</span></button><button data-n="5"><img decoding="async" data-s="i/k.svg?v=9" alt=""><span>Llorando 2</span></button><button data-n="6"><img decoding="async" data-s="i/l.svg?v=9" alt=""><span>Llorando 4</span></button><button data-n="7"><img decoding="async" data-s="i/m.svg?v=9" alt=""><span>Lloroso</span></button><button data-n="8"><img decoding="async" data-s="i/n.svg?v=9" alt=""><span>Llorando cerrado</span></button><button data-n="9"><img decoding="async" data-s="i/o.svg?v=9" alt=""><span>Corazón</span></button><button data-n="10"><img decoding="async" data-s="i/p.svg?v=9" alt=""><span>Corazón roto</span></button><button data-n="11"><img decoding="async" data-s="i/q.svg?v=9" alt=""><span>Estrella</span></button></div>
+
+<small class="hint" id="emMsg" style="display:none;color:#f66"></small>
+</div>
+<div id="secPat"><div class="lab">Diseño</div><div class="grid" id="pat">
+<button data-v="8"><img decoding="async" data-s="i/a.svg?v=9" alt=""><span>1 tomoe</span></button><button data-v="9"><img decoding="async" data-s="i/b.svg?v=9" alt=""><span>2 tomoes</span></button><button data-v="0"><img decoding="async" data-s="i/0.svg?v=9" alt=""><span>3 tomoes</span></button>
+<button data-v="1"><img decoding="async" data-s="i/1.svg?v=9" alt=""><span>Itachi</span></button><button data-v="2"><img decoding="async" data-s="i/2.svg?v=9" alt=""><span>Madara</span></button><button data-v="3"><img decoding="async" data-s="i/3.svg?v=9" alt=""><span>Kakashi</span></button>
+<button data-v="6"><img decoding="async" data-s="i/6.svg?v=9" alt=""><span>Sasuke</span></button><button data-v="4"><img decoding="async" data-s="i/4.svg?v=9" alt=""><span>Rinnegan</span></button><button data-v="5"><img decoding="async" data-s="i/5.svg?v=9" alt=""><span>Rinn. Sasuke</span></button>
+<button data-v="10"><img decoding="async" data-s="i/c.svg?v=9" alt=""><span>Negro</span></button><button data-v="7"><img decoding="async" data-s="i/9.svg?v=9" alt=""><span>Byakugan</span></button><button data-v="11"><img decoding="async" data-s="i/d.svg?v=9" alt=""><span>Neutro</span></button><button data-ci="1"><img decoding="async" data-s="i/e.svg?v=9" alt=""><span>Ojo emote</span></button><button data-v="12"><img id="rgT" alt=""><span>Anillos</span></button><button data-v="13"><img id="reT" alt=""><span>Realista</span></button><button data-v="14"><img id="glT" alt=""><span>Glow</span></button></div>
+</div>
+<details id="eyeSet" style="display:none"><summary><span id="eyeSetT">Ajustes del ojo</span></summary>
+<div class="swr" id="rcW" style="display:none"><span>Rinnception</span><button class="sw" id="rcB"></button></div>
+<details id="reP" open style="display:none"><summary>Ojo realista</summary><div id="reB"></div></details>
+<details id="glP" open style="display:none"><summary>Ojo Glow</summary><div id="glB"></div></details>
+<details id="rgP" open style="display:none"><summary>Ojo Anillos</summary>
+<div class="swr"><span>Color 1</span><input type="color" id="rgCa" value="#ff2d78"></div>
+<div class="swr"><span>Color 2</span><input type="color" id="rgCb" value="#2fffe2"></div>
+<div class="swr"><span>Modo arcoíris psicodélico</span><button class="sw" id="rgRbB"></button></div>
+<div class="sld"><div class="sh"><span>Tamaño de los anillos</span><output id="vRgW"></output><button class="rz" id="rgWz" title="Original">&#8634;</button></div><input type="range" id="rgW" min="4" max="24"><div class="ends"><span>finos</span><span>anchos</span></div></div>
+<div class="sld"><div class="sh"><span>Velocidad de los anillos</span></div><div class="row" id="rgSp"><button class="nsh" data-v="0">Lenta</button><button class="nsh" data-v="1">Normal</button><button class="nsh" data-v="2">Rápida</button></div></div>
+<div class="swr"><span>Pausa</span><button class="sw" id="rgPzB"></button></div>
+<small class="hint">Los anillos salen del centro como en el GIF. Con párpados cubren todo el ojo, hasta lo blanco.</small></details>
+<details id="lds7" open style="display:none"><summary>Ojo neutro</summary>
+<div class="sld" id="neCW"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span id="neW">Color del ojo</span><output id="vNe"></output></div>
+<input type="color" id="neC" value="#266eeb" style="width:100%;height:56px;padding:2px;border-radius:12px;border:2px solid #444;background:#222">
+<div class="row skr" style="margin-top:8px;flex-wrap:wrap"><button class="skp nep" data-c="266EEB" style="background:#266EEB"></button><button class="skp nep" data-c="1FA3A3" style="background:#1FA3A3"></button><button class="skp nep" data-c="2EAA4F" style="background:#2EAA4F"></button><button class="skp nep" data-c="E0B020" style="background:#E0B020"></button><button class="skp nep" data-c="E07B20" style="background:#E07B20"></button><button class="skp nep" data-c="8A3FE0" style="background:#8A3FE0"></button><button class="skp nep" data-c="C9CDD2" style="background:#C9CDD2"></button><button class="skp nep" data-c="E02A2A" style="background:#E02A2A"></button></div></div>
+<div class="swr" id="nePW"><span>Pupila</span><button class="sw on" id="neP"></button></div>
+<div class="sld" id="nePcW"><div class="sh"><span>Color de la pupila</span><output id="vNPc"></output><button class="rz" id="nePcr" title="Negro">&#8634;</button></div><input type="color" id="nePc" value="#000000" style="width:100%;height:44px;padding:2px;border-radius:12px;border:2px solid #444;background:#222"></div>
+<div class="sld" id="neShW"><div class="sh"><span>Forma de la pupila</span></div><div class="row" id="neSh"><button class="nsh" data-s="0"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="4"/></svg></button><button class="nsh" data-s="1"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="9" width="18" height="6" rx="3"/></svg></button><button class="nsh" data-s="2"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M12 2c1.6 3 1.6 17 0 20-1.6-3-1.6-17 0-20z"/></svg></button><button class="nsh" data-s="3"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c2 4 2 16 0 20-2-4-2-16 0-20z"/></svg></button><button class="nsh" data-s="4"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div></div>
+<div class="swr" id="neCiW" style="display:none"><span>Círculo del ojo</span><button class="sw on" id="neCi"></button></div><div class="sld" id="neIsW" style="display:none"><div class="sh"><span id="neIsL">Icono de la pupila</span></div><select id="neIs" style="width:100%;padding:10px;border-radius:10px;background:#1c1c22;color:#eee;border:1px solid #333;font-size:16px"><option value="0">Fuego</option><option value="2">Dizzy</option><option value="3">Ilusionado</option><option value="9">Corazón</option><option value="10">Corazón roto</option><option value="11">Estrella</option></select></div>
+<div id="neIcR" style="display:none"><div class="swr"><span>Icono sin contorno</span><button class="sw" id="neIo"></button></div>
+<div class="sld" id="neIkW"><div class="sh"><span>Grosor del contorno del icono</span><output id="vNIk"></output><button class="rz" id="neIkr" title="Original">&#8634;</button></div><input type="range" id="neIk" min="-8" max="8"></div>
+<div class="sh" style="margin-top:6px"><span>Colores del icono</span><button class="rz" id="neIcr" title="Colores originales">&#8634;</button></div><div class="swr"><span id="nik0">Contorno</span><input type="color" id="nic0"></div><div class="swr"><span id="nik1">Relleno</span><input type="color" id="nic1"></div><div class="swr"><span id="nik2">Detalle</span><input type="color" id="nic2"></div><div class="swr"><span id="nik3">Blanco</span><input type="color" id="nic3"></div>
+</div>
+<div class="sld" id="neRW"><div class="sh"><span>Giro de la pupila</span><output id="vNR"></output><button class="rz" id="neRr" title="Restablecer">&#8634;</button></div><input type="range" id="neR" min="0" max="358" step="2"></div>
+<div class="sld" id="neGW"><div class="sh"><span>Degradado</span></div><div class="row" id="neGr"><button class="nsh" data-g="0">Liso</button><button class="nsh" data-g="1">Sharingan</button><button class="nsh" data-g="2">Byakugan</button></div><small class="hint">Byakugan: el mismo degradado del ojo Byakugan, pensado para tonos claros.</small></div>
+<div class="swr" id="neOnW"><span>Contorno del ojo</span><button class="sw" id="neOn"></button></div>
+<div class="sld" id="neOw"><div class="sh"><span>Grosor del contorno</span><output id="vNO"></output><button class="rz" id="neOr" title="Restablecer">&#8634;</button></div><input type="range" id="neO" min="1" max="20"><div class="ends"><span>linea fina</span><span>grueso</span></div></div>
+<div class="swr" id="neOcW"><span>Color del contorno</span><span style="display:flex;gap:10px;align-items:center"><input type="color" id="neOc" value="#0c0c0e" style="width:56px;height:36px;padding:2px;border-radius:10px;border:2px solid #444;background:#222"><button class="rz" id="neOcr" title="Original">&#8634;</button></span></div>
+<div class="sld" id="neSW"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span id="neSL">Tama&ntilde;o de la pupila</span><output id="vNS"></output><button class="rz" id="neSr" title="Restablecer">&#8634;</button></div><input type="range" id="neS" min="30" max="500"><div class="ends"><span>chica</span><span>grande</span></div></div>
+<details id="neEd" style="display:none"><summary>Ajustes de la pupila</summary></details>
+<small class="hint" id="neHT">Cambia el ojo que elijas arriba (izquierdo, derecho o ambos). El color se elige con el selector o con los tonos de abajo. Se guarda solo.</small></details>
+<div id="secSpin"><div class="lab lr">Giro <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg></div>
+<div class="card swc"><div class="swr"><span>Sharingan</span><button id="tn" class="sw"></button></div>
+<div class="swr"><span>Mangekyō / Rinnegan</span><button id="tm" class="sw"></button></div></div>
+<div class="lab">Velocidad de giro</div><div class="row" id="spd"><button data-v="0">Bajo</button><button data-v="1">Medio</button><button data-v="2">Alto</button></div>
+</div>
+<div id="anC" style="display:none"><div class="swr"><span>Animación</span><button class="sw" id="anOn"></button></div>
+<div id="anOpt"><div class="sld"><div class="row" id="neAn" style="flex-wrap:wrap"><button class="nsh" data-a="0" style="display:none">Ninguna</button><button class="nsh" data-a="1">Giro</button><button class="nsh" data-a="2">Pulso</button><button class="nsh" data-a="3">Latido</button><button class="nsh" data-a="5">Vibración</button><button class="nsh" data-a="4" id="anF">Volteo 3D</button><button class="nsh" data-a="6" id="anFi">Fuego</button></div></div>
+<div class="sld" id="neAvW"><div class="sh"><span>Velocidad de la animación</span></div><div class="row" id="neAv"><button class="nsh" data-v="0">Lenta</button><button class="nsh" data-v="1">Normal</button><button class="nsh" data-v="2">Rápida</button></div></div></div>
+</div>
+</details>
+<details id="fxP"><summary>Efecto: rayos</summary><div id="fxB"></div></details>
+
+
+
+<div id="secLid"><div class="lab">Párpados y mirada</div>
+<div class="card swc"><div class="swr"><span>Párpados</span><button id="ldOn" class="sw"></button></div>
+<div class="swr"><span>Brillo en el iris</span><button id="ldH" class="sw"></button></div>
+</div>
+<details id="hlP"><summary>Forma y tamaño del brillo</summary>
+<div class="lab">Forma</div><div class="row" id="hsR"><button data-v="0">Círculo</button><button data-v="1">Suave</button><button data-v="2">Estrella</button><button data-v="3">Destello</button><button data-v="4">Estrella 8</button><button data-v="5">Realista</button></div>
+<div class="sld"><div class="sh"><span>Tamaño del brillo</span><output id="vhz"></output></div><input type="range" id="hzS" min="40" max="140"></div>
+<div class="swr"><span>Segundo brillo pequeño</span><button id="hdS" class="sw"></button></div>
+<div class="lab">Lugar del segundo brillo</div><div class="row" id="hpR"><button data-v="0">Abajo der.</button><button data-v="1">Abajo</button><button data-v="2">Arriba der.</button></div>
+</details>
+
+<details id="sclD"><summary>Color del ojo</summary><div class="row" id="scl"><button data-v="0">Blanco</button><button data-v="1">Oscuro</button><button data-v="2">Negro</button><button data-v="3">Otro</button></div><div class="swr" id="sclW" style="display:none"><span>Color libre del blanco del ojo</span><input type="color" id="sclC" value="#ffffff"></div></details>
+<details id="sfD"><summary>Sombra y venas del blanco</summary><div id="sfB"></div></details>
+<small id="ldNo" class="hint" style="display:none">Activa «Párpados» para usar estos controles.</small>
+<div class="lab">Mirada (el joystick está abajo a la derecha)</div><div class="card" id="ldc">
+<div class="seg" id="sg"><button data-e="2" title="Ambos ojos"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5"/></svg>Ambos</button><button data-e="0" title="Ojo izquierdo"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="currentColor"/><circle cx="16.5" cy="12" r="4.5"/></svg>Izq.</button><button data-e="1" title="Ojo derecho"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5" fill="currentColor"/></svg>Der.</button></div>
+
+<div class="acts"><button id="ldCl"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9c3 4.5 6 6.5 9 6.5s6-2 9-6.5"/><path d="M6 13.4l-1.8 2.6M12 15.5v3.2M18 13.4l1.8 2.6"/></svg><svg class="io" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="ldClT">Cerrar</span><small id="ldClW">ambos</small></button><button id="ldC"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg><span>Centrar</span></button></div>
+<div class="swr" style="margin-top:8px"><span>Modo libre <small class="hint" style="display:inline;margin:0 0 0 4px">sin límites</small></span><button id="cpF" class="sw"></button></div>
+<div id="frA" style="display:none"><div class="row"><button id="cpL">&#9664;</button><button id="cpU">&#9650;</button><button id="cpD">&#9660;</button><button id="cpR">&#9654;</button></div></div></div></div>
+<details id="lds5" open style="display:none"><summary id="l5T">Expresión preset</summary>
+<div id="exW"><div class="sld"><div class="sh"><span>Expresión</span></div><div id="exErr" style="display:none;color:#f66;font-size:13px;margin-bottom:6px"></div><select id="exS" style="width:100%;padding:10px;border-radius:10px;background:#1c1c22;color:#eee;border:1px solid #333;font-size:16px"><option value="0">aburrido</option><option value="1">aburrido1</option><option value="2">alegre abierto</option><option value="3">alegre cerrado</option><option value="4">alegre semi</option><option value="5">alegre semi2</option><option value="6">amaterasu</option><option value="7">amaterasu2</option><option value="8">amaterasu3</option><option value="9">amaterasu4 L</option><option value="10">amaterasu4 R</option><option value="11">amaterasu5</option><option value="12">ansioso</option><option value="13">cansado</option><option value="14">cansado1</option><option value="15">concentrado</option><option value="16">engreido cansado1</option><option value="17">enojado</option><option value="18">esfuerzo extremo2R</option><option value="19">esfuerzo extremoL</option><option value="20">esfuerzo extremoR</option><option value="21">furioso</option><option value="22">guino L</option><option value="23">guino R</option><option value="24">impactado</option><option value="25">maniatico2 L</option><option value="26">maniatico2 R</option><option value="27">maniatico R</option><option value="28">molesto</option><option value="29">muy alegre</option><option value="30">no impresionado</option><option value="31">preocupado</option><option value="32">serio</option><option value="33">serio1</option><option value="34">serio2</option><option value="35">somnoliento1 L</option><option value="36">somnoliento1 R</option><option value="37">somnoliento2</option><option value="38">somnoliento3</option><option value="39">somnoliento4</option><option value="40">somnoliento5</option><option value="41">sorprendido</option><option value="42">sospechoso L</option><option value="43">sospechoso R</option><option value="44">triste</option><option value="45">vacio</option><option value="46">vacio2</option><option value="47">vacio3</option><option value="48">vacio intimidante</option><option value="49">neutral</option><option value="50">cerrado</option><option value="51">cerrado (solo línea de abajo)</option></select></div>
+<small class="hint" id="exMsg"></small></div>
+<small class="hint" id="rtNo" style="display:none">Este emote no gira.</small>
+<div class="sld" id="rtW"><div class="sh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg><span id="rtL">Orientación</span><output id="vR"></output><button class="rz" data-k="R" title="Restablecer">&#8634;</button></div><input type="range" id="ldR" min="-180" max="180"><div class="ends"><span>antihorario</span><span>horario</span></div></div>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/></svg><span id="eszL">Tamaño de la expresión</span><output id="vE"></output><button class="rz" data-k="E" title="Restablecer">&#8634;</button></div><input type="range" id="ldE" min="40" max="160"><div class="ends"><span>pequeño</span><span>grande</span></div></div>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><path d="M5.5 12c3-3.6 10-3.6 13 0" opacity=".55"/></svg><span id="nLb">Contorno negro interior</span><output id="vN"></output><button class="rz" data-k="N" title="Restablecer">&#8634;</button></div><input type="range" id="ldN" min="0" max="16"><div class="ends"><span>apagado</span><span>grueso</span></div></div>
+<div id="kwC" style="display:none"><div class="swr"><span>Sin contorno</span><button class="sw" id="koB"></button></div><div class="sh" style="margin-top:6px"><span>Colores de las capas</span><button class="rz" id="kcR" title="Colores originales">&#8634;</button></div><div class="swr"><span id="kl0">Contorno</span><input type="color" id="kc0"></div><div class="swr"><span id="kl1">Relleno</span><input type="color" id="kc1"></div><div class="swr"><span id="kl2">Detalle</span><input type="color" id="kc2"></div><div class="swr"><span id="kl3">Blanco</span><input type="color" id="kc3"></div></div>
+<div class="swr"><span>Mirror <small class="hint" style="display:inline;margin:0 0 0 4px">refleja la forma, no el iris</small></span><button id="mrB" class="sw"></button></div>
+<small class="hint">Cambia el ojo que elijas arriba (ambos, izquierdo o derecho). Las expresiones sin ventana (sin blanco) no llevan iris ese ojo.</small></details>
+<div id="emP" style="display:none"><div class="lab">Posición</div><div id="emPb"></div><details id="emAd"><summary>Ajustes avanzados</summary><div id="emAb"></div><small class="hint">Elige arriba «Ambos», «Izq.» o «Der.» para mover uno solo o los dos a la vez. La separación mueve los dos ojos en sentidos contrarios.</small></details></div>
+<details id="lds"><summary>Párpados: inclinación y apertura</summary>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M3 15l18-6"/><path d="M8 11.5v3M16 8.5v3" opacity=".55"/></svg><span>Inclinación</span><output id="vT"></output><button class="rz" data-k="T" title="Restablecer">&#8634;</button></div><input type="range" id="ldT" min="-45" max="45"><div class="ends"><span>triste</span><span>enojado</span></div></div>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M3 15c3-8 15-8 18 0"/><path d="M3 15h18" opacity=".45"/></svg><span>Párpado de arriba</span><output id="vP"></output><button class="rz" data-k="P" title="Restablecer">&#8634;</button></div><input type="range" id="ldP" min="0" max="160"><div class="ends"><span>cerrado</span><span>muy abierto</span></div></div>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M3 9c3 8 15 8 18 0"/><path d="M3 9h18" opacity=".45"/></svg><span>Párpado de abajo</span><output id="vW"></output><button class="rz" data-k="W" title="Restablecer">&#8634;</button></div><input type="range" id="ldW" min="0" max="400"><div class="ends"><span>normal</span><span>entrecierra</span><span>alegre</span></div></div>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><path d="M5.5 12c3-3.6 10-3.6 13 0" opacity=".55"/></svg><span>Contorno grueso (hacia adentro)</span><output id="vOT"></output><button class="rz" data-k="OT" title="Restablecer">&#8634;</button></div><input type="range" id="ldOT" min="0" max="16"><div class="ends"><span>apagado</span><span>grueso</span></div></div>
+<small class="hint" id="ldWho"></small></details>
+
+<details id="lds6"><summary>Color de piel</summary>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" opacity=".4"/></svg><span id="skW">Piel</span><output id="vK2"></output><button class="rz" id="skRz" title="Restablecer">&#8634;</button></div>
+<input type="color" id="skC" value="#f7ddc6" style="width:100%;height:56px;padding:2px;border-radius:12px;border:2px solid #444;background:#222">
+<div class="row skr" style="margin-top:8px;flex-wrap:wrap"><button class="skp" data-c="F7DDC6" style="background:#F7DDC6"></button><button class="skp" data-c="F1C27D" style="background:#F1C27D"></button><button class="skp" data-c="E0AC69" style="background:#E0AC69"></button><button class="skp" data-c="C68642" style="background:#C68642"></button><button class="skp" data-c="8D5524" style="background:#8D5524"></button><button class="skp" data-c="5C3A21" style="background:#5C3A21"></button><button class="skp" data-c="FFD9D0" style="background:#FFD9D0"></button><button class="skp" data-c="D8E8F8" style="background:#D8E8F8"></button><button class="skp" data-c="C8F0C8" style="background:#C8F0C8"></button><button class="skp" data-c="C9A0F0" style="background:#C9A0F0"></button></div></div>
+<small class="hint">Toca el cuadro grande para elegir cualquier color con el selector, o usa uno de los tonos de abajo. Cambia el ojo que elijas arriba (izquierdo, derecho o ambos), as&iacute; puedes dar un color distinto a cada uno. Se guarda solo.</small></details>
+<details id="lds9"><summary>Color de párpados</summary>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/></svg><span>Borde y pesta&ntilde;as</span><output id="vLc"></output><button class="rz" id="lcRz" title="Restablecer">&#8634;</button></div>
+<input type="color" id="lcC" value="#16121c" style="width:100%;height:56px;padding:2px;border-radius:12px;border:2px solid #444;background:#222">
+<small class="hint">Cambia el color del borde oscuro de los párpados (en los dos ojos). Se guarda solo.</small></div></details>
+<details id="lds8" open style="display:none"><summary>Persianas</summary>
+<div class="bcv"><div><canvas id="blCv0" width="104" height="104"></canvas><small>Izq.</small></div><div><canvas id="blCv1" width="104" height="104"></canvas><small>Der.</small></div></div>
+<div class="row" id="bBn"><button data-b="0">Persiana de arriba</button><button data-b="1">Persiana de abajo</button></div>
+<div id="blBox"></div>
+<div class="swr"><span>Mover arriba y abajo juntas</span><button id="bLk" class="sw"></button></div>
+<details class="dd"><summary>Contorno de las persianas</summary>
+<div class="swr"><span>Contorno</span><button id="bOe" class="sw"></button></div>
+<div class="sld"><div class="sh"><span>Grosor del contorno</span><output id="vbOt"></output><button class="rz" id="bOtr" title="Restablecer">&#8634;</button></div><input type="range" id="bOt" min="1" max="12"><div class="ends"><span>fino</span><span>grueso</span></div></div>
+<div class="sld"><div class="sh"><span>Color del contorno</span><output id="vbOy"></output><button class="rz" id="bOyr" title="Negro">&#8634;</button></div><input type="color" id="bOy" value="#000000" style="width:100%;height:44px;padding:2px;border-radius:12px;border:2px solid #444;background:#222"></div>
+</details>
+<div class="swr"><span>Fondo blanco e iris móvil <small>(apagado = el ojo completo llena la pantalla)</small></span><button id="bIr" class="sw"></button></div>
+<div class="acts" style="margin-top:8px"><button id="bRs"><span>Restablecer persianas</span></button></div>
+<small class="hint">El punto naranja de cada barra es el valor del otro ojo. Al parpadear los dos bordes se juntan a la mitad de la distancia entre ellos. El derecho es el espejo del izquierdo en el giro.</small></details>
+
+<details id="lds3"><summary>Tamaño del ojo</summary>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span>Iris y pupila</span><output id="vZ"></output><button class="rz" data-k="Z" title="Restablecer">&#8634;</button></div><input type="range" id="ldZ" min="40" max="160"><div class="ends"><span>pequeño</span><span>grande</span></div></div>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/></svg><span>Contorno y párpados</span><output id="vY"></output><button class="rz" data-k="Y" title="Restablecer">&#8634;</button></div><input type="range" id="ldY" min="40" max="160"><div class="ends"><span>pequeño</span><span>grande</span></div></div>
+<div class="swr"><span>Mover los dos tamaños juntos</span><button id="szL" class="sw"></button></div>
+<small class="hint">Se aplica al ojo que elijas arriba (ambos, izquierdo o derecho).</small></details>
+<details id="pwD"><summary>Pantalla y energía</summary>
+<div class="sld" id="pBr"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Brillo de las pantallas</span><output id="vBr">100 %</output></div><input type="range" id="briS" min="5" max="100" value="100"><div class="ends"><span>m&aacute;s tenue</span><span>m&aacute;ximo</span></div></div>
+<div class="sld" id="pFp"><div class="sh"><span>L&iacute;mite de FPS</span><output id="vFp">60</output></div><input type="range" id="fpsS" min="10" max="60" step="5" value="60"><div class="ends"><span>menos calor</span><span>m&aacute;s fluido</span></div></div>
+<div class="acts"><button id="scB"><span>Apagar pantallas</span></button><button id="wfB"><span>Apagar WiFi</span></button></div>
+<small class="hint">«Apagar pantallas» deja de dibujar (menos calor); se vuelven a prender aquí o manteniendo presionado el botón de la placa. El WiFi se apaga solo 5 min después de cerrar esta página.</small>
+<small class="hint">Versión B151 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
+</details>
+<details><summary>Copiar o cambiar de ojo</summary><div class="lab">Qué copiar</div><div class="row" id="cpW"><button data-w="1">Iris (diseño)</button><button data-w="2" id="cpWL">Contorno</button><button data-w="3">Todo</button></div><small class="hint">Iris: el diseño (Sharingan, Rinnegan...), su tamaño y posición. Contorno / Expresión / Persianas: la forma del ojo del modo que estés usando. Todo: las dos cosas.</small><div class="row cp" style="margin:8px 0 12px"><button id="c1">IZQ &rarr; DER</button><button id="c2">DER &rarr; IZQ</button><button id="c3">&#8644; Cambiar</button></div></details>
+<details><summary>Ajustes avanzados</summary>
+<div class="sld" id="pTl"><div class="sh"><span>Límite de temperatura</span><output id="vTl">80 °C</output></div><input type="range" id="tlS" min="60" max="95" step="1" value="80"><div class="ends"><span>60 °C</span><span>apagado</span></div></div>
+<small class="hint">Si el chip llega a esta temperatura, la animación baja sola a 20 FPS hasta que se enfría 5 °C, y luego vuelve a tu límite de FPS. Al final de la barra se apaga.</small>
+<div class="lab">Calibración</div>
+<details id="lds4"><summary>Posición y separación entre ojos</summary>
+<div class="sld" id="pXW"><div class="sh"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Horizontal</span><output id="vX"></output><button class="rz" data-k="X" title="Restablecer">&#8634;</button></div><input type="range" id="ldX" min="-40" max="40"><div class="ends"><span>izquierda</span><span>derecha</span></div></div>
+<div class="sld" id="pUW"><div class="sh"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Vertical</span><output id="vU"></output><button class="rz" data-k="U" title="Restablecer">&#8634;</button></div><input type="range" id="ldU" min="-40" max="40"><div class="ends"><span>arriba</span><span>abajo</span></div></div>
+<div class="sld" id="pSW"><div class="sh"><svg viewBox="0 0 24 24"><path d="M3 12h5M16 12h5M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>Separaci&oacute;n horizontal entre ojos</span><output id="vS"></output><button class="rz" id="sepRz" title="Restablecer">&#8634;</button></div><input type="range" id="ldS" min="-40" max="40"><div class="ends"><span>m&aacute;s juntos</span><span>m&aacute;s separados</span></div></div>
+<div class="sld" id="pVW"><div class="sh"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M8 8l4-4 4 4M8 16l4 4 4-4"/></svg><span>Separaci&oacute;n vertical entre ojos</span><output id="vSV"></output><button class="rz" id="sevRz" title="Restablecer">&#8634;</button></div><input type="range" id="ldSV" min="-40" max="40"><div class="ends"><span>izq. abajo, der. arriba</span><span>izq. arriba, der. abajo</span></div></div>
+<div class="sld" id="pIW"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/></svg><span>Posici&oacute;n del iris y pupila</span><output id="vI"></output><button class="rz" id="irRz" title="Restablecer">&#8634;</button></div>
+<div id="ipad"><div id="ii"><div id="ik"></div></div></div>
+<div class="row" style="margin-top:6px"><button id="ipL">&#9664;</button><button id="ipU">&#9650;</button><button id="ipD">&#9660;</button><button id="ipR">&#9654;</button></div></div>
+<small class="hint" id="iHint"></small>
+<small class="hint">Acerca o aleja los dos ojos a la vez (cada uno se mueve esos p&iacute;xeles hacia afuera). Se suma a la posici&oacute;n de arriba y se guarda solo.</small>
+<small class="hint">Mueve el párpado y el contorno del ojo que elijas arriba (la pupila se mueve con él para quedar dentro). Se guarda solo.</small></details>
+<details id="lds2"><summary>Giro del párpado (montaje)</summary>
+<div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg><span>Giro del párpado</span><output id="vK"></output><button class="rz" data-k="K" title="Restablecer">&#8634;</button></div><input type="range" id="ldK" min="-1800" max="1800"><div class="ends"><span>antihorario</span><span>horario</span></div><div class="row" style="margin-top:8px"><button id="kM">&minus; 0.1°</button><button id="kP">+ 0.1°</button></div></div>
+<small class="hint">Gira solo el dibujo del párpado de ese ojo para alinear el montaje. No cambia la expresión que ya tengas.</small></details>
+<details id="calA"><summary>Ángulos de los ojos</summary>
+<small class="hint">Sirve para dejar el ojo quieto en el ángulo exacto. Mientras un ojo gira su tarjeta se ve apagada; detén el giro y se activa. «Ambos» se apaga solo si los dos giran.</small>
+<div class="card" id="cl"><div class="ct"><b><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg>Izquierdo</b><span id="sl"></span></div><div class="ad"><button data-s="l" data-d="-10"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><div class="num"><input id="il" type="number" step="0.1" min="-180" max="180">°</div><button data-s="l" data-d="10"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<input type="range" id="rl" min="-1800" max="1800" step="10" value="0"></div>
+<div class="card" id="cr"><div class="ct"><b><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg>Derecho</b><span id="sr"></span></div><div class="ad"><button data-s="r" data-d="-10"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><div class="num"><input id="ir" type="number" step="0.1" min="-180" max="180">°</div><button data-s="r" data-d="10"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<input type="range" id="rr" min="-1800" max="1800" step="10" value="0"></div>
+<div class="card" id="cb"><div class="ct"><b><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg>Ambos</b><span>Mantén inclinado</span></div><div class="joy"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><input type="range" id="rb" min="-100" max="100" step="1" value="0"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="row sm" style="margin-top:12px">
+<button id="gu"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg><b>Guardar</b><small>Fija ángulos</small></button>
+<button id="vo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg><b>Restaurar</b><small>Vuelve al guardado</small></button>
+<button id="rs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><b>Centrar</b><small>Todo a 0°</small></button></div>
+</details>
+
+<div id="dbg" style="font-size:11px;color:#777;text-align:center;margin:16px 0 12px;line-height:1.5"></div></details>
+<div id="fj"><button id="fjM" title="Minimizar">&ndash;</button><div id="pad"><div id="pi"><div id="pk"></div></div></div><div class="pv" id="ldv">0 , 0</div></div><div style="height:150px"></div>
+<script>
+(function(){var F=window.fetch.bind(window),act=0,Q=[];function nx(){while(act<2&&Q.length){var j=Q.shift(),o=j.o||{},t=null;if(o.to){var c=new AbortController();t=setTimeout(function(){c.abort();},o.to);o=Object.assign({},o,{signal:c.signal});}act++;(function(j,t){F(j.u,o).then(function(r){clearTimeout(t);act--;nx();j.ok(r);},function(e){clearTimeout(t);act--;nx();j.no(e);});})(j,t);}}window.fetch=function(u,o){return new Promise(function(ok,no){Q.push({u:u,o:o,ok:ok,no:no});nx();});};})();   // como maximo 2 peticiones a la placa a la vez: al abrir la pagina se pedian 6-8 de golpe y cada una ocupa memoria del WiFi
+var eye=2,S=null,drag={l:0,r:0},O={l:0,r:0};
+var busy=false,chain=Promise.resolve(),vSeen=-1,touch=0,pend=false,sending=false,saveNext=false,fails=0;
+function $(id){return document.getElementById(id);}
+function q(id){return document.querySelectorAll('#'+id+' button');}
+function bdg(b,L,R){if(!b._b){b._b=[document.createElement('i'),document.createElement('i')];b._b[0].className='bg bl';b._b[0].textContent='L';b._b[1].className='bg br';b._b[1].textContent='R';b.appendChild(b._b[0]);b.appendChild(b._b[1]);}b._b[0].style.display=L?'block':'none';b._b[1].style.display=R?'block':'none';}
+function sel(){return S?(eye==2?[S.l,S.r]:[eye==0?S.l:S.r]):[];}
+function fmt(v){return (v/10).toFixed(v%10?1:0);}
+function wrap(v){while(v>1800)v-=3600;while(v<-1800)v+=3600;return v;}
+function showO(k){
+ $('r'+k).value=O[k];
+ var i=$('i'+k);if(document.activeElement!==i)i.value=fmt(O[k]);
+ var g=S&&S[k].g;$('c'+k).className='card'+(g?' off':'')+(drag[k]?' act':'');
+ if(S)$('s'+k).textContent=g?'Girando: se ajusta al detenerlo':'Guardado '+fmt(k=='l'?S.cl:S.cr)+'°';
+ if(S)$('cb').className='card'+((S.l.g&&S.r.g)?' off':'');}
+var PN=['3 tomoes','Itachi','Madara','Kakashi','Rinnegan','Rinn. Sasuke','Sasuke','Byakugan','1 tomoe','2 tomoes','Negro','Neutro','Anillos','Realista','Glow'],SN=['bajo','medio','alto'];
+var PB=[90,0,86.25,30,90,90,0,90,0,0,0,0],PO=PB,RT=[24,60,108],IK=1,AN={l:{a:0,ok:0,err:0,p:-1,g:0,sp:1,rb:0,fresh:0,ie:0,ri:0,ei:0},r:{a:0,ok:0,err:0,p:-1,g:0,sp:1,rb:0,fresh:0,ie:0,ri:0,ei:0}},tl=0;
+function PP(p){return p==8?360:(p==9?180:120);}
+function md(x,P){P=P||120;x%=P;return x<0?x+P:x;}
+function df(a,b,P){P=P||120;var d=md(b-a,P);return d>P/2?d-P:d;}
+function feed(k,o){var e=AN[k];
+ if(o.tr&&e.p>=0){if(!e.tr)e.trT=Date.now();e.tr=1;if(Date.now()-e.trT<8000){fastUntil=Date.now()+1500;return;}}   // en plena transicion: la vista previa sigue como estaba (mismo diseño, mismo giro) hasta que termine
+ var wasTr=e.tr;e.tr=0;var ch=(e.p!==o.p||wasTr),first=(e.p<0);e.p=o.p;e.g=o.g;e.sp=o.sp;e.rb=md(o.t/10-PB[o.p],PP(o.p));e.ri=md((o.ix||0)/10);e.fresh=1;e.ok=1;if(ch)e.jump=(first||wasTr)?2:1;}
+function tick(now){var dt=(now-tl)/1000;tl=now;if(dt>0.2||dt<0)dt=0.2;
+ ['l','r'].forEach(function(k){var e=AN[k];if(!e.ok)return;var P=PP(e.p),rk=(e.p==5?0.5:1);
+  if(e.fresh){e.fresh=0;var tg=e.rb+(e.g?RT[e.sp]*rk*0.12:0);var d=df(e.a,tg,P);var ti=e.ri+(e.g?RT[e.sp]*rk*IK*0.12:0);var di=df(e.ie,ti);
+   if(e.jump==2||(!e.g&&(e.jump||Math.abs(d)>25))){e.a=md(tg,P);e.err=0;e.ie=md(ti);e.ei=0;e.jump=0;}else{e.err=d;e.ei=di;e.jump=0;}}   // girando: nunca salta, el giro sigue natural y solo se corrige poco a poco
+  if(e.g){e.a+=RT[e.sp]*rk*dt;var c=e.err*Math.min(1,dt*3);e.a+=c;e.err-=c;e.ie+=RT[e.sp]*rk*IK*dt;var ci=e.ei*Math.min(1,dt*3);e.ie+=ci;e.ei-=ci;}
+  else{e.ie+=df(e.ie,e.ri)*Math.min(1,dt*8);e.ei=0;var mine=(Date.now()-touch<5000)||drag[k];
+   var tg2=mine?md(PO[e.p]+O[k]/10-PB[e.p],P):e.rb;e.a+=df(e.a,tg2,P)*Math.min(1,dt*10);e.err=0;}
+  e.a=md(e.a,P);e.ie=md(e.ie);$('g'+k).style.transform=$('g'+k).dataset.em?'':'rotate('+e.a.toFixed(2)+'deg)';
+  if(e.p==5)$('q'+k).style.transform='rotate('+md(e.a+e.ie).toFixed(2)+'deg)';});
+ requestAnimationFrame(tick);}
+var GLI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:/'+'/www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset="0.12" stop-color="#ffb0b0"/><stop offset="0.4" stop-color="#ff1e1e"/><stop offset="1" stop-color="#100000"/></radialGradient></defs><rect width="100" height="100" fill="#000"/><circle cx="50" cy="50" r="48" fill="url(#g)"/><path d="M50 6V94M6 50H94" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/></svg>');
+var RGI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:/'+'/www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="48" fill="#2fffe2"/><circle cx="50" cy="50" r="36" fill="#ff2d78"/><circle cx="50" cy="50" r="25" fill="#2fffe2"/><circle cx="50" cy="50" r="14" fill="#ff2d78"/><circle cx="50" cy="50" r="6" fill="#2fffe2"/></svg>');
+$('rgT').src=RGI;
+var REI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:/'+'/www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="0.2" stop-color="#d08a3c"/><stop offset="0.55" stop-color="#4f9a45"/><stop offset="0.9" stop-color="#5d7390"/><stop offset="1" stop-color="#0c1a18"/></radialGradient></defs><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="48" fill="url(#g)"/><ellipse cx="50" cy="50" rx="7" ry="26" fill="#000"/><ellipse cx="36" cy="34" rx="7" ry="4.5" fill="#fff"/></svg>');
+$('reT').src=REI;$('glT').src=GLI;
+var EMN=['Fuego','Cerrado lágrima','Dizzy','Ilusionado','Llorando 1','Llorando 2','Llorando 4','Lloroso','Llorando cerrado','Corazón','Corazón roto','Estrella'];
+var EMNR=[1,4,5,6,8],EML=null;
+function emNR(n){return EMNR.indexOf(n)>=0;}
+function emLay(on){if(EML===on)return;EML=on;var P=$('emPb'),A=$('emAb'),L=$('lds4'),ref=$('pIW');
+ if(on){P.appendChild($('pXW'));P.appendChild($('pUW'));A.appendChild($('pSW'));A.appendChild($('pVW'));}
+ else{['pXW','pUW','pSW','pVW'].forEach(function(id){L.insertBefore($(id),ref);});}}
+function eyeSetVis(){var w=$('eyeSet');if(!w)return;var any=(window._emM?['anC']:['rcW','reP','glP','rgP','lds7','secSpin','anC']).some(function(i){var e=$(i);return e&&e.style.display!=='none';});w.style.display=any?'':'none';w.className=window._emM?'emoM':'';
+ if(!any||!S||!S.l)return;var ee=(eye==2)?[0,1]:[eye==1?1:0],d=S.ld||{},nm=ee.map(function(i){var o=i?S.r:S.l,x=emOf(i?'r':'l');return x==-2?'Ojo emote':(x>=0?'Emote':(PN[o.p]||'ojo'));});
+ $('eyeSetT').textContent=(nm.every(function(n){return n==nm[0];}))?'Ajustes: '+nm[0]:'Ajustes del ojo';}
+function emOf(k){var d=S&&S.ld;if(!d)return -1;var i=(k=='l')?0:1,o=i?S.r:S.l,f=d['ks'+i],x=d['xe'+i];if(d.on&&!(S.bl&&S.bl['mm'+i])&&f&&x>=52&&x-52<EMN.length)return x-52;return(o.p==11&&d['ci'+i])?-2:-1;}
+function eyeUI(k,o){feed(k,o);var e=AN[k],im=$('g'+k),em=emOf(k),n=em!==-1?'e'+em:''+e.p;if(im.getAttribute('data-p')!==n){im.setAttribute('data-p',n);if(em!==-1){im.dataset.em='1';im.src='i/'+(em==-2?'e':String.fromCharCode(102+em))+'.svg?v=9';}else{delete im.dataset.em;im.src=n=='14'?GLI:n=='13'?REI:n=='12'?RGI:'i/'+(n=='11'?'d':(n=='5'?'7':(n=='7'?'9':(n=='8'?'a':(n=='9'?'b':(n=='10'?'c':n))))))+'.svg?v=9';}var q=$('q'+k);if(n=='5'){q.src='i/8.svg?v=9';q.style.display='block';}else q.style.display='none';}
+ if(em!==-1){$('n'+k).textContent=em==-2?'Ojo emote':EMN[em];$('t'+k).textContent='emote';return;}
+ $('n'+k).textContent=PN[e.p]+(e.tr?' \u2192 '+PN[o.p]:'');$('t'+k).textContent=e.tr?'cambiando\u2026':(e.g?'gira · '+SN[e.sp]:'estático');}
+function okPat(p,v,a){if(a&&p==9)p=0;   // ya pidio volver a 3 tomoes: se desbloquea de una vez (el pedido espera a que termine de subir)
+ if(p==v||v==10||p==10||p==7||v==7||p==11||v==11||p==12||v==12||p==13||v==13||p==14||v==14)return true;   // ojo negro y Byakugan: directo desde/hacia cualquiera
+ if(p==8)return v==9;if(p==9)return v==8||v==0;                          // 1 y 2 tomoe: solo de uno en uno (1 <-> 2 <-> normal)
+ if(p==0)return v!=8;return v<8;}
+function paint(){
+ if(S){eyeUI('l',S.l);eyeUI('r',S.r);}
+ $('el').className='eyec'+(eye!=1?' sel':'');$('er').className='eyec'+(eye!=0?' sel':'');
+ 
+ if(S&&S.fpl!==undefined&&document.activeElement!==$('fpsS')){$('fpsS').value=S.fpl;$('vFp').textContent=S.fpl;}
+ if(S&&S.br!==undefined&&document.activeElement!==$('briS')){$('briS').value=S.br;$('vBr').textContent=S.br+' %';}
+ if(S&&S.tp!==undefined)$('hs').textContent=Math.round(S.tp/10)+' °C · '+(S.fps>=10?Math.round(S.fps/10)+' FPS':'quieto')+(S.tt?' · enfriando':'');
+ if(S&&S.tl!==undefined&&document.activeElement!==$('tlS')){$('tlS').value=S.tl;tlTxt(S.tl);}
+ if(S&&S.so!==undefined)$('scB').querySelector('span').textContent=S.so?'Apagar pantallas':'Prender pantallas';
+ if(S&&S.bi!==undefined)$('dbg').textContent='Arranque: '+S.bi+'  |  memoria libre '+S.fh+' KB (minima '+S.mh+' KB)  |  encendida '+S.up+' s  |  vuelta mas larga '+S.lm+' ms';
+ if(S&&S.v!==vSeen){vSeen=S.v;O.l=S.l.o;O.r=S.r.o;pend=false;saveNext=false;touch=0;drag.l=0;drag.r=0;}
+ var s=sel();
+ var em=(S&&S.ld)?[!!S.ld.ks0&&S.ld.xe0>=52,!!S.ld.ks1&&S.ld.xe1>=52]:[false,false],ee=(eye==2)?[0,1]:[eye==1?1:0],sn=ee.filter(function(i){return !em[i];}).map(function(i){return i?S.r:S.l;});
+ q('pat').forEach(function(b){if(b.dataset.ci){var cL=emOf('l')==-2,cR=emOf('r')==-2;b.className=(cL||cR)?'on':'';bdg(b,cL,cR);b.disabled=false;return;}var v=+b.dataset.v,ci=function(i){return v==11&&S&&S.ld&&S.ld['ci'+i];},L=!em[0]&&S&&S.l.p==v&&!ci(0),R=!em[1]&&S&&S.r.p==v&&!ci(1);b.className=(L||R)?'on':'';bdg(b,L,R);
+  b.disabled=!sn.every(function(o){return okPat(o.p,v,o.a);});});
+ q('spd').forEach(function(b){b.className=(s.length>0&&s.every(function(o){return o.sp==b.dataset.v;}))?'on':'';});
+ [['tn','sn'],['tm','sm']].forEach(function(x){$(x[0]).className='sw'+((s.length>0&&s.every(function(o){return o[x[1]]==1;}))?' on':'');});
+ ldPaint();neShow();anFill();eyeSetVis();
+ var mine=(Date.now()-touch<5000);
+ ['l','r'].forEach(function(k){if(!drag[k]&&!mine&&!pend&&!sending){O[k]=S?S[k].o:0;}showO(k);});
+ if(S&&mine&&!sending&&!pend&&(S.l.o!=O.l||S.r.o!=O.r))qOff(false);
+}
+function get(u){return fetch(u,{cache:'no-store',to:4000});}   // (los 4 s cuentan desde que la peticion sale de la fila)
+function qOff(save){pend=true;if(save)saveNext=true;flush();}
+function flush(){if(sending||!pend)return;
+ var sv=saveNext,u='/off?l='+O.l+'&r='+O.r+(sv?'&save=1':'');pend=false;saveNext=false;sending=true;
+ get(u).catch(function(){pend=true;if(sv)saveNext=true;}).then(function(){sending=false;setTimeout(flush,60);});}
+function setO(k,v){touch=Date.now();O[k]=Math.max(-1800,Math.min(1800,Math.round(v)));showO(k);qOff(false);}
+function hold(k){drag[k]=1;clearTimeout(hold['t'+k]);hold['t'+k]=setTimeout(function(){drag[k]=0;showO(k);},1500);}
+['l','r'].forEach(function(k){
+ var r=$('r'+k),inp=$('i'+k);
+ r.oninput=function(){hold(k);setO(k,+r.value);};
+ r.onchange=function(){hold(k);setO(k,+r.value);};
+ inp.onchange=function(){var v=parseFloat(String(inp.value).replace(',','.'));
+  if(isNaN(v)){showO(k);return;}hold(k);setO(k,v*10);};
+ inp.onkeydown=function(e){if(e.key==='Enter'){inp.blur();}};
+ inp.onblur=function(){showO(k);};
+});
+document.querySelectorAll('.ad button').forEach(function(b){
+ var k=b.dataset.s,d=+b.dataset.d,t1=null,t2=null,n=0;
+ function step(){n++;hold(k);setO(k,O[k]+d*(n>25?5:(n>12?2:1)));}
+ function stop(){clearTimeout(t1);clearInterval(t2);t1=t2=null;}
+ b.addEventListener('pointerdown',function(e){e.preventDefault();stop();n=0;step();t1=setTimeout(function(){t2=setInterval(step,80);},380);});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,stop);});
+ b.addEventListener('contextmenu',function(e){e.preventDefault();});
+});
+var rb=$('rb'),rbv=0,ac=0,tj=Date.now();
+function joyStop(){rbv=0;rb.value=0;ac=0;if(S)$('cb').className='card'+((S.l.g&&S.r.g)?' off':'');}
+rb.oninput=function(){rbv=+rb.value;};
+['change','pointerup','pointercancel','touchend','blur'].forEach(function(ev){rb.addEventListener(ev,joyStop);});
+setInterval(function(){var now=Date.now(),dt=(now-tj)/1000;tj=now;
+ if(!rbv)return;
+ var a=Math.abs(rbv)/100,rate=(rbv<0?-1:1)*a*a*150;
+ ac+=rate*dt*10;var d=ac<0?Math.ceil(ac):Math.floor(ac);
+ if(!d)return;ac-=d;
+ $('cb').className='card act';touch=now;drag.l=1;drag.r=1;O.l=wrap(O.l+d);O.r=wrap(O.r+d);showO('l');showO('r');qOff(false);
+ clearTimeout(hold.tj);hold.tj=setTimeout(function(){drag.l=0;drag.r=0;showO('l');showO('r');},1500);},40);
+function flash(b,t){var e=b.querySelector('b'),o=e.textContent;e.textContent=t;setTimeout(function(){e.textContent=o;},1300);}
+$('gu').onclick=function(){touch=Date.now();qOff(true);flash($('gu'),'Listo');};
+$('vo').onclick=function(){pend=false;saveNext=false;touch=0;req('/cal?m=load');flash($('vo'),'Listo');};
+$('rs').onclick=function(){hold('l');hold('r');touch=Date.now();O.l=0;O.r=0;showO('l');showO('r');qOff(false);};
+function link(ok){fails=ok?0:fails+1;$('cn').className='dot'+(fails>=2?' bad':'');$('cm').textContent=fails>=2?'sin respuesta':'';}
+var ldT0=0,ldQ={},ldBusy=false;
+function ldPump(){if(ldBusy)return;var k=Object.keys(ldQ);if(!k.length)return;var u=k.map(function(x){return x+'='+ldQ[x];}).join('&');ldQ={};ldBusy=true;tryGet('/lid?'+u,4).catch(function(){toast('La placa no respondió al último cambio',2500);setTimeout(poll,300);}).then(function(){ldBusy=false;ldPump();});}
+function ldSet(k,v){ldT0=Date.now();if(S&&S.ld)S.ld[k]=v;ldQ[k]=v;ldPump();}
+var lkx=0,lky=0,lkBusy=false,lkNext=null,lkDrag=false;
+function lkSet(x,y){lkx=x;lky=y;$('pk').style.left=((x+100)/2)+'%';$('pk').style.top=((y+100)/2)+'%';$('ldv').textContent=Math.round(x)+' , '+Math.round(y);}
+var LD={OT:{k:['ot','ot','ot'],d:0,u:' px',id:'OT'},T:{k:['t0','t1','tb'],d:0,u:'\u00b0',id:'T'},P:{k:['a0','a1','ap'],d:100,u:'%',id:'P'},W:{k:['w0','w1','lw'],d:0,u:'',id:'W'},K:{k:['k0','k1','kb'],d:0,u:'\u00b0',id:'K',f:10},Z:{k:['ri0','ri1','rib'],d:100,u:'%',id:'Z'},Y:{k:['rc0','rc1','rcb'],d:100,u:'%',id:'Y'},X:{k:['ox0','ox1','oxb'],d:0,u:' px',id:'X'},U:{k:['oy0','oy1','oyb'],d:0,u:' px',id:'U'},R:{k:['xr0','xr1','xrb'],d:0,u:'\u00b0',id:'R'},E:{k:['xz0','xz1','xzb'],d:100,u:'%',id:'E'},N:{k:['xi0','xi1','xib'],d:0,u:' px',id:'N'}};
+var LDN2={k:['kt0','kt1','ktb'],d:0,u:' px',id:'N'};
+function LDK(c){return (c=='N'&&kwNow())?LDN2:LD[c];}
+var szLink=false;
+function kwNow(){var d=S&&S.ld;if(!d||!((eye==1)?d.ks1:(eye==0?d.ks0:(d.ks0||d.ks1))))return false;var k=(eye==1)?XE(d,1):((eye==0)?XE(d,0):((XE(d,0)>=52)?XE(d,0):XE(d,1)));return k>=52;}
+function ldFmt(L,v){if(L.id=='N'&&kwNow())return (v>=0?'+'+v:(v*0.375).toFixed(1))+' px';return L.f?(v/L.f).toFixed(1)+L.u:v+L.u;}
+function ldApply(c,v){var L=LDK(c),d=S&&S.ld;if(!d)return;ldT0=Date.now();
+ if(eye==2){d[L.k[0]]=v;d[L.k[1]]=v;delete ldQ[L.k[0]];delete ldQ[L.k[1]];ldQ[L.k[2]]=v;}
+ else{d[L.k[eye]]=v;delete ldQ[L.k[2]];ldQ[L.k[eye]]=v;}
+ ldPump();}
+function ldFill(){if(!S||!S.ld)return;var d=S.ld;if(document.activeElement!==$('ldS'))$('ldS').value=d.sep||0;$('vS').textContent=(d.sep||0)+' px';if(document.activeElement!==$('ldSV'))$('ldSV').value=d.sev||0;$('vSV').textContent=(d.sev||0)+' px';ipPaint();skFill();lcFill();
+ Object.keys(LD).forEach(function(c){var L=LDK(c),a=d[L.k[0]],b=d[L.k[1]],v,t;
+  if(eye==2){v=Math.round((a+b)/2);t=(a==b)?ldFmt(L,a):('izq '+ldFmt(L,a)+' \u00b7 der '+ldFmt(L,b));}else{v=eye==0?a:b;t=ldFmt(L,v);}
+  $('ld'+c).value=v;$('v'+c).textContent=t;});}
+var SFN={2:'Intensidad de la sombra',3:'Tamaño de la sombra (hacia el iris)',11:'Intensidad del borde',12:'Ancho del borde',13:'Textura',5:'Grosor de las venas',6:'Qué tanto se acercan al iris (medianas y cortas)',7:'Venas medianas (cantidad)',17:'Venas grandes que tocan el iris (cantidad)',18:'Venas cortas (cantidad)',19:'Grosor mínimo (que no se pierdan)',20:'Venas que nacen en las esquinas',14:'Venitas finas (realistas)',8:'Intensidad de las venas'},SFO=0,SFNI=-1,SFT0=0,SFF0=0,SFBUSY=0,SF=null;
+function sfSend(k,v,fin){SFT0=Date.now();if(SF)SF[k]=+v;var key='sf'+k,go=function(){delete ciTm[key];req('/lid?sfk='+k+'&sfv='+v);};if(fin){if(ciTm[key]){clearTimeout(ciTm[key]);delete ciTm[key];}go();}else if(!ciTm[key])ciTm[key]=setTimeout(go,250);}
+function sfU(k){return (k==7||k==17||k==18)?'':'%';}
+function sfSl(k,mx){return '<div class="sld"><div class="sh"><span>'+SFN[k]+'</span><output id="vsf'+k+'"></output></div><input type="range" id="sfs'+k+'" min="0" max="'+mx+'"></div>';}
+function sfBuild(){if(SFO)return;SFO=1;var h='<details class="dd"><summary>Preset</summary><div class="swr"><span>Preset</span></div><div class="row" id="sfPr"><button class="nsh" data-v="0">Libre</button><button class="nsh" data-v="1">Realista</button><button class="nsh" data-v="2">Monstruo</button></div><div class="row"><input type="text" id="sfNmI" maxlength="14" placeholder="Nombre del preset" style="flex:1;min-width:0"><button class="nsh" id="sfNmB">Cambiar nombre</button></div><small class="hint">Cada preset guarda sus propios ajustes: al cambiar de uno a otro no se borra lo que moviste. Puedes ponerle el nombre que quieras al preset que tengas seleccionado.</small></details>';
+ h+='<details class="dd"><summary>Sombra del blanco</summary><div class="swr"><span>Color de la sombra</span><input type="color" id="sfc0"></div>'+sfSl(2,100)+sfSl(3,100)+'</details>';
+ h+='<details class="dd"><summary>Borde del párpado</summary><div class="swr"><span>Color del borde del párpado</span><input type="color" id="sfc10"></div>'+sfSl(11,100)+sfSl(12,100)+sfSl(13,100)+'</details>';
+ h+='<details class="dd"><summary>Venas</summary><div class="swr"><span>Venas</span><button class="sw" id="sfOn"></button></div><details class="dd"><summary>Forma de las venas</summary><div class="row" id="sfSt">'+['Realista natural','Realista inyectado','Rayos afilados','Ramas en Y','Líneas de manga','Serpenteantes','Zigzag'].map(function(n,i){return '<button class="nsh" data-v="'+i+'">'+n+'</button>';}).join('')+'</div><div class="row"><button class="nsh" id="sfRn">Cambiar la forma de las venas</button></div></details><div class="swr"><span>Color de las venas</span><input type="color" id="sfc1"></div>'+sfSl(5,100)+sfSl(19,100)+sfSl(17,8)+sfSl(7,12)+sfSl(18,16)+sfSl(6,100)+sfSl(20,100)+sfSl(14,100)+sfSl(8,100);
+ h+='<div class="row"><button class="nsh" id="sfRs">Restablecer este</button></div><small class="hint">Las venas nacen en las esquinas y en el borde de los párpados y se estiran hacia el iris cuando se mueve. Tú eliges cuántas hay de cada tamaño: las grandes llegan a tocar el iris, las medianas y cortas se quedan más lejos (según "qué tanto se acercan"). El borde del párpado solo se ve en el modo de curvatura; la sombra y la textura se ven en los dos modos.</small></details>';
+ $('sfB').innerHTML=h;
+ document.querySelectorAll('#sfPr button').forEach(function(b){b.onclick=function(){SFT0=Date.now();req('/lid?sfp='+b.dataset.v);SF=null;SFF0=0;setTimeout(function(){sfFill(true);},500);};});
+ [[0,'sfc0'],[1,'sfc1'],[10,'sfc10']].forEach(function(c){var k=c[0],e=$(c[1]);e.oninput=function(){sfSend(k,parseInt(this.value.slice(1),16),false);};e.onchange=function(){sfSend(k,parseInt(this.value.slice(1),16),true);};});
+ [[2,100],[3,100],[11,100],[12,100],[13,100],[5,100],[19,100],[17,8],[7,12],[18,16],[6,100],[20,100],[14,100],[8,100]].forEach(function(c){var k=c[0],e=$('sfs'+k);e.oninput=function(){$('vsf'+k).textContent=this.value+sfU(k);sfSend(k,this.value,false);};e.onchange=function(){sfSend(k,this.value,true);};});
+ document.querySelectorAll('#sfSt button').forEach(function(b){b.onclick=function(){sfSend(16,+b.dataset.v,true);sfFill(true);};});
+ $('sfNmB').onclick=function(){if(!SF)return;var nm=($('sfNmI').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^ -~]/g,'').slice(0,14).trim();if(!nm)return;var hx='';for(var i=0;i<nm.length;i++)hx+=('0'+nm.charCodeAt(i).toString(16)).slice(-2);SFT0=Date.now();SF[21+SF[15]]=nm;req('/lid?sfnm='+SF[15]+'&sfh='+hx);sfFill(true);};
+ $('sfOn').onclick=function(){if(!SF)return;sfSend(4,SF[4]?0:1,true);sfFill(true);};
+ $('sfRn').onclick=function(){var v=Math.floor(Math.random()*255)+1;sfSend(9,v,true);};
+ $('sfRs').onclick=function(){if(!confirm('¿Restablecer la sombra y las venas de este preset?'))return;SFT0=Date.now();req('/lid?sfr=1');SF=null;SFF0=0;setTimeout(function(){sfFill(true);},500);};}
+function sfFill(force){sfBuild();if(!SF){if(!SFBUSY&&(force||Date.now()-SFF0>4000)){SFBUSY=1;SFF0=Date.now();fetch('/sf').then(function(r){return r.json();}).then(function(j){SF=j;SFBUSY=0;sfFill(true);}).catch(function(){SFBUSY=0;});}return;}
+ if(!force&&Date.now()-SFT0<1500)return;
+ function h6(v){return '#'+('000000'+(v>>>0).toString(16)).slice(-6);}
+ [[0,'sfc0'],[1,'sfc1'],[10,'sfc10']].forEach(function(c){var e=$(c[1]);if(document.activeElement!==e)e.value=h6(SF[c[0]]);});
+ [2,3,11,12,13,5,19,17,7,18,6,20,14,8].forEach(function(k){var e=$('sfs'+k);if(document.activeElement!==e)e.value=SF[k];$('vsf'+k).textContent=SF[k]+sfU(k);});
+ document.querySelectorAll('#sfSt button').forEach(function(b){b.className='nsh'+(+b.dataset.v==SF[16]?' on':'');});
+ $('sfOn').className='sw'+(SF[4]?' on':'');
+ document.querySelectorAll('#sfPr button').forEach(function(b){b.className='nsh'+(+b.dataset.v==SF[15]?' on':'');b.textContent=SF[21+(+b.dataset.v)];});
+ if(SFNI!==SF[15]&&document.activeElement!==$('sfNmI')){SFNI=SF[15];$('sfNmI').value=SF[21+SF[15]];}}
+ function selModes(){if(!S||!S.ld||!S.bl)return;var b=S.bl,d=S.ld,ee=(eye==2)?[0,1]:[eye==1?1:0];var m=ee.map(function(i){return b['mm'+i]?2:(b['pp'+i]?3:((!d.on||b['fx'+i])?4:(d['ks'+i]?((d['xe'+i]>=52)?5:1):0)));});S.sm=m;b.m=m.indexOf(2)>=0?1:0;b.ph=m.indexOf(3)>=0?1:0;d.md=(m.indexOf(1)>=0||m.indexOf(5)>=0)?1:0;}
+ function shw(id,on){var e=$(id);if(e)e.style.display=on?'':'none';}
+ function bkPaint(){if(!S||!S.bl)return;var d=S.bl,kd=d.kd?1:0,ko=d.ko|0;
+ if(!window._bkT){window._bkT=1;q('bkM').forEach(function(b){b.onclick=function(){S.bl.kd=+b.dataset.v;bkPaint();req('/lid?kd='+b.dataset.v);};});
+  $('bkOs').onchange=function(){var v=+$('bkOs').value;if(S.bl.ko<0)v=-v;S.bl.ko=v;req('/lid?ko='+v);};
+  $('bkOs').oninput=function(){$('vbkO').textContent=$('bkOs').value+' ms';};
+  $('bkR').onclick=function(){var v=Math.abs(S.bl.ko|0)||250;if((S.bl.ko|0)>0)v=-v;S.bl.ko=v;bkPaint();req('/lid?ko='+v);};}
+ q('bkM').forEach(function(b){b.className=(+b.dataset.v==kd)?'on':'';});shw('bkO',kd==1);
+ if(document.activeElement!==$('bkOs'))$('bkOs').value=Math.abs(ko)||250;$('vbkO').textContent=(Math.abs(ko)||250)+' ms';$('bkR').className='sw'+(ko<0?' on':'');}
+ function mixPaint(m){var nm={4:'Ojo completo',0:'Párpados',1:'Expresión',2:'Persianas',3:'Ojos reales'},h='<small class="hint">Cada ojo tiene un modo distinto. Aquí solo ves lo común (diseño, giro); toca Editar para ajustar un ojo.</small>';[0,1].forEach(function(i){h+='<div class="mxc"><div><b>'+(i?'Der.':'Izq.')+'</b><span>'+nm[m[i]]+'</span></div><button data-e="'+i+'">Editar</button></div>';});var c=$('mixC');if(c.dataset.k===h)return;c.dataset.k=h;c.innerHTML=h;c.querySelectorAll('button').forEach(function(b){b.onclick=function(){eye=+b.dataset.e;ldT0=0;paint();};});}
+ function secPaint(){if(!S||!S.ld||!S.bl||!S.sm)return;var m=S.sm,has=function(v){return m.indexOf(v)>=0;},allBl=m.every(function(x){return x==2;}),allFu=m.every(function(x){return x==4;}),mix=(eye==2&&m.length==2&&m[0]!=m[1]),lk=has(0)||has(1)||has(3),ee=(eye==2)?[0,1]:[eye==1?1:0];
+ if(!window._sgT){window._sgT=1;q('sgT').forEach(function(b){b.onclick=function(){eye=+b.dataset.e;ldT0=0;paint();};});}
+ q('sgT').forEach(function(b){b.className=(+b.dataset.e==eye)?'on':'';});
+ q('md').forEach(function(b){var v=+b.dataset.v;b.className=m.every(function(x){return x==v;})?'on':(has(v)?'sub':'');});
+ shw('mixC',mix);if(mix)mixPaint(m);
+ var allEm=m.every(function(x){return x==5;});window._emM=allEm;emLay(allEm);$('l5T').textContent=allEm?'Ajustes del emote':'Expresión preset';$('eszL').textContent=allEm?'Tamaño del emote':'Tamaño de la expresión';
+ shw('secPhG',has(3)&&!mix);shw('secEmo',has(5)&&!mix);shw('secPat',!allEm);shw('fxP',!allEm);shw('lds3',!allEm);shw('emP',allEm);shw('exW',!allEm);
+ shw('secSpin',!allEm&&ee.some(function(i){var p=(i?S.r:S.l).p;return p!=7&&p!=10&&p!=11&&p!=12&&p!=13&&p!=14;}));
+ shw('secLid',!allFu&&!mix&&!allEm);shw('fj',!allFu&&!allEm);
+ if(allEm){var nrn=ee.every(function(i){return emNR((i?S.ld.xe1:S.ld.xe0)-52);});shw('rtW',!nrn);shw('rtNo',nrn);$('rtL').textContent='Giro del emote';}else{shw('rtW',true);shw('rtNo',false);$('rtL').textContent='Orientación';}
+shw('lds',lk&&!mix);shw('lds2',lk&&!mix);shw('lds4',lk&&!mix);shw('lds6',(has(0)||has(1))&&!mix);shw('lds9',(has(0)||has(1))&&!mix);
+ if(mix||allFu)shw('lds5',false);if(!has(2)||mix)shw('lds8',false);
+ shw('bkS',!allFu);shw('bkD',eye==2&&m.every(function(x){return x!=4;}));$('bkA').className='sw'+((S.ld.ab||S.bl.a)?' on':'');
+ layMode(mix?-1:(m.every(function(x){return x==m[0];})?m[0]:-1));$('ldOn').parentNode.style.display='none';bkPaint();eyeSetVis();}
+ function ldPaint(){selModes();ldPaint0();if(!S||!S.ld)return;var ph=!!(S.bl&&S.bl.ph&&!S.bl.m);['lds6','lds9'].forEach(function(k){var e=$(k);if(e&&ph)e.style.display='none';else if(e&&k=='lds6')e.style.display='';});['ldW','ldOT'].forEach(function(k){var e=$(k);if(e&&e.parentNode)e.parentNode.style.display=ph?'none':'';});secPaint();}
+ function ldPaint0(){if(!S||!S.ld)return;var d=S.ld,bm=!!(S.bl&&S.bl.m),act=!!(d.on&&d.ok&&!bm);
+ [['ldOn','on'],['ldH','hl']].forEach(function(x){$(x[0]).className='sw'+(d[x[1]]?' on':'');});
+ {var hb=S.bl||{};q('phG').forEach(function(b){b.className=(hb.ph&&+b.dataset.p==(hb.pe|0))?'on':'';});q('hsR').forEach(function(b){b.className=(+b.dataset.v==(hb.hs|0))?'on':'';});q('hpR').forEach(function(b){b.className=(+b.dataset.v==(hb.hp|0))?'on':'';});$('hdS').className='sw'+(hb.hd?' on':'');if(document.activeElement!==$('hzS'))$('hzS').value=hb.hz||100;$('vhz').textContent=(hb.hz||100)+' %';}
+ var scv=d.sc>=16777216?3:d.sc;q('scl').forEach(function(b){b.className=(+b.dataset.v==scv)?'on':'';});$('sclW').style.display=(scv==3)?'':'none';if(scv==3&&document.activeElement!==$('sclC'))$('sclC').value='#'+('000000'+(d.sc&16777215).toString(16)).slice(-6);
+ q('sg').forEach(function(b){b.className=(+b.dataset.e==eye)?'on':'';});
+ if(Date.now()-ldT0>1500)ldFill();try{sfFill(false);}catch(e){}
+ var pm0=!!d.ks0,pm1=!!d.ks1,pre=(eye==1?pm1:(eye==0?pm0:(pm0||pm1)))&&!bm;q('md').forEach(function(b){b.className=(+b.dataset.v==(bm?2:((S.bl&&S.bl.ph)?3:(d.md?1:0))))?'on':'';});$('lds8').style.display=bm?'':'none';{var pho=!!(S.bl&&S.bl.ph);$('phLab').style.display=$('phRow').style.display=pho?'':'none';if(pho&&S.bl.pk)$('phC').value='#'+('000000'+S.bl.pk.toString(16)).slice(-6);}$('cpWL').textContent=bm?'Persianas':(d.md?'Expresión':'Contorno');if(bm){blDraw();if(Date.now()-ldT0>1500)blFill();}
+ $('lds5').style.display=pre?'':'none';$('lds').style.display=(pre||bm)?'none':'';$('ldY').parentNode.style.display=(pre||bm)?'none':'';$('szL').parentNode.style.display=(pre||bm)?'none':'';$('lds5').className=act?'':'off';
+ var xk=(eye==1)?d.xe1:d.xe0,mk=(eye==1)?pm1:pm0;q('emo').forEach(function(b){var L,R;if(b.dataset.ci){L=emOf('l')==-2;R=emOf('r')==-2;}else{var n=52+(+b.dataset.n);L=d.on&&pm0&&!bm&&d.xe0==n;R=d.on&&pm1&&!bm&&d.xe1==n;}b.className=(L||R)?'on':'';bdg(b,L,R);});
+ var kid=(eye==1)?XE(d,1):((eye==0)?XE(d,0):((XE(d,0)>=52)?XE(d,0):XE(d,1))),kwOn=pre&&kid>=52;$('kwC').style.display=kwOn?'':'none';$('nLb').textContent=kwOn?'Grosor del contorno':'Contorno negro interior';$('ldN').max=kwOn?8:16;$('ldN').min=kwOn?-8:0;
+ var koC=(eye==1)?d.ko1:((eye==0)?d.ko0:(d.ko0&&d.ko1));$('koB').className='sw'+(koC?' on':'');$('ldN').parentNode.style.display=(kwOn&&koC)?'none':'';
+ if(kwOn){var km=KWM[kid-52],kn=KWN[kid-52],ke=(eye==1)?1:0,kc=ke?d.kc1:d.kc0,idle=Date.now()-kcT0>1500;for(var k=0;k<4;k++){var on=!!(km&(1<<k));$('kc'+k).parentNode.style.display=on?'':'none';$('kl'+k).textContent=kn[k];if(idle&&kc&&document.activeElement!==$('kc'+k))$('kc'+k).value='#'+('000000'+(kc[k]>>>0).toString(16)).slice(-6);}if(eye!=2||true)$('vN').textContent=ldFmt(LDN2,+$('ldN').value);}
+ var mi=(eye==2)?(d.mr0&&d.mr1):(eye==1?d.mr1:d.mr0);$('mrB').className='sw'+(mi?' on':'');
+ if(pre&&Date.now()-ldT0>1500){var xi=(eye==1)?d.xe1:d.xe0;if(document.activeElement!==$('exS'))$('exS').value=xi;}
+ var em2=(d.on&&(pm0||pm1)&&d.xm),mm=$('emMsg');if(mm){mm.style.display=em2?'block':'none';if(em2)mm.textContent=(d.xm==1?'No hay memoria libre para cargar ese emote':'No se pudo leer ese emote')+' (libre '+S.fh+' KB). Prueba otro, o apaga el otro ojo.';}
+ var xe=$('exErr');if(xe){if(d.xm){xe.style.display='block';xe.textContent=(d.xm==1?'No hay memoria libre para cargar esa expresión':'No se pudo leer esa expresión')+' (libre '+S.fh+' KB)';}else xe.style.display='none';}
+ var xw=(eye==1)?d.xw1:((eye==0)?d.xw0:(d.xw0&&d.xw1)),xwn=(eye==2)?(!d.xw0||!d.xw1):!xw;
+ $('exMsg').textContent=(S.bl&&S.bl.xl)?'Cargando expresi\u00f3n\u2026':d.xm?'No hay memoria libre para esa expresi\u00f3n: se mantuvo la anterior.':(pre&&xwn?'Esta expresi\u00f3n no tiene ventana: ese ojo no lleva iris.':'');
+ var bi=bm&&!!S.bl.i;['ldX','ldU','ldS'].forEach(function(k){$(k).parentNode.style.display=bm?'none':'';});$('ldc').className='card'+((act||bi)?'':' off');$('lds').className=act?'':'off';$('lds2').className=act?'':'off';$('lds3').className=(act||bi)?'':'off';$('lds4').className=(act||bi)?'':'off';$('lds9').className=act?'':'off';$('lds9').style.display=bm?'none':'';$('lds2').style.display=bm?'none':'';$('lds6').style.display=bm?'none':'';$('lds6').className=act?'':'off';$('szL').className='sw'+(szLink?' on':'');
+ $('ldNo').style.display=(act||bm)?'none':'block';$('ldNo').textContent=d.ok?'Activa \u00abP\u00e1rpados\u00bb para usar estos controles.':'Esta versi\u00f3n no puede dibujar p\u00e1rpados.';
+ $('cpF').className='sw'+(d.fr?' on':'');$('frA').style.display=d.fr?'block':'none';
+ var cs=(eye==2)?[d.c0,d.c1]:[eye==0?d.c0:d.c1],cc=cs.every(function(v){return v;});
+ var who=eye==2?'ambos ojos':(eye==0?'ojo izq.':'ojo der.');
+ $('ldCl').className=cc?'on':'';$('ldClT').textContent=cc?'Abrir':'Cerrar';$('ldClW').textContent=who;
+ $('ldWho').textContent='Cambia: '+(eye==2?'los dos ojos':(eye==0?'el ojo izquierdo':'el ojo derecho'))+'. Se elige arriba, junto a la mirada.';
+ var s=sel();if(!lkDrag&&!lkBusy&&!lkNext&&s.length)lkSet(s[0].lx||0,s[0].ly||0);}
+function lkPump(){var n=lkNext;if(!n||lkBusy)return;lkNext=null;lkBusy=true;
+ get('/lid?eye='+eye+'&x='+Math.round(n[0])+'&y='+Math.round(n[1])).catch(function(){}).then(function(){lkBusy=false;if(lkNext)setTimeout(lkPump,20);});}
+function lkMove(e){var r=$('pi').getBoundingClientRect();
+ var x=((e.clientX-r.left)/r.width)*200-100,y=((e.clientY-r.top)/r.height)*200-100;
+ x=Math.max(-100,Math.min(100,x));y=Math.max(-100,Math.min(100,y));lkSet(x,y);
+ sel().forEach(function(o){o.lx=Math.round(x);o.ly=Math.round(y);});lkNext=[x,y];lkPump();}
+$('pad').addEventListener('pointerdown',function(e){e.preventDefault();lkDrag=true;try{this.setPointerCapture(e.pointerId);}catch(x){}lkMove(e);});
+$('pad').addEventListener('pointermove',function(e){if(lkDrag){e.preventDefault();lkMove(e);}});
+['pointerup','pointercancel'].forEach(function(ev){$('pad').addEventListener(ev,function(){lkDrag=false;});});
+function ldApplyL(c,v){ldApply(c,v);if(szLink&&(c=='Z'||c=='Y'))ldApply(c=='Z'?'Y':'Z',v);}
+var ktTm=0,ktV=0;
+Object.keys(LD).forEach(function(c){$('ld'+c).oninput=function(){if(c=='N'&&kwNow()){ktV=+this.value;$('vN').textContent=ldFmt(LDN2,ktV);ldT0=Date.now();if(!ktTm)ktTm=setTimeout(function(){ktTm=0;ldApplyL('N',ktV);},300);return;}ldApplyL(c,+this.value);ldFill();};});
+$('koB').onclick=function(){var d=S&&S.ld;if(!d)return;var cur=(eye==1)?d.ko1:((eye==0)?d.ko0:(d.ko0&&d.ko1)),nv=cur?0:1;if(eye!=1)d.ko0=nv;if(eye!=0)d.ko1=nv;toast('Cargando…',1200);ldT0=Date.now();ldPaint();req('/lid?eye='+eye+'&ko='+nv);};
+$('ldN').onchange=function(){if(kwNow()){if(ktTm){clearTimeout(ktTm);ktTm=0;}ldApplyL('N',+this.value);ldFill();}};
+$('szL').onclick=function(){szLink=!szLink;ldPaint();};
+function hx(n){return '#'+('000000'+(n>>>0).toString(16)).slice(-6);}
+function skFill(){if(!S||!S.ld)return;if(BK)bkShow();var d=S.ld,a=d.sk0,b=d.sk1,v=(eye==1)?b:a;if(document.activeElement!==$('skC'))$('skC').value=hx(v);
+ $('vK2').textContent=hx(v).toUpperCase()+((eye==2&&a!=b)?' (los ojos tienen colores distintos: se muestra el izq.)':'');
+ $('skW').textContent=eye==2?'Piel de los dos ojos':(eye==0?'Piel del ojo izquierdo':'Piel del ojo derecho');}
+function skSet(v){if(!S||!S.ld)return;var d=S.ld;ldT0=Date.now();if(eye!=1){d.sk0=v;ldQ.sk0=v;}if(eye!=0){d.sk1=v;ldQ.sk1=v;}ldPump();skFill();}
+$('skC').oninput=function(){skSet(parseInt(this.value.slice(1),16));};
+document.querySelectorAll('.skp').forEach(function(b){b.onclick=function(){skSet(parseInt(b.dataset.c,16));};});
+$('skRz').onclick=function(){skSet(0xF7DDC6);};
+function rcIdx(){return eye==2?[0,1]:[eye];}
+function rcShow(){var s=sel(),on=s.length>0&&s.some(function(o){return o.p==4;});$('rcW').style.display=on?'':'none';if(on&&S&&S.bl&&S.bl.rc){var ix=rcIdx().filter(function(i){return (i?S.r:S.l).p==4;});$('rcB').className='sw'+(ix.length&&ix.every(function(i){return S.bl.rc[i];})?' on':'');}}
+$('rcB').onclick=function(){if(!S||!S.bl||!S.bl.rc)return;var ix=rcIdx().filter(function(i){return (i?S.r:S.l).p==4;});if(!ix.length)return;var v=ix.every(function(i){return S.bl.rc[i];})?0:1;ix.forEach(function(i){S.bl.rc[i]=v;req('/set?eye='+i+'&rc='+v);});rcShow();};
+var GLN=['Color','Tamaño del núcleo','Tamaño del halo','Brillo','Destello en cruz','Línea láser'],GLR=[[1,30,200],[2,30,200],[3,30,150],[4,0,100],[5,0,100]],GLAN=['Pulso','Parpadeo eléctrico','Giro del destello','Barrido de la línea'],GLO=0,GLT0=0,GLF0=0,GLBUSY=0,GL=null;
+function glSend(k,v,fin){GLT0=Date.now();if(GL){[0,1].forEach(function(i){if(eye==2||eye==i)GL[i][k]=+v;});}var key='gl'+k,go=function(){delete ciTm[key];req('/lid?eye='+eye+'&gk='+k+'&gv='+v);};if(fin){if(ciTm[key]){clearTimeout(ciTm[key]);delete ciTm[key];}go();}else if(!ciTm[key])ciTm[key]=setTimeout(go,250);}
+function glBuild(){if(GLO)return;GLO=1;var h='<div class="swr"><span>Color</span><input type="color" id="glc"></div>';
+ h+='<div class="sld"><div class="sh"><span>En modo párpado</span></div><div class="row" id="glMd"><button class="nsh" data-v="0">Normal</button><button class="nsh" data-v="1">Expandir negro</button><button class="nsh" data-v="2">Solo glow</button></div><small class="hint">Expandir negro: el negro llena toda la ventana del ojo. Solo glow: sin iris negro, el glow queda sobre el color de fondo del ojo (se elige en Color del ojo).</small></div>';
+ GLR.forEach(function(c){h+='<div class="sld"><div class="sh"><span>'+GLN[c[0]]+'</span><output id="vgl'+c[0]+'"></output></div><input type="range" id="gls'+c[0]+'" min="'+c[1]+'" max="'+c[2]+'"></div>';});
+ h+='<div class="sld"><div class="sh"><span>Anillos de lente</span></div><div class="row" id="glRg"><button class="nsh" data-v="0">Ninguno</button><button class="nsh" data-v="1">1</button><button class="nsh" data-v="2">2</button></div></div>';
+ GLAN.forEach(function(n,k){h+='<div class="swr"><span>'+n+'</span><button class="sw" id="gla'+k+'"></button></div>';});
+ h+='<div class="sld"><div class="sh"><span>Velocidad</span></div><div class="row" id="glSp"><button class="nsh" data-v="0">Lenta</button><button class="nsh" data-v="1">Normal</button><button class="nsh" data-v="2">Rápida</button></div></div>';
+ h+='<div class="row"><button class="nsh" id="glZ">Valores originales</button></div><small class="hint">Sin animación queda fijo (personalizado). El barrido solo se ve si la línea láser es mayor que 0; el giro, si el destello en cruz es mayor que 0.</small>';
+ $('glB').innerHTML=h;
+ $('glc').oninput=function(){glSend(0,parseInt(this.value.slice(1),16),false);};$('glc').onchange=function(){glSend(0,parseInt(this.value.slice(1),16),true);};
+ GLR.forEach(function(c){var e=$('gls'+c[0]),k=c[0];e.oninput=function(){$('vgl'+k).textContent=this.value+'%';glSend(k,this.value,false);};e.onchange=function(){glSend(k,this.value,true);};});
+ document.querySelectorAll('#glMd button').forEach(function(b){b.onclick=function(){glSend(9,b.dataset.v,true);glFill(true);};});
+ document.querySelectorAll('#glRg button').forEach(function(b){b.onclick=function(){glSend(6,b.dataset.v,true);glFill(true);};});
+ document.querySelectorAll('#glSp button').forEach(function(b){b.onclick=function(){glSend(8,b.dataset.v,true);glFill(true);};});
+ GLAN.forEach(function(n,k){$('gla'+k).onclick=function(){var d=GL;if(!d)return;var i=(eye==1)?1:0,m=d[i][7]^(1<<k);glSend(7,m,true);glFill(true);};});
+ $('glZ').onclick=function(){[[1,100],[2,100],[3,100],[4,60],[5,0],[6,0],[7,1],[8,1],[9,0]].forEach(function(p){glSend(p[0],p[1],true);});glFill(true);};}
+function glFill(force){var s=sel(),on=s.length>0&&s.some(function(o){return o.p==14;});$('glP').style.display=on?'':'none';if(!on)return;glBuild();
+ if(!GLBUSY&&(!GL||(Date.now()-GLF0>4000&&Date.now()-GLT0>2500))){GLBUSY=1;GLF0=Date.now();fetch('/gl').then(function(r){return r.json();}).then(function(j){GL=j;GLBUSY=0;glFill(true);}).catch(function(){GLBUSY=0;});}
+ if(!GL)return;if(!force&&Date.now()-GLT0<1500)return;
+ var d=GL[(eye==1)?1:0];function h6(v){return '#'+('000000'+(v>>>0).toString(16)).slice(-6);}
+ if(document.activeElement!==$('glc'))$('glc').value=h6(d[0]);
+ GLR.forEach(function(c){var e=$('gls'+c[0]);if(document.activeElement!==e)e.value=d[c[0]];$('vgl'+c[0]).textContent=d[c[0]]+'%';});
+ document.querySelectorAll('#glMd button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d[9]?' on':'');});
+ document.querySelectorAll('#glRg button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d[6]?' on':'');});
+ document.querySelectorAll('#glSp button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d[8]?' on':'');});
+ GLAN.forEach(function(n,k){$('gla'+k).className='sw'+((d[7]>>k)&1?' on':'');});}
+var FXR=[[2,'Cantidad de rayos',1,6,''],[3,'Largo',20,100,'%'],[4,'Grosor',50,200,'%'],[8,'Brillo',30,150,'%'],[9,'Bolita de luz (tamaño)',0,250,'%']],FXO=0,FXT0=0,FXF0=0,FXBUSY=0,FX=null;
+function fxSend(k,v,fin){FXT0=Date.now();if(FX){[0,1].forEach(function(i){if(eye==2||eye==i)FX[i][k]=+v;});}var key='fx'+k,go=function(){delete ciTm[key];req('/lid?eye='+eye+'&fk='+k+'&fv='+v);};if(fin){if(ciTm[key]){clearTimeout(ciTm[key]);delete ciTm[key];}go();}else if(!ciTm[key])ciTm[key]=setTimeout(go,250);}
+function fxBuild(){if(FXO)return;FXO=1;var h='<div class="swr"><span>Activar rayos en este ojo</span><button class="sw" id="fxa"></button></div><div class="swr"><span>Color</span><input type="color" id="fxc"></div>';
+ FXR.forEach(function(c){h+='<div class="sld"><div class="sh"><span>'+c[1]+'</span><output id="vfx'+c[0]+'"></output></div><input type="range" id="fxs'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'"></div>';});
+ h+='<div class="sld"><div class="sh"><span>Velocidad</span></div><div class="row" id="fxSp"><button class="nsh" data-v="0">Lenta</button><button class="nsh" data-v="1">Normal</button><button class="nsh" data-v="2">Rápida</button></div></div>';
+ h+='<div class="sld"><div class="sh"><span>Dirección</span></div><div class="row" id="fxDr"><button class="nsh" data-v="0">Estela</button><button class="nsh" data-v="1">Hacia los lados</button><button class="nsh" data-v="2">Todas</button></div></div>';
+ h+='<div class="sld"><div class="sh"><span>Aparición</span></div><div class="row" id="fxRf"><button class="nsh" data-v="0">Continuo</button><button class="nsh" data-v="1">Por ráfagas</button></div></div>';
+ h+='<div class="row"><button class="nsh" id="fxZ">Valores originales</button></div><small class="hint">Funciona sobre cualquier ojo. Con párpados o expresiones, cada cambio de rayos redibuja el ojo, así que los cuadros por segundo serán los de un ojo en movimiento.</small>';
+ $('fxB').innerHTML=h;
+ $('fxa').onclick=function(){var d=FX;if(!d)return;var i=(eye==1)?1:0;fxSend(0,d[i][0]?0:1,true);fxFill(true);};
+ $('fxc').oninput=function(){fxSend(1,parseInt(this.value.slice(1),16),false);};$('fxc').onchange=function(){fxSend(1,parseInt(this.value.slice(1),16),true);};
+ FXR.forEach(function(c){var e=$('fxs'+c[0]),k=c[0];e.oninput=function(){$('vfx'+k).textContent=this.value+c[4];fxSend(k,this.value,false);};e.onchange=function(){fxSend(k,this.value,true);};});
+ [['fxSp',5],['fxDr',6],['fxRf',7]].forEach(function(g){document.querySelectorAll('#'+g[0]+' button').forEach(function(b){b.onclick=function(){fxSend(g[1],b.dataset.v,true);fxFill(true);};});});
+ $('fxZ').onclick=function(){[[0,0],[1,9200895],[2,3],[3,70],[4,100],[5,1],[6,0],[7,0],[8,100],[9,150]].forEach(function(p){fxSend(p[0],p[1],true);});fxFill(true);};}
+function fxFill(force){fxBuild();
+ if(!FXBUSY&&(!FX||(Date.now()-FXF0>4000&&Date.now()-FXT0>2500))){FXBUSY=1;FXF0=Date.now();fetch('/fx').then(function(r){return r.json();}).then(function(j){FX=j;FXBUSY=0;fxFill(true);}).catch(function(){FXBUSY=0;});}
+ if(!FX)return;if(!force&&Date.now()-FXT0<1500)return;
+ var d=FX[(eye==1)?1:0];function h6(v){return '#'+('000000'+(v>>>0).toString(16)).slice(-6);}
+ $('fxa').className='sw'+(d[0]?' on':'');if(document.activeElement!==$('fxc'))$('fxc').value=h6(d[1]);
+ FXR.forEach(function(c){var e=$('fxs'+c[0]);if(document.activeElement!==e)e.value=d[c[0]];$('vfx'+c[0]).textContent=d[c[0]]+c[4];});
+ [['fxSp',5],['fxDr',6],['fxRf',7]].forEach(function(g){document.querySelectorAll('#'+g[0]+' button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d[g[1]]?' on':'');});});}
+function rgFill(){var s=sel(),on=s.length>0&&s.some(function(o){return o.p==12;});$('rgP').style.display=on?'':'none';if(!on||!S||!S.ld||Date.now()-ciT0<1500)return;
+ var d=S.ld,i=(eye==1)?1:0;function h6(v){return '#'+('000000'+(v>>>0).toString(16)).slice(-6);}
+ if(document.activeElement!==$('rgCa'))$('rgCa').value=h6(d['ga'+i]);if(document.activeElement!==$('rgCb'))$('rgCb').value=h6(d['gb'+i]);
+ $('rgRbB').className='sw'+(d['gr'+i]?' on':'');$('rgPzB').className='sw'+(d['gz'+i]?' on':'');if(document.activeElement!==$('rgW'))$('rgW').value=d['gw'+i];$('vRgW').textContent=d['gw'+i]+' px';
+ document.querySelectorAll('#rgSp button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d['gs'+i]?' on':'');});$('rgCb').parentNode.style.display=d['gr'+i]?'none':'';$('rgCa').previousSibling.textContent=d['gr'+i]?'Color (no se usa en arcoíris)':'Color 1';}
+function rgSend(k,v,fin){ciSend(k,v,fin);}
+var REN=['Humana','Gato','Serpiente','Cabra','Oveja','Pulpo','Elíptica','Rendija','Personalizada'],RES=[[4,'Sombra del borde del iris',0,100],[5,'Resplandor de la pupila',0,100],[6,'Ancho del resplandor',0,100]],REC=[[0,'Color del centro'],[1,'Color exterior'],[2,'Color de las zonas oscuras']],reOk=0,reT0=0;
+function reSl(k,t,mn,mx){return '<div class="sld"><div class="sh"><span>'+t+'</span><output id="vre'+k+'"></output></div><input type="range" id="rs'+k+'" min="'+mn+'" max="'+mx+'"></div>';}
+function reSw(k,t){return '<div class="swr"><span>'+t+'</span><button class="sw" id="rb'+k+'"></button></div>';}
+function reSend(k,v,fin){reT0=Date.now();if(RE){[0,1].forEach(function(i){if(eye==2||eye==i)RE[i][k]=+v;});}var key='re'+k,go=function(){delete ciTm[key];req('/lid?eye='+eye+'&rk='+k+'&rv='+v);};if(fin){if(ciTm[key]){clearTimeout(ciTm[key]);delete ciTm[key];}go();}else if(!ciTm[key])ciTm[key]=setTimeout(go,250);}
+function reBuild(){if(reOk)return;reOk=1;var h='';
+ REC.forEach(function(c){h+='<div class="swr"><span>'+c[1]+'</span><input type="color" id="rc'+c[0]+'"></div>';});
+ RES.forEach(function(c){h+=reSl(c[0],c[1],c[2],c[3]);});
+ h+='<div class="sld"><div class="sh"><span>Tipo de pupila</span></div><div class="row" id="reTy" style="flex-wrap:wrap">';
+ REN.forEach(function(n,k){h+='<button class="nsh" data-v="'+k+'">'+n+'</button>';});
+ h+='</div></div><div id="reCu">'+reSl(18,'Proporción de la pupila (ancho / alto)',30,300)+reSl(19,'Forma (rombo, elipse, rectángulo)',0,100)+'</div>';
+ h+=reSl(20,'Tamaño de la pupila',30,125)+reSl(14,'Dilatación (con la automática: el máximo)',0,100)+reSw(15,'Dilatación automática');
+ h+='<div class="sld" id="reSpW"><div class="sh"><span>Velocidad de la dilatación</span></div><div class="row" id="reSp"><button class="nsh" data-v="0">Lenta</button><button class="nsh" data-v="1">Normal</button><button class="nsh" data-v="2">Rápida</button></div></div>';
+ h+=reSw(17,'Reacción a la luz simulada')+'<div class="row"><button class="nsh" id="reFl">Destello de luz</button></div>';
+ h+='<small class="hint">Un solo dibujo de iris: aquí solo se cambian colores, sombra, resplandor y pupila.</small>';
+ $('reB').innerHTML=h;
+ REC.forEach(function(c){var e=$('rc'+c[0]),k=c[0];e.oninput=function(){reSend(k,parseInt(this.value.slice(1),16),false);};e.onchange=function(){reSend(k,parseInt(this.value.slice(1),16),true);};});
+ RES.concat([[14,'',0,100,'%'],[18,'',30,300,'%'],[19,'',0,100,'%'],[20,'',30,125,'%']]).forEach(function(c){var e=$('rs'+c[0]),k=c[0],u=c[4]||'%';e.oninput=function(){$('vre'+k).textContent=this.value+u;reSend(k,this.value,false);};e.onchange=function(){reSend(k,this.value,true);};});
+ document.querySelectorAll('#reTy button').forEach(function(b){b.onclick=function(){reSend(13,b.dataset.v,true);reFill(true);};});
+ document.querySelectorAll('#reSp button').forEach(function(b){b.onclick=function(){reSend(16,b.dataset.v,true);reFill(true);};});
+ [15,17].forEach(function(k){$('rb'+k).onclick=function(){var d=RE;if(!d)return;var i=(eye==1)?1:0;reSend(k,d[i][k]?0:1,true);reFill(true);};});
+ $('reFl').onclick=function(){req('/lid?eye='+eye+'&rf=1');};
+ }
+var reF0=0,reBusy=0,RE=null;
+function reFill(force){var s=sel(),on=s.length>0&&s.some(function(o){return o.p==13;});$('reP').style.display=on?'':'none';if(!on)return;reBuild();if(!reBusy&&(!RE||(Date.now()-reF0>4000&&Date.now()-reT0>2500))){reBusy=1;reF0=Date.now();fetch('/re').then(function(r){return r.json();}).then(function(j){RE=j;reBusy=0;reFill(true);}).catch(function(){reBusy=0;});}if(!RE)return;if(!force&&Date.now()-reT0<1500)return;
+ var d=RE[(eye==1)?1:0];function h6(v){return '#'+('000000'+(v>>>0).toString(16)).slice(-6);}
+ REC.forEach(function(c){var e=$('rc'+c[0]);if(document.activeElement!==e)e.value=h6(d[c[0]]);});
+ RES.concat([[14,'',0,100,'%'],[18,'',30,300,'%'],[19,'',0,100,'%'],[20,'',30,125,'%']]).forEach(function(c){var e=$('rs'+c[0]);if(document.activeElement!==e)e.value=d[c[0]];$('vre'+c[0]).textContent=d[c[0]]+(c[4]||'%');});
+ document.querySelectorAll('#reTy button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d[13]?' on':'');});
+ document.querySelectorAll('#reSp button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d[16]?' on':'');});
+ $('rb15').className='sw'+(d[15]?' on':'');$('rb17').className='sw'+(d[17]?' on':'');$('reSpW').style.display=d[15]?'':'none';$('reCu').style.display=d[13]==8?'':'none';}
+function neShow(){rgFill();reFill();glFill();fxFill();rcShow();var s=sel(),on=s.length>0&&s.some(function(o){return o.p==11;});$('lds7').style.display=on?'':'none';if(on&&S&&S.ld&&Date.now()-ldT0>1500)neFill();}
+var neOl=1,NE_EMO=null,emFx=0;
+function neLay(emo){if(NE_EMO===emo)return;NE_EMO=emo;var m=$('lds7'),ed=$('neEd'),ap=function(c,id){c.appendChild($(id));};
+ (emo?['neCiW','neCW','neGW','neOnW','neOw','neOcW','neIsW']:['neCW','nePW','nePcW','neShW','neCiW','neIsW','neIcR','neRW','neGW','neOnW','neOw','neOcW','neSW']).forEach(function(id){ap(m,id);});
+ if(emo){m.appendChild(ed);['neRW','neSW','neIcR'].forEach(function(id){ap(ed,id);});}
+ m.appendChild($('neHT'));}
+function neVis(d,i,emo){var sh=function(id,on){$(id).style.display=on?'':'none';},ci=emo?(BK?bkV('nc'):1):1,so=d['no'+i],p=d['np'+i],ic=(d['nh'+i]==4&&p);
+ sh('neCW',ci);sh('neGW',ci);sh('neOnW',ci);sh('neOw',ci&&so);sh('neOcW',ci&&so);sh('nePW',!emo);sh('neShW',!emo);sh('neHT',!emo);sh('neEd',emo);
+ sh('neCiW',emo||ic);sh('neIsW',emo||ic);sh('neIcR',emo||ic);sh('nePcW',!emo&&!ic);
+ $('neC').style.height=emo?'44px':'56px';document.querySelector('#neCW .skr').style.display=emo?'none':'';
+ $('neIsL').textContent=emo?'Emote pupila:':'Icono de la pupila';$('neSL').textContent=emo?'Tamaño de la pupila (emote)':'Tamaño de la pupila';
+ var oc=d['oc'+i]|0;if(document.activeElement!==$('neOc'))$('neOc').value=(oc&16777216)?hx(oc&16777215):'#0c0c0e';
+ if(emo&&(!p||d['nh'+i]!=4)&&!(eye==2&&d.ci0!=d.ci1)&&Date.now()-emFx>2500){emFx=Date.now();if(!p)neSet('np',1);if(d['nh'+i]!=4)neSet('nh',4);}}
+function neFill(){var d=S.ld,i=(eye==1)?1:0,c=d['nc'+i],p=d['np'+i],z=d['ps'+i];neLay(!!d['ci'+i]);
+ if(document.activeElement!==$('neC'))$('neC').value=hx(c);$('vNe').textContent=hx(c).toUpperCase();
+ $('neP').className='sw'+(p?' on':'');if(document.activeElement!==$('neR'))$('neR').value=d['nr'+i];$('vNR').textContent=d['nr'+i]+'°';document.querySelectorAll('#neGr button').forEach(function(b){b.className='nsh'+(+b.dataset.g==d['ng'+i]?' on':'');});var so=d['no'+i];if(so>0)neOl=so;$('neOn').className='sw'+(so?' on':'');if(document.activeElement!==$('neO'))$('neO').value=so||neOl;$('vNO').textContent=so>1?((so-1)+' px'):'fino';document.querySelectorAll('#neSh button').forEach(function(b){b.className='nsh'+(+b.dataset.s==d['nh'+i]?' on':'');});if(document.activeElement!==$('neS'))$('neS').value=z;$('vNS').textContent=p?(z+'%'):'sin pupila';
+ if(document.activeElement!==$('nePc'))$('nePc').value=hx(d['pc'+i]);$('vNPc').textContent=hx(d['pc'+i]).toUpperCase();
+ neVis(d,i,NE_EMO);neIcFill(d,i,p);
+ $('neW').textContent=NE_EMO?('Color del círculo'+(eye==2?'':(eye==0?' · izq.':' · der.'))):(eye==2?'Color de los dos ojos':(eye==0?'Color del ojo izquierdo':'Color del ojo derecho'));}
+function anFill(){var d=S&&S.ld,c=$('anC');if(!d){c.style.display='none';return;}
+ var ee=(eye==2)?[0,1]:[eye==1?1:0],kd=ee.map(function(i){var o=i?S.r:S.l;if(d['ks'+i]&&d['xe'+i]>=52)return 1;if(o.p==11&&d['nh'+i]==4&&d['np'+i])return 2;return 0;}),any=kd.some(function(k){return k>0;});
+ c.style.display=any?'':'none';if(!any||Date.now()-ciT0<1500)return;
+ var emo=kd.some(function(k){return k==1;}),i=ee[kd[0]>0?0:1],an=d['an'+i];window._an=an;$('anF').style.display=emo?'none':'';$('anFi').style.display=emo?'none':'';
+ if(emo&&(an==4||an==6))an=0;{var nrE=emo&&ee.some(function(j){return d['ks'+j]&&emNR(d['xe'+j]-52);});document.querySelector('#neAn button[data-a="1"]').style.display=nrE?'none':'';}
+ document.querySelectorAll('#neAn button').forEach(function(b){b.className='nsh'+(+b.dataset.a==an?' on':'');});document.querySelectorAll('#neAv button').forEach(function(b){b.className='nsh'+(+b.dataset.v==d['av'+i]?' on':'');});$('neAvW').style.display=an?'':'none';window._an=an;$('anOn').className='sw'+(an?' on':'');$('anOpt').style.display=an?'':'none';}
+function neIcFill(d,i,p){var on=(d['nh'+i]==4&&p)||NE_EMO;if(!on||Date.now()-ciT0<1500)return;
+ var k=d['ni'+i],km=KWM[k],kn=KWN[k],kc=d['kc'+i],ko=d['ko'+i],kt=d['kt'+i];if(document.activeElement!==$('neIs'))$('neIs').value=k;
+ $('neIo').className='sw'+(ko?' on':'');$('neIkW').style.display=ko?'none':'';$('neIk').value=kt;$('vNIk').textContent=(kt>=0?'+'+kt:(kt*0.375).toFixed(1))+' px';
+ for(var j=0;j<4;j++){var u=!!(km&(1<<j));$('nic'+j).parentNode.style.display=u?'':'none';$('nik'+j).textContent=kn[j];if(kc&&document.activeElement!==$('nic'+j))$('nic'+j).value='#'+('000000'+(kc[j]>>>0).toString(16)).slice(-6);}}
+function neSet(k,v){if(!S||!S.ld)return;var d=S.ld;ldT0=Date.now();if(eye==2){d[k+'0']=v;d[k+'1']=v;ldQ[k+'b']=v;delete ldQ[k+'0'];delete ldQ[k+'1'];}else{d[k+eye]=v;delete ldQ[k+'b'];ldQ[k+eye]=v;}ldPump();neFill();}
+$('neC').oninput=function(){neSet('nc',parseInt(this.value.slice(1),16));};
+document.querySelectorAll('.nep').forEach(function(b){b.onclick=function(){neSet('nc',parseInt(b.dataset.c,16));};});
+$('nePc').oninput=function(){neSet('pc',parseInt(this.value.slice(1),16));};
+$('nePcr').onclick=function(){neSet('pc',0);};
+$('neP').onclick=function(){if(!S||!S.ld)return;var i=(eye==1)?1:0;neSet('np',S.ld['np'+i]?0:1);};
+$('neS').oninput=function(){neSet('ps',+this.value);};
+$('neR').oninput=function(){neSet('nr',+this.value);};
+$('neRr').onclick=function(){neSet('nr',0);};
+document.querySelectorAll('#neGr button').forEach(function(b){b.onclick=function(){neSet('ng',+b.dataset.g);};});
+$('neO').oninput=function(){neSet('no',+this.value);};
+$('neOr').onclick=function(){neOl=1;neSet('no',1);};
+$('neOc').oninput=function(){neSet('oc',16777216|parseInt(this.value.slice(1),16));};
+$('neOcr').onclick=function(){neSet('oc',0);};
+$('neOn').onclick=function(){if(!S||!S.ld)return;var i=(eye==1)?1:0;neSet('no',S.ld['no'+i]?0:neOl);};
+document.querySelectorAll('#neSh button').forEach(function(b){b.onclick=function(){neSet('nh',+b.dataset.s);};});
+$('neSr').onclick=function(){neSet('ps',100);};
+$('rgCa').oninput=function(){rgSend('rga',parseInt(this.value.slice(1),16),false);};$('rgCa').onchange=function(){rgSend('rga',parseInt(this.value.slice(1),16),true);};
+$('rgCb').oninput=function(){rgSend('rgb',parseInt(this.value.slice(1),16),false);};$('rgCb').onchange=function(){rgSend('rgb',parseInt(this.value.slice(1),16),true);};
+$('rgW').oninput=function(){$('vRgW').textContent=this.value+' px';rgSend('rgw',this.value,false);};$('rgW').onchange=function(){rgSend('rgw',this.value,true);};
+$('rgWz').onclick=function(){$('rgW').value=11;$('vRgW').textContent='11 px';rgSend('rgw',11,true);};
+$('rgRbB').onclick=function(){var d=S&&S.ld;if(!d)return;var i=(eye==1)?1:0,nv=d['gr'+i]?0:1;if(eye!=1)d.gr0=nv;if(eye!=0)d.gr1=nv;ciT0=0;ldT0=Date.now();req('/lid?eye='+eye+'&rgr='+nv);rgFill();};
+$('rgPzB').onclick=function(){var d=S&&S.ld;if(!d)return;var i=(eye==1)?1:0,nv=d['gz'+i]?0:1;if(eye!=1)d.gz0=nv;if(eye!=0)d.gz1=nv;ciT0=0;ldT0=Date.now();req('/lid?eye='+eye+'&rgz='+nv);rgFill();};
+document.querySelectorAll('#rgSp button').forEach(function(b){b.onclick=function(){ciT0=0;ldT0=Date.now();rgSend('rgs',b.dataset.v,true);};});
+$('neIs').onchange=function(){ciT0=0;ldT0=Date.now();ciSend('ni',this.value,true);};
+document.querySelectorAll('#neAn button').forEach(function(b){b.onclick=function(){ciT0=0;ldT0=Date.now();var d=S&&S.ld;if(d){if(eye!=1)d.an0=+b.dataset.a;if(eye!=0)d.an1=+b.dataset.a;anFill();}ciSend('an',b.dataset.a,true);};});
+document.querySelectorAll('#neAv button').forEach(function(b){b.onclick=function(){ciT0=0;ldT0=Date.now();var d=S&&S.ld;if(d){if(eye!=1)d.av0=+b.dataset.v;if(eye!=0)d.av1=+b.dataset.v;anFill();}ciSend('av',b.dataset.v,true);};});
+$('anOn').onclick=function(){ciT0=0;ldT0=Date.now();var d=S&&S.ld;if(!d)return;var nv=window._an?0:1;if(eye!=1)d.an0=nv;if(eye!=0)d.an1=nv;anFill();ciSend('an',nv,true);};
+$('neIo').onclick=function(){var d=S&&S.ld;if(!d)return;var i=(eye==1)?1:0,nv=d['ko'+i]?0:1;if(eye!=1)d.ko0=nv;if(eye!=0)d.ko1=nv;ldT0=Date.now();ciT0=0;req('/lid?eye='+eye+'&ko='+nv);neFill();};
+$('neIk').oninput=function(){var t=+this.value;$('vNIk').textContent=(t>=0?'+'+t:(t*0.375).toFixed(1))+' px';ciSend('kt'+(eye==2?'b':eye),t,false);};$('neIk').onchange=function(){ciSend('kt'+(eye==2?'b':eye),+this.value,true);};
+$('neIkr').onclick=function(){$('neIk').value=0;$('vNIk').textContent='+0 px';ciSend('kt'+(eye==2?'b':eye),0,true);};
+$('neIcr').onclick=function(){ciT0=0;ldT0=Date.now();ciSend('kcr',1,true);};
+[0,1,2,3].forEach(function(j){$('nic'+j).oninput=function(){ciSend('kc'+j,parseInt(this.value.slice(1),16),false);};$('nic'+j).onchange=function(){ciSend('kc'+j,parseInt(this.value.slice(1),16),true);};});
+var IPR=100;
+function ipGet(){var d=S&&S.ld;if(!d)return[0,0];if(eye==2)return[(d.ix1-d.ix0)/2,(d.iy0+d.iy1)/2];return eye==0?[d.ix0,d.iy0]:[d.ix1,d.iy1];}
+function ipPaint(){if(!S||!S.ld)return;var v=ipGet(),x=Math.round(v[0]*10)/10,y=Math.round(v[1]*10)/10;
+ $('ik').style.left=((x/IPR+1)*50)+'%';$('ik').style.top=((y/IPR+1)*50)+'%';
+ $('vI').textContent=(eye==2?'separaci\u00f3n '+x+' \u00b7 vertical '+y:'x '+x+' \u00b7 y '+y)+'%';
+ $('iHint').textContent=eye==2?'Los dos ojos a la vez: a la derecha = iris m\u00e1s separados, a la izquierda = m\u00e1s juntos; arriba/abajo mueve los dos. Se limita al contorno de la ventana, igual que la mirada.':'Solo este ojo: se mueve hacia donde arrastres. Se limita al contorno de la ventana, igual que la mirada.';}
+function ipSet(x,y){if(!S||!S.ld)return;x=Math.max(-IPR,Math.min(IPR,Math.round(x)));y=Math.max(-IPR,Math.min(IPR,Math.round(y)));var d=S.ld;ldT0=Date.now();
+ if(eye==2){d.ix0=-x;d.ix1=x;d.iy0=y;d.iy1=y;ldQ.ix0=-x;ldQ.ix1=x;ldQ.iy0=y;ldQ.iy1=y;}
+ else if(eye==0){d.ix0=x;d.iy0=y;ldQ.ix0=x;ldQ.iy0=y;}else{d.ix1=x;d.iy1=y;ldQ.ix1=x;ldQ.iy1=y;}
+ ldPump();ipPaint();}
+var ipDrag=false;
+function ipMove(e){var r=$('ii').getBoundingClientRect();ipSet(((e.clientX-r.left)/r.width*2-1)*IPR,((e.clientY-r.top)/r.height*2-1)*IPR);}
+$('ipad').addEventListener('pointerdown',function(e){e.preventDefault();ipDrag=true;try{this.setPointerCapture(e.pointerId);}catch(x){}ipMove(e);});
+$('ipad').addEventListener('pointermove',function(e){if(ipDrag){e.preventDefault();ipMove(e);}});
+['pointerup','pointercancel'].forEach(function(ev){$('ipad').addEventListener(ev,function(){ipDrag=false;});});
+function ipNudge(dx,dy){var v=ipGet();ipSet(v[0]+dx*2,v[1]+dy*2);}
+$('ipL').onclick=function(){ipNudge(-1,0);};$('ipR').onclick=function(){ipNudge(1,0);};$('ipU').onclick=function(){ipNudge(0,-1);};$('ipD').onclick=function(){ipNudge(0,1);};
+$('ldS').oninput=function(){var v=+this.value;ldSet('sep',v);$('vS').textContent=v+' px';};
+$('fpsS').oninput=function(){var v=+this.value;ldSet('fpl',v);$('vFp').textContent=v;};
+$('briS').oninput=function(){var v=+this.value;ldSet('bri',v);$('vBr').textContent=v+' %';};
+$('ldSV').oninput=function(){var v=+this.value;ldSet('sev',v);$('vSV').textContent=v+' px';};$('sevRz').onclick=function(){ldSet('sev',0);ldFill();};
+var toTm=0;function toast(t,ms){var e=$('ldTo');e.textContent=t;e.style.display='block';clearTimeout(toTm);toTm=setTimeout(function(){e.style.display='none';},ms||1600);}
+q('phG').forEach(function(b){b.onclick=function(){if(!S||!S.ld)return;var v=+b.dataset.p;toast('Cargando ojo de foto… (libera la memoria del otro modo)',2200);if(!S.bl)S.bl={};[0,1].forEach(function(i){if(eye!=2&&eye!=i)return;S.bl['mm'+i]=0;S.bl['pp'+i]=1;S.ld['ks'+i]=0;});S.bl.pe=v;ldPaint();req('/lid?eye='+eye+'&pe='+v+'&md=3');};});q('hsR').forEach(function(b){b.onclick=function(){if(!S)return;if(!S.bl)S.bl={};S.bl.hs=+b.dataset.v;ldPaint();req('/lid?hs='+b.dataset.v);};});q('hpR').forEach(function(b){b.onclick=function(){if(!S)return;if(!S.bl)S.bl={};S.bl.hp=+b.dataset.v;S.bl.hd=1;ldPaint();req('/lid?hp='+b.dataset.v+'&hd=1');};});
+$('hdS').onclick=function(){if(!S)return;if(!S.bl)S.bl={};S.bl.hd=S.bl.hd?0:1;ldPaint();req('/lid?hd='+S.bl.hd);};$('hzS').oninput=function(){var v=+this.value;if(!S.bl)S.bl={};S.bl.hz=v;$('vhz').textContent=v+' %';ldSet('hz',v);};
+$('phC').onchange=function(){var c=parseInt(this.value.slice(1),16);if(S&&S.bl)S.bl.pk=c;req('/lid?pks='+c);};$('phO').onclick=function(){if(S&&S.bl)S.bl.pk=0;req('/lid?pks=0');};
+q('md').forEach(function(b){b.onclick=function(){if(!S||!S.ld)return;var v=+b.dataset.v;if(v==1||v==2||v==3||v==5)toast('Cargando '+(v==2?'persianas':(v==1?'expresiones':(v==5?'emotes':'párpados de foto')))+'… (libera la memoria del otro modo)',2200);if(!S.bl)S.bl={};var wf=[0,1].map(function(i){return !S.bl['mm'+i]&&(!S.ld.on||S.bl['fx'+i]);}),on0=S.ld.on?1:0;if(v==0||v==1||v==3||v==5)S.ld.on=1;[0,1].forEach(function(i){if(eye!=2&&eye!=i){S.bl['fx'+i]=(S.ld.on&&wf[i])?1:0;return;}S.bl['mm'+i]=(v==2)?1:0;S.bl['pp'+i]=(v==3)?1:0;S.ld['ks'+i]=(v==1||v==5)?1:0;if(v==1&&S.ld['xe'+i]>=52)S.ld['xe'+i]=32;if(v==5&&S.ld['xe'+i]<52)S.ld['xe'+i]=52;S.bl['fx'+i]=(v==4&&on0)?1:0;});var any=[0,1].some(function(i){return !S.bl['mm'+i]&&!S.bl['fx'+i];});if(!any){S.ld.on=0;S.bl.fx0=S.bl.fx1=0;}ldPaint();req('/lid?eye='+eye+'&md='+v);};});
+function lcFill(){if(!S||!S.bl)return;var v=S.bl.lc;if(document.activeElement!==$('lcC'))$('lcC').value=hx(v);$('vLc').textContent=hx(v).toUpperCase();}
+function lcSet(v){if(!S||!S.bl)return;ldT0=Date.now();S.bl.lc=v;ldQ.lc=v;ldPump();lcFill();}
+$('lcC').oninput=function(){lcSet(parseInt(this.value.slice(1),16));};$('lcRz').onclick=function(){lcSet(0x16121C);};
+var blLk=false,BD={p:[40,120],r:[0,0],c:[0,0]},BR={p:[-20,180],r:[-45,45],c:[-60,60]},BN={p:['Posición (altura del borde)','arriba','abajo'],r:['Giro','antihorario','horario'],c:['Curvatura','el centro sube','el centro baja']};
+function blEyes(){return eye==2?[0,1]:[eye];}
+function blVe(){return eye==1?1:0;}
+function blSet(t,b,v){if(!S||!S.bl)return;ldT0=Date.now();blEyes().forEach(function(e){S.bl[t][e][b]=v;ldQ['q'+t+b+'e'+e]=v;});ldPump();}
+function blSetO(t,v){if(!S||!S.bl)return;ldT0=Date.now();blEyes().forEach(function(e){S.bl[t][e]=v;ldQ['qL'+t+e]=v;});ldPump();}
+function blMove(t,b,v){if(!S||!S.bl)return;var ve=blVe(),dl=v-S.bl[t][ve][b];blSet(t,b,v);if(blLk){var c=1-b,w=Math.max(BR[t][0],Math.min(BR[t][1],S.bl[t][ve][c]+dl));blSet(t,c,w);}blFill();}
+var blB=0;
+function blOt(){return eye==0?1:(eye==1?0:1);}
+(function(){var h='<div class="swr"><span>Encendida</span><button class="sw" id="bo"></button></div>';
+ ['p','r','c'].forEach(function(t){h+='<div class="sld"><div class="sh"><span>'+BN[t][0]+'</span><output id="vb'+t+'"></output><button class="rz" id="br'+t+'" title="Restablecer">&#8634;</button></div><div class="rg"><input type="range" id="b'+t+'" min="'+BR[t][0]+'" max="'+BR[t][1]+'"><i class="gh" id="gh'+t+'"></i></div><div class="ends"><span>'+BN[t][1]+'</span><span>'+BN[t][2]+'</span></div></div>';});
+ h+='<div class="sld"><div class="sh"><span>Color</span><output id="vbkc"></output><button class="rz" id="bkcr" title="Negro">&#8634;</button></div><input type="color" id="bkc" value="#000000" style="width:100%;height:44px;padding:2px;border-radius:12px;border:2px solid #444;background:#222"></div>';
+ $('blBox').innerHTML=h;
+ q('bBn').forEach(function(b){b.onclick=function(){blB=+b.dataset.b;blFill();};});
+ ['p','r','c'].forEach(function(t){$('b'+t).oninput=function(){blMove(t,blB,+this.value);};$('br'+t).onclick=function(){blMove(t,blB,BD[t][blB]);};});
+ $('bo').onclick=function(){if(!S||!S.bl)return;blSet('o',blB,S.bl.o[blVe()][blB]?0:1);blFill();};
+ $('bkc').oninput=function(){blSet('k',blB,parseInt(this.value.slice(1),16));blFill();};$('bkcr').onclick=function(){blSet('k',blB,0);blFill();};
+ $('bIr').onclick=function(){if(!S||!S.bl)return;S.bl.i=S.bl.i?0:1;ldT0=Date.now();ldQ.qi=S.bl.i;ldPump();blFill();ldPaint();};
+ $('bOe').onclick=function(){if(!S||!S.bl)return;blSetO('e',S.bl.e[blVe()]?0:1);blFill();};
+ $('bOt').oninput=function(){blSetO('t',+this.value);blFill();};$('bOtr').onclick=function(){blSetO('t',2);blFill();};
+ $('bOy').oninput=function(){blSetO('y',parseInt(this.value.slice(1),16));blFill();};$('bOyr').onclick=function(){blSetO('y',0);blFill();};
+ $('bLk').onclick=function(){blLk=!blLk;this.className='sw'+(blLk?' on':'');};
+ $('bRs').onclick=function(){if(!S||!S.bl)return;if(!confirm('¿Restablecer las persianas (posición, inclinación, curva y colores) a como venían?'))return;[0,1].forEach(function(b){['p','r','c'].forEach(function(t){blSet(t,b,BD[t][b]);});blSet('k',b,0);blSet('o',b,1);});blSetO('e',0);blSetO('t',2);blSetO('y',0);blFill();};})();
+function blFill(){if(!S||!S.bl)return;var d=S.bl,ve=blVe(),ot=blOt(),b=blB,on=ot?'Der. ':'Izq. ';
+ ['p','r','c'].forEach(function(t){var e=$('b'+t),v=d[t][ve][b],w=d[t][ot][b],r=BR[t],u=(t=='r'?'°':' px');if(document.activeElement!==e)e.value=v;$('vb'+t).textContent=v+u+' · '+on+w+u;var g=$('gh'+t);g.style.left='calc(14px + (100% - 28px) * '+((w-r[0])/(r[1]-r[0]))+')';g.style.display=(v==w)?'none':'';});
+ $('bo').className='sw'+(d.o[ve][b]?' on':'');if(document.activeElement!==$('bkc'))$('bkc').value=hx(d.k[ve][b]);$('vbkc').innerHTML=hx(d.k[ve][b]).toUpperCase()+' · '+on+'<i class="gsw" style="background:'+hx(d.k[ot][b])+'"></i>';
+ $('bIr').className='sw'+(d.i?' on':'');$('bOe').className='sw'+(d.e[ve]?' on':'');
+ if(document.activeElement!==$('bOt'))$('bOt').value=d.t[ve];$('vbOt').textContent=d.t[ve]+' px';if(document.activeElement!==$('bOy'))$('bOy').value=hx(d.y[ve]);$('vbOy').textContent=hx(d.y[ve]).toUpperCase();
+ q('bBn').forEach(function(x){x.className=(+x.dataset.b==blB)?'on':'';});blDraw();}
+function blDraw(){if(!S||!S.bl)return;[0,1].forEach(function(ve){var cv=$('blCv'+ve);if(!cv)return;var g=cv.getContext('2d'),d=S.bl,k=104/160;cv.style.outlineColor=(eye==2||eye==ve)?'#c00':'transparent';g.clearRect(0,0,104,104);g.save();g.beginPath();g.arc(52,52,50,0,6.2832);g.clip();
+ if(d.i){g.fillStyle='#eef';g.fillRect(0,0,104,104);var gr=g.createRadialGradient(52,52,4,52,52,26);gr.addColorStop(0,'#400');gr.addColorStop(0.6,'#b00000');gr.addColorStop(1,'#d01010');g.fillStyle=gr;g.beginPath();g.arc(52,52,26,0,6.2832);g.fill();}
+ else{var gr2=g.createRadialGradient(52,52,6,52,52,50);gr2.addColorStop(0,'#400');gr2.addColorStop(0.5,'#b00000');gr2.addColorStop(1,'#d01010');g.fillStyle=gr2;g.fillRect(0,0,104,104);}
+ g.fillStyle='#000';g.beginPath();g.arc(52,52,7,0,6.2832);g.fill();
+ [0,1].forEach(function(b){if(!d.o[ve][b])return;var t=Math.tan((ve?-1:1)*d.r[ve][b]*Math.PI/180),pts=[];for(var x=0;x<=160;x+=8){var u=(x-80)/80;pts.push([x*k,(d.p[ve][b]+(x-80)*t+d.c[ve][b]*(1-u*u))*k]);}
+  g.fillStyle=hx(d.k[ve][b]);g.beginPath();g.moveTo(0,b?120:-10);pts.forEach(function(p){g.lineTo(p[0],p[1]);});g.lineTo(104,b?120:-10);g.closePath();g.fill();
+  if(d.e[ve]){g.strokeStyle=hx(d.y[ve]);g.lineWidth=Math.max(1,d.t[ve]*k);g.beginPath();pts.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});g.stroke();}});g.restore();});}
+$('exS').onchange=function(){if(!S||!S.ld)return;var v=+this.value;toast('Cargando expresión…',1500);ldT0=Date.now();if(eye!=1)S.ld.xe0=v;if(eye!=0)S.ld.xe1=v;req('/lid?eye='+eye+'&xe='+v);};
+var KWM=[7,15,1,9,3,3,3,11,7,3,7,3],kcT0=0,kcTm=0;
+var KWN=[['Contorno','Llama exterior','Llama interior',''],['Contorno','Gota','Brillo de la gota','Blanco'],['Contorno','','',''],['Contorno','','','Brillos blancos'],['Contorno','Lagrima','',''],['Contorno','Lagrima','',''],['Contorno','Lagrima','',''],['Contorno','Agua','','Brillos blancos'],['Contorno','Agua','Brillo',''],['Contorno','Relleno','',''],['Contorno','Relleno','Grieta',''],['Contorno','Relleno','','']];
+function XE(d,e){return e?d.xe1:d.xe0;}
+function kcSend(k,fin){if(!S||!S.ld)return;var h=parseInt($('kc'+k).value.slice(1),16);var d=S.ld;if(eye!=1&&d.kc0)d.kc0[k]=h;if(eye!=0&&d.kc1)d.kc1[k]=h;kcT0=Date.now();var go=function(){kcTm=0;req('/lid?eye='+eye+'&kc'+k+'='+h);};if(fin){if(kcTm){clearTimeout(kcTm);kcTm=0;}go();}else if(!kcTm)kcTm=setTimeout(go,150);}
+for(var kq=0;kq<4;kq++)(function(k){$('kc'+k).oninput=function(){kcSend(k,false);};$('kc'+k).onchange=function(){kcSend(k,true);};})(kq);
+$('kcR').onclick=function(){kcT0=0;req('/lid?eye='+eye+'&kcr=1');};
+$('mrB').onclick=function(){if(!S||!S.ld)return;var d=S.ld,mi=(eye==2)?(d.mr0&&d.mr1):(eye==1?d.mr1:d.mr0),v=mi?0:1;if(eye!=1)d.mr0=v;if(eye!=0)d.mr1=v;ldT0=Date.now();ldPaint();req('/lid?mi'+(eye==2?'b':eye)+'='+v);};
+function kNudge(d){var v=Math.max(-1800,Math.min(1800,(+$('ldK').value)+d));ldApply('K',v);ldFill();}
+$('kM').onclick=function(){kNudge(-1);};$('kP').onclick=function(){kNudge(1);};
+document.querySelectorAll('#lds .rz,#lds2 .rz,#lds3 .rz,#lds4 .rz,#lds5 .rz').forEach(function(b){b.onclick=function(){ldApplyL(b.dataset.k,LD[b.dataset.k].d);ldFill();};});
+$('sepRz').onclick=function(){ldSet('sep',0);ldFill();};$('irRz').onclick=function(){ipSet(0,0);};
+q('sg').forEach(function(b){b.onclick=function(){eye=+b.dataset.e;ldT0=0;paint();};});
+$('ldCl').onclick=function(){if(!S||!S.ld)return;var cs=(eye==2)?[S.ld.c0,S.ld.c1]:[eye==0?S.ld.c0:S.ld.c1],v=cs.every(function(x){return x;})?0:1;if(eye!=1)S.ld.c0=v;if(eye!=0)S.ld.c1=v;ldPaint();req('/lid?eye='+eye+'&cl='+v);};
+$('cpF').onclick=function(){if(!S||!S.ld)return;var v=S.ld.fr?0:1;S.ld.fr=v;ldPaint();req('/lid?fr='+v);};
+function cpNudge(dx,dy){if(!S)return;var es=(eye==2)?[0,1]:[eye];es.forEach(function(i){var o=i==0?S.l:S.r;var x=Math.max(-100,Math.min(100,(o.lx||0)+dx)),y=Math.max(-100,Math.min(100,(o.ly||0)+dy));o.lx=x;o.ly=y;req('/lid?eye='+i+'&x='+x+'&y='+y);});if(es.length)lkSet(es.length==1?(es[0]==0?S.l:S.r).lx:S.l.lx,es.length==1?(es[0]==0?S.l:S.r).ly:S.l.ly);}
+$('cpL').onclick=function(){cpNudge(-1,0);};$('cpR').onclick=function(){cpNudge(1,0);};$('cpU').onclick=function(){cpNudge(0,-1);};$('cpD').onclick=function(){cpNudge(0,1);};
+q('scl').forEach(function(b){b.onclick=function(){if(!S||!S.ld)return;var v=+b.dataset.v;if(v==3){var c=parseInt($('sclC').value.slice(1),16);S.ld.sc=16777216|c;ldPaint();req('/lid?sc=3&scc='+c);return;}S.ld.sc=v;ldPaint();req('/lid?sc='+v);};});
+var sclTm=0;$('sclC').oninput=function(){var c=parseInt(this.value.slice(1),16);if(S&&S.ld){S.ld.sc=16777216|c;}if(sclTm)clearTimeout(sclTm);sclTm=setTimeout(function(){sclTm=0;req('/lid?sc=3&scc='+c);},200);};
+[['ldOn','on'],['ldH','hl']].forEach(function(x){$(x[0]).onclick=function(){if(!S||!S.ld)return;var v=S.ld[x[1]]?0:1;S.ld[x[1]]=v;ldPaint();req('/lid?'+x[1]+'='+v);};});
+$('bkB').onclick=function(){req('/lid?eye='+eye+'&bk=1');};$('bkA').onclick=function(){if(!S||!S.ld||!S.bl)return;var v=(S.ld.ab||S.bl.a)?0:1;S.ld.ab=v;S.bl.a=v;ldT0=Date.now();ldPaint();req('/lid?ab='+v+'&qa='+v);};
+$('ldC').onclick=function(){lkSet(0,0);sel().forEach(function(o){o.lx=0;o.ly=0;});req('/lid?eye='+eye+'&x=0&y=0');};
+function poll(){if(busy||sending||pend||document.hidden)return;busy=true;
+ get('/s').then(function(r){return r.json();}).then(function(j){S=j;if(S.l.p==7&&S.l.ns)S.l.p=S.l.ns==4?14:(S.l.ns==3?13:(S.l.ns==2?12:11));if(S.r.p==7&&S.r.ns)S.r.p=S.r.ns==4?14:(S.r.ns==3?13:(S.r.ns==2?12:11));link(true);paint();}).catch(function(){link(false);}).then(function(){busy=false;});}
+function tryGet(u,n){return get(u).catch(function(e){if(n<=1)throw e;return new Promise(function(r){setTimeout(r,200);}).then(function(){return tryGet(u,n-1);});});}
+var fastUntil=0;
+function req(u){fastUntil=Date.now()+4000;chain=chain.then(function(){return tryGet(u,4);}).catch(function(){}).then(poll);return chain;}
+function send(k,v){req('/set?eye='+eye+'&'+k+'='+v);}
+$('el').onclick=function(){eye=0;ldT0=0;paint();};$('er').onclick=function(){eye=1;ldT0=0;paint();};
+var ciT0=0,ciTm={};
+function ciSend(k,v,fin){ciT0=Date.now();var go=function(){delete ciTm[k];req('/lid?eye='+eye+'&'+k+'='+v);};if(fin){if(ciTm[k]){clearTimeout(ciTm[k]);delete ciTm[k];}go();}else if(!ciTm[k])ciTm[k]=setTimeout(go,250);}
+q('emo').forEach(function(b){b.onclick=function(){if(!S||!S.ld)return;var d=S.ld;
+ if(b.dataset.ci){patLocal();if(S&&S.ld){if(eye!=1)S.ld.ci0=1;if(eye!=0)S.ld.ci1=1;}send('pat','11&ci=1');return;}   // Circulo = ojo neutro con un icono de pupila: funciona con parpados, preset y persianas como cualquier otro ojo
+ toast('Cargando emote…',1800);ldT0=Date.now();d.on=1;d.md=1;
+ var v=52+(+b.dataset.n);if(eye!=1){d.xe0=v;d.ks0=1;}if(eye!=0){d.xe1=v;d.ks1=1;}ldPaint();req('/lid?eye='+eye+'&em='+v);};});
+function patLocal(){var d=S&&S.ld;if(!d)return;if(eye!=1&&d.xe0>=52){d.ks0=d.md?1:0;d.xe0=0;}if(eye!=0&&d.xe1>=52){d.ks1=d.md?1:0;d.xe1=0;}ldPaint();}
+q('pat').forEach(function(b){b.onclick=function(){if(b.dataset.ci){patLocal();if(S&&S.ld){if(eye!=1)S.ld.ci0=1;if(eye!=0)S.ld.ci1=1;}send('pat','11&ci=1');setTimeout(bkLoad,900);return;}patLocal();send('pat',b.dataset.v);setTimeout(bkLoad,900);};});
+q('spd').forEach(function(b){b.onclick=function(){sel().forEach(function(o){o.sp=+b.dataset.v;});paint();send('spd',b.dataset.v);};});
+[['tn','sn'],['tm','sm']].forEach(function(x){$(x[0]).onclick=function(){var s=sel();
+ var on=s.length>0&&s.every(function(o){return o[x[1]]==1;});s.forEach(function(o){o[x[1]]=on?0:1;});paint();send(x[1],on?0:1);};});   // el interruptor cambia de inmediato; el ojo confirma al responder
+function cfg(e,o){return '/set?eye='+e+'&pat='+o.p+'&sn='+o.sn+'&sm='+o.sm+'&spd='+o.sp;}
+var cpW=1;
+function cpPaint(){q('cpW').forEach(function(b){b.className=(+b.dataset.w==cpW)?'on':'';});}
+q('cpW').forEach(function(b){b.onclick=function(){cpW=+b.dataset.w;cpPaint();};});cpPaint();
+function cpDo(m){if(!S)return;if(cpW!=2){if(m==1)req(cfg(1,S.l));else if(m==2)req(cfg(0,S.r));else{var a=S.l,b=S.r;req(cfg(0,b));req(cfg(1,a));}}
+ req('/lid?cp='+m+'&cw='+(cpW==1?2:(cpW==2?1:3)));}
+$('c1').onclick=function(){cpDo(1);};$('c2').onclick=function(){cpDo(2);};$('c3').onclick=function(){cpDo(3);};
+requestAnimationFrame(function(t){tl=t;tick(t);});
+var BK=null;
+function bkV(k){return (eye==1)?BK[k+'1']:BK[k+'0'];}
+function bkSet(k,v){if(eye!=1)BK[k+'0']=v;if(eye!=0)BK[k+'1']=v;}
+function bkShow(){if(!BK)return;if(document.activeElement!==$('bkS0'))$('bkS0').value=bkV('mn');if(document.activeElement!==$('bkS1'))$('bkS1').value=bkV('mx');$('vbk0').textContent=(bkV('mn')/10).toFixed(1)+' s';$('vbk1').textContent=(bkV('mx')/10).toFixed(1)+' s';if(document.activeElement!==$('bkS2'))$('bkS2').value=bkV('p');if(document.activeElement!==$('bkS3'))$('bkS3').value=bkV('s');if(document.activeElement!==$('bkS4'))$('bkS4').value=bkV('d');$('vbk2').textContent=bkV('p')+' %';$('vbk3').textContent=bkV('s')+' %';$('vbk4').textContent=(bkV('d')/10).toFixed(1)+' s';$('bkTa').className='sw'+(bkV('a')?' on':'');$('neCi').className='sw'+(bkV('nc')?' on':'');$('bkTb').className='sw'+(bkV('b')?' on':'');$('bkW').textContent='Todo este panel cambia '+(eye==2?'los dos ojos':(eye==0?'el ojo izquierdo':'el ojo derecho'))+' (elige arriba izquierdo, derecho o ambos). Si los dos ojos tienen tiempos de parpadeo distintos, cada uno parpadea por su cuenta.';}
+function bkLoad(){tryGet('/bk',3).then(function(r){return r.json();}).then(function(j){BK=j;bkShow();}).catch(function(){setTimeout(function(){if(!BK&&!document.hidden)bkLoad();},3000);});}
+function bkSend(){if(!BK)return;var q='/lid?';['mn','mx','a','b','s','p','d','nc'].forEach(function(k){var n={mn:'bmn',mx:'bmx',a:'tra',b:'trb',s:'trs',p:'trp',d:'trd',nc:'cc'}[k];q+=n+'0='+BK[k+'0']+'&'+n+'1='+BK[k+'1']+'&';});req(q.slice(0,-1));setTimeout(bkLoad,700);}
+$('bkS0').oninput=function(){if(!BK)return;var v=+this.value;bkSet('mn',v);if(bkV('mx')<v)bkSet('mx',v);bkShow();};$('bkS0').onchange=bkSend;
+$('bkS1').oninput=function(){if(!BK)return;var v=+this.value;bkSet('mx',v);if(bkV('mn')>v)bkSet('mn',v);bkShow();};$('bkS1').onchange=bkSend;
+$('bkS2').oninput=function(){if(!BK)return;bkSet('p',+this.value);bkShow();};$('bkS2').onchange=bkSend;$('bkS3').oninput=function(){if(!BK)return;bkSet('s',+this.value);bkShow();};$('bkS3').onchange=bkSend;$('bkS4').oninput=function(){if(!BK)return;bkSet('d',+this.value);bkShow();};$('bkS4').onchange=bkSend;
+$('neCi').onclick=function(){if(!BK)return;bkSet('nc',bkV('nc')?0:1);bkShow();bkSend();if(S&&S.ld)neFill();};
+$('bkTa').onclick=function(){if(!BK)return;bkSet('a',bkV('a')?0:1);bkShow();bkSend();};$('bkTb').onclick=function(){if(!BK)return;bkSet('b',bkV('b')?0:1);bkShow();bkSend();};
+bkLoad();
+poll();var pc=0;setInterval(function(){if(Date.now()<fastUntil||++pc>=5){pc=0;poll();}},400);   // tras tocar algo se consulta cada 0.4 s unos segundos; despues cada 2 s
+function imgQ(){var l=[].slice.call(document.querySelectorAll('img[data-s]'));l.sort(function(a,b){return (a.offsetParent?0:1)-(b.offsetParent?0:1);});var i=0;function nx(){if(i>=l.length)return;var im=l[i++],d=function(){setTimeout(nx,25);};im.onload=d;im.onerror=d;im.src=im.getAttribute('data-s');}nx();}
+setTimeout(imgQ,700);
+$('scB').onclick=function(){if(!S)return;var v=S.so?0:1;S.so=v;paint();req('/pw?scr='+v);};
+$('wfB').onclick=function(){if(!confirm('Se apagará el WiFi y esta página dejará de responder.\n\nPara volver a prenderlo: 4 clics en el botón BOOT de la placa, o reiniciarla.\n\n¿Apagar el WiFi?'))return;get('/pw?wf=0').catch(function(){});toast('WiFi apagado',4000);};
+function tlTxt(v){$('vTl').textContent=v>=95?'apagado':v+' °C';}
+$('tlS').oninput=function(){tlTxt(+this.value);};$('tlS').onchange=function(){var v=+this.value;if(S)S.tl=v;req('/pw?tl='+v);};
+document.addEventListener('visibilitychange',function(){if(!document.hidden){fastUntil=Date.now()+2000;poll();if(!BK)bkLoad();}});
+var LAY={0:['lds','bkS','secLid','lds6','lds9','lds3','secPat','eyeSet','fxP'],1:['lds5','bkS','secLid','lds6','lds9','lds3','secPat','eyeSet','fxP'],2:['lds8','bkS','lds3','secPat','eyeSet','fxP'],3:['secPhG','lds','bkS','secLid','lds3','secPat','eyeSet','fxP'],4:['secPat','eyeSet','fxP'],5:['secEmo','lds5','emP','bkS']};
+var LAYALL=['secPat','eyeSet','fxP','bkS','secPhG','secEmo','lds5','emP','secLid','lds','lds6','lds9','lds8','lds3'],LAYOPEN={0:'lds',1:'lds5',2:'lds8',5:'lds5'},layCur=null;
+function layMode(m){if(m===layCur)return;var first=(layCur===null);layCur=m;var an=$('pwD');if(!an)return;var L=(LAY[m]||[]).slice();LAYALL.forEach(function(id){if(L.indexOf(id)<0)L.push(id);});
+ L.forEach(function(id){var e=$(id);if(e)an.parentNode.insertBefore(e,an);});var o=$(LAYOPEN[m]);if(o&&o.tagName=='DETAILS')o.open=true;if(!first)window.scrollTo(0,0);}
+(function(){var f=$('fj'),b=$('fjM');function set(v){f.className=v?'min':'';b.innerHTML=v?'&#9678;':'&ndash;';b.title=v?'Mostrar la mirada':'Minimizar';try{localStorage.setItem('fjMin',v?'1':'0');}catch(e){}}
+ var v0=false;try{v0=localStorage.getItem('fjMin')=='1';}catch(e){}set(v0);b.onclick=function(e){e.preventDefault();e.stopPropagation();set(f.className!='min');};})();
+</script><div id="ldTo" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c1c22;border:1px solid #555;color:#eee;padding:10px 16px;border-radius:12px;z-index:9;font-size:15px"></div></body></html>
