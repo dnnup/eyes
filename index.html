@@ -110,12 +110,17 @@ details details{background:#262626}
 details.off{opacity:.4;pointer-events:none}
 #eyeSet details{background:none;padding:0;margin-top:0}#reP>summary,#glP>summary,#rgP>summary,#lds7>summary{display:none}#eyeSet #secSpin{margin-top:10px}#eyeSet.emoM>*:not(#anC):not(summary){display:none!important}#eyeSet #neEd{background:#262626;padding:0 12px;margin-top:10px}
 .cp button{padding:10px 2px;font-size:14px}
+
+#tabs{display:flex;gap:4px;margin:2px 0 6px;overflow-x:auto}#tabs button{flex:1 0 auto;padding:9px 8px;font-size:14px;border:none;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:#1a1a1a;color:#bbb}#tabs button.on{background:#2a1111;color:#fff;border-bottom-color:#e33;font-weight:bold}
+[data-tabh]{display:none!important}#tabE{color:#888;text-align:center;margin:30px 0;font-size:15px}
+#prBan{display:none;background:#3a2a00;border:1px solid #c90;border-radius:12px;padding:8px 10px;margin:0 0 6px}#prBan b{display:block;font-size:15px;color:#fc6}#prBan small{display:block;color:#dca;margin:2px 0 6px}#prBan .row button{padding:9px 0}
+.prC{background:#1b1b1b;border-radius:14px;padding:10px 12px;margin-top:10px}.prC b{font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prC small{color:#999;display:block;margin:2px 0 8px}.prC .row{margin-top:6px}.prC .row button{padding:9px 2px;font-size:14px}
 </style></head><body>
 <h1>Sharingan <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
 <div class="eyec" id="el"><div class="ring"><img id="gl" alt=""><img id="ql" class="ov" alt=""></div><div class="tx"><b>Izquierdo</b><span id="nl">&nbsp;</span><small id="tl">&nbsp;</small></div></div>
 <div class="eyec" id="er"><div class="ring"><img id="gr" alt=""><img id="qr" class="ov" alt=""></div><div class="tx"><b>Derecho</b><span id="nr">&nbsp;</span><small id="tr">&nbsp;</small></div></div></div>
-<div id="mbar"><div class="seg" id="sgT"><button data-e="2">Ambos</button><button data-e="0">Izq.</button><button data-e="1">Der.</button></div>
+<div id="mbar"><div id="prBan"><b id="prBt"></b><small>Cambia lo que quieras con los controles. Para cambiar un solo ojo, elige &laquo;Izq.&raquo; o &laquo;Der.&raquo; aqu&iacute; abajo.</small><div class="row"><button id="prBs">Guardar</button><button id="prBc">Cancelar</button></div></div><div class="seg" id="sgT"><button data-e="2">Ambos</button><button data-e="0">Izq.</button><button data-e="1">Der.</button></div>
 <div class="row" id="md"><button data-v="4">Ojo completo</button><button data-v="5">Emote</button><i class="brk"></i><button data-v="0">Párpados</button><button data-v="1">Expresión</button><button data-v="2">Persianas</button><button data-v="3">Ojos reales</button></div>
 <div id="mixC" style="display:none"></div></div>
 <div id="bkS"><div class="swr"><span>Parpadeo</span><button id="bkA" class="sw"></button></div>
@@ -209,6 +214,17 @@ details.off{opacity:.4;pointer-events:none}
 <details id="sclD"><summary>Color del ojo</summary><div class="row" id="scl"><button data-v="0">Blanco</button><button data-v="1">Oscuro</button><button data-v="2">Negro</button><button data-v="3">Otro</button></div><div class="swr" id="sclW" style="display:none"><span>Color libre del blanco del ojo</span><input type="color" id="sclC" value="#ffffff"></div></details>
 <details id="sfD"><summary>Sombra y venas del blanco</summary><div id="sfB"></div></details>
 <small id="ldNo" class="hint" style="display:none">Activa «Párpados» para usar estos controles.</small>
+<details id="agD"><summary>Mirada autom&aacute;tica</summary>
+<div class="swr"><span>Los ojos miran solos</span><button id="agOn" class="sw"></button></div>
+<div class="lab">Movimientos</div><div class="row" id="agM"><button data-b="0">Lados</button><button data-b="1">Arriba / abajo</button><button data-b="2">Diagonal</button></div>
+<div class="row" id="agM2"><button data-b="3">Bizcos</button><button data-b="4">Separados</button><button data-b="5">Al centro</button></div>
+<div class="row" id="agM3"><button data-b="6">Vistazo</button><button data-b="7">Nervioso</button></div>
+<div class="sld"><div class="sh"><span>Espera m&iacute;nima</span><output id="vAgMn"></output></div><input type="range" id="agMn" min="2" max="100"><div class="ends"><span>0.2 s</span><span>10 s</span></div></div>
+<div class="sld"><div class="sh"><span>Espera m&aacute;xima</span><output id="vAgMx"></output></div><input type="range" id="agMx" min="2" max="100"><div class="ends"><span>0.2 s</span><span>10 s</span></div></div>
+<div class="sld"><div class="sh"><span>Qu&eacute; tan lejos mira</span><output id="vAgAm"></output></div><input type="range" id="agAm" min="10" max="100"><div class="ends"><span>poco</span><span>al borde</span></div></div>
+<small class="hint">Tambi&eacute;n puedes meter hasta 8 presets en la mirada autom&aacute;tica: en la pesta&ntilde;a Presets, bot&oacute;n &laquo;Auto&raquo;.</small>
+<div class="lab">Velocidad del movimiento</div><div class="row" id="agSp"><button data-v="0">Lenta</button><button data-v="1">Normal</button><button data-v="2">R&aacute;pida</button><button data-v="3">Instant&aacute;nea</button></div>
+<small class="hint">Elige los movimientos que quieras: los ojos cambian al azar entre ellos, esperando entre la espera m&iacute;nima y la m&aacute;xima. Si mueves el joystick se pausa 4 s y luego sigue. Funciona aunque no haya tel&eacute;fono ni tablet conectados. Se guarda solo.</small></details>
 <div class="lab">Mirada (el joystick está abajo a la derecha)</div><div class="card" id="ldc">
 <div class="seg" id="sg"><button data-e="2" title="Ambos ojos"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5"/></svg>Ambos</button><button data-e="0" title="Ojo izquierdo"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="currentColor"/><circle cx="16.5" cy="12" r="4.5"/></svg>Izq.</button><button data-e="1" title="Ojo derecho"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5" fill="currentColor"/></svg>Der.</button></div>
 
@@ -261,6 +277,12 @@ details.off{opacity:.4;pointer-events:none}
 <div class="sld"><div class="sh"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/></svg><span>Contorno y párpados</span><output id="vY"></output><button class="rz" data-k="Y" title="Restablecer">&#8634;</button></div><input type="range" id="ldY" min="40" max="160"><div class="ends"><span>pequeño</span><span>grande</span></div></div>
 <div class="swr"><span>Mover los dos tamaños juntos</span><button id="szL" class="sw"></button></div>
 <small class="hint">Se aplica al ojo que elijas arriba (ambos, izquierdo o derecho).</small></details>
+<div id="secPre"><div class="lab">Presets</div>
+<div class="row"><button id="prNew">&#65291; Nuevo preset</button></div>
+<small class="hint" id="prInfo"></small>
+<div id="prL"></div>
+<small class="hint">Un preset guarda todo lo que se ve: modo de cada ojo, dise&ntilde;o, expresi&oacute;n, colores, efectos, p&aacute;rpados, persianas y mirada. &laquo;Ver&raquo; lo muestra 4 segundos y regresa. &laquo;Izq.&raquo; / &laquo;Der.&raquo; lo ponen solo en ese ojo. &laquo;Auto&raquo; lo mete en la mirada autom&aacute;tica (hasta 8).</small></div>
+<div id="tabE" data-tabh="1">En este modo no hay nada que ajustar en esta pesta&ntilde;a.</div>
 <details id="pwD"><summary>Pantalla y energía</summary>
 <div class="sld" id="pBr"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Brillo de las pantallas</span><output id="vBr">100 %</output></div><input type="range" id="briS" min="5" max="100" value="100"><div class="ends"><span>m&aacute;s tenue</span><span>m&aacute;ximo</span></div></div>
 <div class="sld" id="pFp"><div class="sh"><span>L&iacute;mite de FPS</span><output id="vFp">60</output></div><input type="range" id="fpsS" min="10" max="60" step="5" value="60"><div class="ends"><span>menos calor</span><span>m&aacute;s fluido</span></div></div>
@@ -484,9 +506,9 @@ function sfFill(force){sfBuild();if(!SF){if(!SFBUSY&&(force||Date.now()-SFF0>400
  var allEm=m.every(function(x){return x==5;});window._emM=allEm;emLay(allEm);$('l5T').textContent=allEm?'Ajustes del emote':'Expresión preset';$('eszL').textContent=allEm?'Tamaño del emote':'Tamaño de la expresión';
  shw('secPhG',has(3)&&!mix);shw('secEmo',has(5)&&!mix);shw('secPat',!allEm);shw('fxP',!allEm);shw('lds3',!allEm);shw('emP',allEm);shw('exW',!allEm);
  shw('secSpin',!allEm&&ee.some(function(i){var p=(i?S.r:S.l).p;return p!=7&&p!=10&&p!=11&&p!=12&&p!=13&&p!=14;}));
- shw('secLid',!allFu&&!mix&&!allEm);shw('fj',!allFu&&!allEm);
+ shw('secLid',!allFu&&!mix&&!allEm);shw('secGaze',!allFu&&!allEm);shw('fj',!allFu&&!allEm);
  if(allEm){var nrn=ee.every(function(i){return emNR((i?S.ld.xe1:S.ld.xe0)-52);});shw('rtW',!nrn);shw('rtNo',nrn);$('rtL').textContent='Giro del emote';}else{shw('rtW',true);shw('rtNo',false);$('rtL').textContent='Orientación';}
-shw('lds',lk&&!mix);shw('lds2',lk&&!mix);shw('lds4',lk&&!mix);shw('lds6',(has(0)||has(1))&&!mix);shw('lds9',(has(0)||has(1))&&!mix);
+shw('lds',lk&&!mix);shw('lds2',lk&&!mix);shw('lds4',(lk||has(2))&&!mix);shw('lds6',(has(0)||has(1))&&!mix);shw('lds9',(has(0)||has(1))&&!mix);
  if(mix||allFu)shw('lds5',false);if(!has(2)||mix)shw('lds8',false);
  shw('bkS',!allFu);shw('bkD',eye==2&&m.every(function(x){return x!=4;}));$('bkA').className='sw'+((S.ld.ab||S.bl.a)?' on':'');
  layMode(mix?-1:(m.every(function(x){return x==m[0];})?m[0]:-1));$('ldOn').parentNode.style.display='none';bkPaint();eyeSetVis();}
@@ -509,7 +531,7 @@ shw('lds',lk&&!mix);shw('lds2',lk&&!mix);shw('lds4',lk&&!mix);shw('lds6',(has(0)
  var xe=$('exErr');if(xe){if(d.xm){xe.style.display='block';xe.textContent=(d.xm==1?'No hay memoria libre para cargar esa expresión':'No se pudo leer esa expresión')+' (libre '+S.fh+' KB)';}else xe.style.display='none';}
  var xw=(eye==1)?d.xw1:((eye==0)?d.xw0:(d.xw0&&d.xw1)),xwn=(eye==2)?(!d.xw0||!d.xw1):!xw;
  $('exMsg').textContent=(S.bl&&S.bl.xl)?'Cargando expresi\u00f3n\u2026':d.xm?'No hay memoria libre para esa expresi\u00f3n: se mantuvo la anterior.':(pre&&xwn?'Esta expresi\u00f3n no tiene ventana: ese ojo no lleva iris.':'');
- var bi=bm&&!!S.bl.i;['ldX','ldU','ldS'].forEach(function(k){$(k).parentNode.style.display=bm?'none':'';});$('ldc').className='card'+((act||bi)?'':' off');$('lds').className=act?'':'off';$('lds2').className=act?'':'off';$('lds3').className=(act||bi)?'':'off';$('lds4').className=(act||bi)?'':'off';$('lds9').className=act?'':'off';$('lds9').style.display=bm?'none':'';$('lds2').style.display=bm?'none':'';$('lds6').style.display=bm?'none':'';$('lds6').className=act?'':'off';$('szL').className='sw'+(szLink?' on':'');
+ var bi=bm&&!!S.bl.i;['ldX','ldU'].forEach(function(k){$(k).parentNode.style.display=bm?'none':'';});$('ldc').className='card'+((act||bi)?'':' off');$('lds').className=act?'':'off';$('lds2').className=act?'':'off';$('lds3').className=(act||bi)?'':'off';$('lds4').className=(act||bi)?'':'off';$('lds9').className=act?'':'off';$('lds9').style.display=bm?'none':'';$('lds2').style.display=bm?'none':'';$('lds6').style.display=bm?'none':'';$('lds6').className=act?'':'off';$('szL').className='sw'+(szLink?' on':'');
  $('ldNo').style.display=(act||bm)?'none':'block';$('ldNo').textContent=d.ok?'Activa \u00abP\u00e1rpados\u00bb para usar estos controles.':'Esta versi\u00f3n no puede dibujar p\u00e1rpados.';
  $('cpF').className='sw'+(d.fr?' on':'');$('frA').style.display=d.fr?'block':'none';
  var cs=(eye==2)?[d.c0,d.c1]:[eye==0?d.c0:d.c1],cc=cs.every(function(v){return v;});
@@ -821,10 +843,82 @@ $('wfB').onclick=function(){if(!confirm('Se apagará el WiFi y esta página deja
 function tlTxt(v){$('vTl').textContent=v>=95?'apagado':v+' °C';}
 $('tlS').oninput=function(){tlTxt(+this.value);};$('tlS').onchange=function(){var v=+this.value;if(S)S.tl=v;req('/pw?tl='+v);};
 document.addEventListener('visibilitychange',function(){if(!document.hidden){fastUntil=Date.now()+2000;poll();if(!BK)bkLoad();}});
-var LAY={0:['lds','bkS','secLid','lds6','lds9','lds3','secPat','eyeSet','fxP'],1:['lds5','bkS','secLid','lds6','lds9','lds3','secPat','eyeSet','fxP'],2:['lds8','bkS','lds3','secPat','eyeSet','fxP'],3:['secPhG','lds','bkS','secLid','lds3','secPat','eyeSet','fxP'],4:['secPat','eyeSet','fxP'],5:['secEmo','lds5','emP','bkS']};
+var LAY={0:['lds','bkS','secLid','lds6','lds9','lds3','secPat','eyeSet','fxP'],1:['lds5','bkS','secLid','lds6','lds9','lds3','secPat','eyeSet','fxP'],2:['secPat','eyeSet','fxP','lds8','bkS','lds3'],3:['secPhG','lds','bkS','secLid','lds3','secPat','eyeSet','fxP'],4:['secPat','eyeSet','fxP'],5:['secEmo','lds5','emP','bkS']};
 var LAYALL=['secPat','eyeSet','fxP','bkS','secPhG','secEmo','lds5','emP','secLid','lds','lds6','lds9','lds8','lds3'],LAYOPEN={0:'lds',1:'lds5',2:'lds8',5:'lds5'},layCur=null;
 function layMode(m){if(m===layCur)return;var first=(layCur===null);layCur=m;var an=$('pwD');if(!an)return;var L=(LAY[m]||[]).slice();LAYALL.forEach(function(id){if(L.indexOf(id)<0)L.push(id);});
  L.forEach(function(id){var e=$(id);if(e)an.parentNode.insertBefore(e,an);});var o=$(LAYOPEN[m]);if(o&&o.tagName=='DETAILS')o.open=true;if(!first)window.scrollTo(0,0);}
 (function(){var f=$('fj'),b=$('fjM');function set(v){f.className=v?'min':'';b.innerHTML=v?'&#9678;':'&ndash;';b.title=v?'Mostrar la mirada':'Minimizar';try{localStorage.setItem('fjMin',v?'1':'0');}catch(e){}}
  var v0=false;try{v0=localStorage.getItem('fjMin')=='1';}catch(e){}set(v0);b.onclick=function(e){e.preventDefault();e.stopPropagation();set(f.className!='min');};})();
+
+var AG=null,agTm=0,agQ={};
+function agFmt(v){return (v/10).toFixed(1)+' s';}
+function agPaint(){if(!AG)return;$('agOn').className='sw'+(AG.on?' on':'');
+ document.querySelectorAll('#agD [data-b]').forEach(function(b){b.className=((AG.m>>(+b.dataset.b))&1)?'on':'';});
+ document.querySelectorAll('#agSp [data-v]').forEach(function(b){b.className=(+b.dataset.v==AG.sp)?'on':'';});
+ [['agMn','mn','vAgMn',agFmt],['agMx','mx','vAgMx',agFmt],['agAm','am','vAgAm',function(v){return v+' %';}]].forEach(function(x){var e=$(x[0]);if(document.activeElement!==e)e.value=AG[x[1]];$(x[2]).textContent=x[3](AG[x[1]]);});}
+function agSend(){clearTimeout(agTm);agTm=setTimeout(function(){var s=Object.keys(agQ).map(function(k){return k+'='+agQ[k];}).join('&');agQ={};if(!s)return;get('/ag?'+s).then(function(r){return r.json();}).then(function(j){if(!Object.keys(agQ).length){AG=j;agPaint();}}).catch(function(){});},150);}
+function agSet(k,v){if(!AG)return;AG[k]=v;agQ[k]=v;agPaint();agSend();}
+function agLoad(){get('/ag').then(function(r){return r.json();}).then(function(j){AG=j;agPaint();}).catch(function(){setTimeout(agLoad,3000);});}
+$('agOn').onclick=function(){if(AG)agSet('on',AG.on?0:1);};
+document.querySelectorAll('#agD [data-b]').forEach(function(b){b.onclick=function(){if(AG)agSet('m',AG.m^(1<<(+b.dataset.b)));};});
+document.querySelectorAll('#agSp [data-v]').forEach(function(b){b.onclick=function(){agSet('sp',+b.dataset.v);};});
+$('agMn').oninput=function(){var v=+this.value;if(AG&&v>AG.mx)agSet('mx',v);agSet('mn',v);};
+$('agMx').oninput=function(){var v=+this.value;if(AG&&v<AG.mn)agSet('mn',v);agSet('mx',v);};
+$('agAm').oninput=function(){agSet('am',+this.value);};
+agLoad();
+
+(function(){
+ var mb=$('mbar'),md=$('md'),tb=document.createElement('div');tb.id='tabs';
+ var TN=[['ojo','Ojo'],['par','P\u00e1rpados'],['mir','Mirada'],['pre','Presets'],['aj','Ajustes']];
+ tb.innerHTML=TN.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>';}).join('');
+ mb.appendChild(tb);
+ var gz=document.createElement('div');gz.id='secGaze';var sl=$('secLid');sl.parentNode.insertBefore(gz,sl.nextSibling);
+ var ldc=$('ldc'),lab=ldc.previousElementSibling;gz.appendChild($('agD'));if(lab&&lab.className=='lab')gz.appendChild(lab);gz.appendChild(ldc);
+ gz.parentNode.insertBefore($('lds4'),gz.nextSibling);
+ var top=[].slice.call(document.body.children);
+ top.forEach(function(e){if(e.tagName=='DETAILS'&&!e.id){var t=e.querySelector('summary').textContent;if(/Copiar/.test(t))e.id='copyD';else if(/avanzados/i.test(t))e.id='advD';}});
+ var MAP={ojo:['secPat','eyeSet','fxP','secPhG','secEmo','lds5','emP','lds3'],par:['secLid','bkS','lds','lds6','lds9','lds8'],mir:['secGaze','lds4'],pre:['secPre'],aj:['pwD','copyD','advD']};
+ var cur='ojo';try{var v=localStorage.getItem('tab');if(MAP[v])cur=v;}catch(e){}
+ function vis(e){return e&&!e.hasAttribute('data-tabh')&&getComputedStyle(e).display!='none';}
+ function hide(e,h){if(h)e.setAttribute('data-tabh','1');else e.removeAttribute('data-tabh');}
+ function apply(){Object.keys(MAP).forEach(function(t){MAP[t].forEach(function(id){var e=$(id);if(e)hide(e,t!=cur);});});
+  tb.querySelectorAll('button').forEach(function(b){b.className=b.dataset.t==cur?'on':'';});
+  var any=MAP[cur].some(function(id){return vis($(id));});hide($('tabE'),any);}
+ tb.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.t;try{localStorage.setItem('tab',cur);}catch(e){}apply();window.scrollTo(0,0);if(cur=='pre')prLoad();};});
+ window.tabApply=apply;apply();setInterval(apply,800);
+})();
+var PR=null;
+var PRM={0:'P\u00e1rpados',1:'Expresi\u00f3n',2:'Persianas',4:'Ojo completo',5:'Emote'};
+function prPat(v){var b=document.querySelector('#secPat [data-v="'+v+'"] span')||document.querySelector('#secPat [data-v="'+v+'"]');return b?b.textContent.trim():'';}
+function prEsc(t){var d=document.createElement('span');d.textContent=t;return d.innerHTML;}
+function prDesc(p){function one(m,pt){var t=PRM[m]||'';if(m!=5&&m!=1){var n=prPat(pt);if(n)t+=' \u00b7 '+n;}return t;}
+ var a=one(p[3],p[5]),b=one(p[4],p[6]);return a==b?'Los dos: '+a:'Izq.: '+a+' | Der.: '+b;}
+function prRefreshAll(){try{SF=null;}catch(e){}try{FX=null;}catch(e){}try{GL=null;}catch(e){}try{RE=null;}catch(e){}try{BK=null;bkLoad();}catch(e){}try{AG=null;agLoad();}catch(e){}fastUntil=Date.now()+3000;setTimeout(poll,150);}
+function prCmd(qs,ok,refresh){get('/pr'+(qs?'?'+qs:'')).then(function(r){return r.json();}).then(function(j){PR=j;prPaint();if(j.err)toast(j.err,2500);else if(ok)ok();if(refresh)prRefreshAll();}).catch(function(){toast('La placa no respondi\u00f3',2000);});}
+function prLoad(){prCmd('');}
+function prPaint(){if(!PR)return;var ban=$('prBan');
+ if(PR.ed!=-1){ban.style.display='block';var nm='';(PR.l||[]).forEach(function(p){if(p[0]==PR.ed)nm=p[1];});$('prBt').textContent=PR.ed==-2?'Creando preset nuevo':'Editando \u00ab'+nm+'\u00bb';}else ban.style.display='none';
+ $('prInfo').textContent=PR.ok?((PR.l||[]).length+' presets \u00b7 '+PR.fr+' KB libres (cada uno ocupa unos 4 KB)'):'La memoria de presets no est\u00e1 disponible.';
+ var L=(PR.l||[]).slice().sort(function(a,b){return a[1].localeCompare(b[1]);});
+ $('prL').innerHTML=L.length?L.map(function(p){var id=p[0];return '<div class="prC"><b>'+prEsc(p[1])+'</b><small>'+prEsc(prDesc(p))+'</small>'+
+  '<div class="row"><button data-k="ap" data-i="'+id+'">Aplicar</button><button data-k="l" data-i="'+id+'">Solo Izq.</button><button data-k="r" data-i="'+id+'">Solo Der.</button><button data-k="pv" data-i="'+id+'">Ver</button></div>'+
+  '<div class="row"><button data-k="ed" data-i="'+id+'">Editar</button><button data-k="rn" data-i="'+id+'">Renombrar</button><button data-k="au" data-i="'+id+'" class="'+(p[2]?'on':'')+'">Auto</button><button data-k="del" data-i="'+id+'">Borrar</button></div></div>';}).join(''):'<small class="hint">A\u00fan no tienes presets. Toca \u00ab\uff0b Nuevo preset\u00bb.</small>';
+ $('prL').querySelectorAll('button').forEach(function(b){b.onclick=function(){prAct(b.dataset.k,+b.dataset.i);};});}
+function prName(id){var n='';(PR&&PR.l||[]).forEach(function(p){if(p[0]==id)n=p[1];});return n;}
+function prClean(t){return Array.from(t||'').filter(function(c){var x=c.charCodeAt(0);return x>=32&&c!='"'&&x!=92;}).join('').trim().slice(0,30);}
+function prAct(k,id){
+ if(PR&&PR.ed!=-1&&k!='pv'){toast('Primero guarda o cancela el preset que est\u00e1s '+(PR.ed==-2?'creando':'editando'),2500);return;}
+ if(k=='ap')prCmd('ap='+id+'&e=2',function(){toast('Preset aplicado',1400);},true);
+ else if(k=='l'||k=='r')prCmd('ap='+id+'&e='+(k=='l'?0:1),function(){toast('Aplicado al ojo '+(k=='l'?'izquierdo':'derecho'),1400);},true);
+ else if(k=='pv'){prCmd('pv='+id,function(){toast('Vista previa (4 s)',1500);});setTimeout(prRefreshAll,4600);}
+ else if(k=='ed')prCmd('ed='+id,function(){window.scrollTo(0,0);toast('Editando: cambia lo que quieras y toca Guardar',2500);},true);
+ else if(k=='rn'){var n=prompt('Nuevo nombre',prName(id));if(n===null)return;n=prClean(n);if(n)prCmd('rn='+id+'&nm='+encodeURIComponent(n));}
+ else if(k=='au'){var on=0;(PR.l||[]).forEach(function(p){if(p[0]==id)on=p[2]?0:1;});prCmd('au='+id+'&v='+on);}
+ else if(k=='del'){if(confirm('\u00bfBorrar el preset \u00ab'+prName(id)+'\u00bb? No se puede deshacer.'))prCmd('del='+id);}
+}
+$('prNew').onclick=function(){if(PR&&PR.ed!=-1){toast('Ya est\u00e1s '+(PR.ed==-2?'creando':'editando')+' un preset',2000);return;}prCmd('new=1',function(){window.scrollTo(0,0);toast('Acomoda los ojos como quieras y toca Guardar',2500);});};
+$('prBs').onclick=function(){if(!PR)return;var q='sv=1';if(PR.ed==-2){var n=prompt('Nombre del preset (por ejemplo: Confusi\u00f3n)','');if(n===null)return;n=prClean(n);if(n)q+='&nm='+encodeURIComponent(n);}
+ prCmd(q,function(){toast('Preset guardado',1600);});};
+$('prBc').onclick=function(){if(!PR)return;if(!confirm(PR.ed==-2?'\u00bfCancelar el preset nuevo? Los ojos vuelven a como estaban.':'\u00bfCancelar los cambios? Los ojos vuelven a como estaban antes de editar.'))return;prCmd('cx=1',null,true);};
+prLoad();setInterval(function(){if(!document.hidden&&(!PR||PR.ed!=-1))prLoad();},6000);
 </script><div id="ldTo" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c1c22;border:1px solid #555;color:#eee;padding:10px 16px;border-radius:12px;z-index:9;font-size:15px"></div></body></html>
