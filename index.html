@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Sharingan</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111"><script src="usb.js?v=7f18524e"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Sharingan</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111"><script src="usb.js?v=4ba5f02e"></script>
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 body{font-family:sans-serif;background:#111;color:#eee;margin:0 auto;padding:14px;max-width:480px}
@@ -131,6 +131,10 @@ details.off{opacity:.4;pointer-events:none}
 .agG{display:inline-block;margin-left:6px;padding:0 5px;border-radius:6px;background:#0005;font-size:14px}
 #agWd{display:none;position:fixed;inset:0;z-index:30;background:#000a;align-items:center;justify-content:center}#agWd.op{display:flex}
 #agWd>div{width:min(400px,94vw);max-height:94vh;overflow:auto;background:#1c1c22;border:1px solid #555;border-radius:16px;padding:14px}#agWd input[type=range]{width:100%}#agWd b#agWt{display:block;font-size:17px;margin-bottom:8px}
+
+#secSnd select{width:100%;padding:9px;margin:4px 0;background:#111;color:#eee;border:1px solid #444;border-radius:8px;font-size:15px}
+#tcBar{height:14px;background:#222;border-radius:7px;overflow:hidden;margin:6px 0}#tcBar i{display:block;height:100%;width:0;background:#c33;transition:width .1s}
+#sndSt{display:block;margin:6px 0;font-size:14px}.sndR{display:flex;align-items:center;gap:6px;margin:6px 0;background:#1b1b1b;border-radius:10px;padding:6px 8px}.sndR b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:normal}.sndR button{flex:0 0 44px;padding:8px 0}
 </style></head><body>
 <h1>Sharingan <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
@@ -316,6 +320,29 @@ details.off{opacity:.4;pointer-events:none}
 <div class="sld"><div class="sh"><span id="agWxl">M&aacute;ximo</span><output id="agWxv"></output></div><input type="range" id="agWx" min="1" max="100"></div></div></div>
 <small class="hint" id="agWh"></small>
 <div class="row" style="margin-top:10px"><button id="agWc">Cancelar</button><button id="agWk">Listo</button></div></div></div>
+<div id="secSnd">
+<div class="lab">Sonidos (en este tel&eacute;fono o tablet)</div>
+<div class="row"><button id="sndAct">&#128266; Activar sonidos</button></div>
+<small id="sndSt" class="hint">Los sonidos suenan en el aparato donde tienes abierta esta p&aacute;gina. Toca &laquo;Activar sonidos&raquo; cada vez que abras la p&aacute;gina (el navegador lo pide).</small>
+<div class="sld"><div class="sh"><span>Volumen</span><output id="sndVv"></output></div><input type="range" id="sndV" min="0" max="100"></div>
+<div class="swr"><span>Mantener la pantalla encendida</span><button id="sndWl" class="sw"></button></div>
+<small class="hint">Con la pantalla apagada los sonidos siguen funcionando mientras est&eacute;n activos (la p&aacute;gina reproduce un audio casi mudo para que el sistema no la duerma). Si tu tablet la duerme igual, usa &laquo;Mantener la pantalla encendida&raquo; con el brillo al m&iacute;nimo.</small>
+<div class="lab">Al tocar la cabeza</div>
+<div class="sld"><div class="sh"><span>Toque corto: sonido</span></div><select id="sndT"></select></div>
+<div class="sld"><div class="sh"><span>Toque corto: los ojos</span></div><select id="tcA0"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option></select><select id="tcP0"></select></div>
+<div class="sld"><div class="sh"><span>Toque largo (mantener ~1 s): sonido</span></div><select id="sndL"></select></div>
+<div class="sld"><div class="sh"><span>Toque largo: los ojos</span></div><select id="tcA1"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option></select><select id="tcP1"></select></div>
+<div class="row"><button id="tcS1">Simular toque corto</button><button id="tcS2">Simular toque largo</button></div>
+<small class="hint">La reacci&oacute;n de los ojos la hace el ESP32: funciona aunque no haya tablet. El sonido necesita la p&aacute;gina abierta con los sonidos activos.</small>
+<div class="lab">Mis sonidos</div><div id="sndList"></div>
+<div class="row"><button id="sndAdd">&#65291; Agregar sonidos (mp3, wav...)</button></div><input type="file" id="sndF" accept="audio/*" multiple style="display:none">
+<div class="lab">Sensor t&aacute;ctil (GP9)</div>
+<div class="swr"><span>Sensor encendido</span><button id="tcOn" class="sw"></button></div>
+<div id="tcBox"><div id="tcBar"><i></i></div><small class="hint" id="tcInfo"></small>
+<div class="sld"><div class="sh"><span>Sensibilidad</span><output id="tcSv"></output></div><input type="range" id="tcSe" min="5" max="80"><div class="ends"><span>m&aacute;s sensible</span><span>menos sensible</span></div></div>
+<div class="row"><button id="tcCal">Recalibrar (sin tocar)</button></div></div>
+<small class="hint">Conecta un cable del GP9 a una cinta de cobre, papel aluminio o moneda en la cabeza (tapada con 1&ndash;2 mm de pl&aacute;stico). D&eacute;jalo apagado si no hay nada conectado: un cable suelto da toques falsos. La barra roja debe llenarse al tocar y quedarse vac&iacute;a sin tocar; si se llena sola, mueve la sensibilidad hacia &laquo;menos sensible&raquo;.</small>
+</div>
 <div id="tabE" data-tabh="1">En este modo no hay nada que ajustar en esta pesta&ntilde;a.</div>
 <details id="pwD"><summary>Pantalla y energía</summary>
 <div class="sld" id="pBr"><div class="sh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Brillo de las pantallas</span><output id="vBr">100 %</output></div><input type="range" id="briS" min="5" max="100" value="100"><div class="ends"><span>m&aacute;s tenue</span><span>m&aacute;ximo</span></div></div>
@@ -905,7 +932,7 @@ agLoad();
 
 (function(){
  var mb=$('mbar'),md=$('md'),tb=document.createElement('div');tb.id='tabs';
- var TN=[['ojo','Ojo'],['par','P\u00e1rpados'],['mir','Mirada'],['pre','Presets'],['aj','Ajustes']];
+ var TN=[['ojo','Ojo'],['par','P\u00e1rpados'],['mir','Mirada'],['pre','Presets'],['snd','Sonido'],['aj','Ajustes']];
  tb.innerHTML=TN.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>';}).join('');
  mb.appendChild(tb);
  var gz=document.createElement('div');gz.id='secGaze';var sl=$('secLid');sl.parentNode.insertBefore(gz,sl.nextSibling);
@@ -913,7 +940,7 @@ agLoad();
  gz.parentNode.insertBefore($('lds4'),gz.nextSibling);
  var top=[].slice.call(document.body.children);
  top.forEach(function(e){if(e.tagName=='DETAILS'&&!e.id){var t=e.querySelector('summary').textContent;if(/Copiar/.test(t))e.id='copyD';else if(/avanzados/i.test(t))e.id='advD';}});
- var MAP={ojo:['secPat','eyeSet','fxP','secPhG','secEmo','lds5','emP','lds3'],par:['secLid','bkS','lds','lds6','lds9','lds8'],mir:['secGaze','lds4'],pre:['secPre'],aj:['pwD','copyD','advD']};
+ var MAP={ojo:['secPat','eyeSet','fxP','secPhG','secEmo','lds5','emP','lds3'],par:['secLid','bkS','lds','lds6','lds9','lds8'],mir:['secGaze','lds4'],pre:['secPre'],snd:['secSnd'],aj:['pwD','copyD','advD']};
  var cur='ojo';try{var v=localStorage.getItem('tab');if(MAP[v])cur=v;}catch(e){}
  function vis(e){return e&&!e.hasAttribute('data-tabh')&&getComputedStyle(e).display!='none';}
  function hide(e,h){if(h)e.setAttribute('data-tabh','1');else e.removeAttribute('data-tabh');}
@@ -1064,4 +1091,58 @@ $('agPd').onclick=function(){if(!AG)return;agWshow({t:'Duraci\u00f3n de los pres
  h:'Cu\u00e1nto tiempo se queda puesto un preset de la mirada autom\u00e1tica antes del siguiente movimiento (hasta 20 s). La probabilidad de cada preset se ajusta en la pesta\u00f1a Presets, con el \u2699 junto a \u00abAuto\u00bb.',
  ok:function(w,g,n,x){agMulti({pdn:g?0:n,pdx:g?0:x});}});};
 function prAuW(a){return a>=11&&a<=20?a-10:(a?5:0);}
+
+var SND={db:null,list:[],buf:{},ctx:null,gain:null,on:false,keep:null,wl:null,cfg:{t:'*',l:'',v:80},lastN:-1,TC:null};
+try{var c0=JSON.parse(localStorage.getItem('sndCfg')||'null');if(c0)SND.cfg=Object.assign(SND.cfg,c0);}catch(e){}
+function sndSave(){try{localStorage.setItem('sndCfg',JSON.stringify(SND.cfg));}catch(e){}}
+function sndDb(){return new Promise(function(ok,no){if(SND.db){ok(SND.db);return;}if(!window.indexedDB){no('sin IndexedDB');return;}var r=indexedDB.open('sonidos',1);r.onupgradeneeded=function(){r.result.createObjectStore('snd',{keyPath:'id',autoIncrement:true});};r.onsuccess=function(){SND.db=r.result;ok(SND.db);};r.onerror=function(){no(r.error);};});}
+function sndTx(mode,fn){return sndDb().then(function(db){return new Promise(function(ok,no){var t=db.transaction('snd',mode),st=t.objectStore('snd'),res=fn(st);t.oncomplete=function(){ok(res&&res.result!==undefined?res.result:res);};t.onerror=function(){no(t.error);};});});}
+function sndLoad(){return sndTx('readonly',function(st){return st.getAll();}).then(function(all){SND.list=(all||[]).map(function(r){return {id:r.id,name:r.name,blob:r.blob};});sndPaint();}).catch(function(){sndPaint();});}
+function sndPaint(){var L=SND.list;
+ $('sndList').innerHTML=L.length?L.map(function(r){return '<div class="sndR"><b>'+prEsc(r.name)+'</b><button data-p="'+r.id+'">&#9654;</button><button data-d="'+r.id+'">&#10005;</button></div>';}).join(''):'<small class="hint">A\u00fan no hay sonidos. Toca \u00ab\uff0b Agregar sonidos\u00bb y elige archivos de la tablet.</small>';
+ $('sndList').querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){sndPlay(+b.dataset.p,true);};});
+ $('sndList').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var id=+b.dataset.d,r=L.filter(function(x){return x.id==id;})[0];if(!confirm('\u00bfBorrar el sonido \u00ab'+(r?r.name:'')+'\u00bb?'))return;sndTx('readwrite',function(st){st.delete(id);}).then(function(){delete SND.buf[id];sndLoad();});};});
+ ['sndT','sndL'].forEach(function(id){var k=id=='sndT'?'t':'l',cur=String(SND.cfg[k]);var o='<option value="">Ninguno</option><option value="*">Al azar (cualquiera)</option>'+L.map(function(r){return '<option value="'+r.id+'">'+prEsc(r.name)+'</option>';}).join('');$(id).innerHTML=o;$(id).value=cur;if($(id).value!==cur)$(id).value='';});
+ $('sndV').value=SND.cfg.v;$('sndVv').textContent=SND.cfg.v+' %';
+ $('sndAct').textContent=SND.on?'\u2705 Sonidos activos (tocar para apagar)':'\uD83D\uDD0A Activar sonidos';
+ $('sndWl').className='sw'+(SND.wl?' on':'');}
+function sndKeepWav(){var sr=8000,n=sr*2,b=new ArrayBuffer(44+n*2),d=new DataView(b);function w(o,t){for(var i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i));}
+ w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+ for(var i=0;i<n;i++)d.setInt16(44+i*2,(i&1)?2:-2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));}
+function sndOn(){if(SND.on)return;try{var AC=window.AudioContext||window.webkitAudioContext;SND.ctx=SND.ctx||new AC();SND.ctx.resume();SND.gain=SND.gain||SND.ctx.createGain();SND.gain.connect(SND.ctx.destination);SND.gain.gain.value=SND.cfg.v/100;}catch(e){toast('Este navegador no puede reproducir sonidos',2500);return;}
+ if(!SND.keep){SND.keep=new Audio(sndKeepWav());SND.keep.loop=true;}SND.keep.play().catch(function(){});
+ try{if(navigator.mediaSession){navigator.mediaSession.metadata=new MediaMetadata({title:'Sharingan',artist:'Sonidos activos'});}}catch(e){}
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+ SND.on=true;sndPaint();toast('Sonidos activos',1400);}
+function sndOff(){SND.on=false;if(SND.keep)SND.keep.pause();sndPaint();}
+function sndBuf(r){if(SND.buf[r.id])return Promise.resolve(SND.buf[r.id]);return r.blob.arrayBuffer().then(function(ab){return new Promise(function(ok,no){SND.ctx.decodeAudioData(ab,ok,no);});}).then(function(bf){SND.buf[r.id]=bf;return bf;});}
+function sndPlay(id,test){if(!SND.ctx||SND.ctx.state=='closed'){if(test){sndOn();}if(!SND.ctx)return;}
+ var L=SND.list;if(!L.length)return;var r=(id==='*')?L[Math.floor(Math.random()*L.length)]:L.filter(function(x){return x.id==id;})[0];if(!r)return;
+ SND.ctx.resume();sndBuf(r).then(function(bf){var s=SND.ctx.createBufferSource();s.buffer=bf;s.connect(SND.gain);s.start();}).catch(function(){toast('No se pudo reproducir \u00ab'+r.name+'\u00bb',2000);});}
+function tcFire(type){var k=type==2?'l':'t',v=SND.cfg[k];if(SND.on&&v!=='')sndPlay(v==='*'?'*':+v);toast(type==2?'Toque largo':'Toque',900);}
+function tcSeen(n,k){if(SND.lastN<0){SND.lastN=n;return;}if(n>SND.lastN){SND.lastN=n;tcFire(k);}}
+window.addEventListener('espev',function(e){var p=String(e.detail||'').split(' ');if(p[0]=='T')tcSeen(+p[2],+p[1]);});
+function tcPaint(){var T=SND.TC;if(!T)return;$('tcOn').className='sw'+(T.on?' on':'');$('tcBox').style.display=T.on?'':'none';
+ if(document.activeElement!==$('tcSe'))$('tcSe').value=T.se;$('tcSv').textContent=T.se+' %';
+ var thr=T.b*(1+T.se/100),pc=T.b>0?Math.max(0,Math.min(100,(T.v-T.b)/Math.max(1,thr-T.b)*100)):0;$('tcBar').querySelector('i').style.width=pc+'%';
+ $('tcInfo').textContent=T.on?('Lectura '+T.v+' \u00b7 sin tocar '+T.b+' \u00b7 toque desde '+Math.round(thr)+(T.t?' \u00b7 TOCANDO':'')):'';
+ ['0','1'].forEach(function(i){var a=$('tcA'+i),p=$('tcP'+i);if(document.activeElement!==a)a.value=T.a[+i];var opts='<option value="-1">(elige un preset)</option>'+(PR&&PR.l||[]).map(function(x){return '<option value="'+x[0]+'">'+prEsc(x[1])+'</option>';}).join('');if(p.dataset.o!==opts){p.innerHTML=opts;p.dataset.o=opts;}if(document.activeElement!==p)p.value=T.p[+i];p.style.display=T.a[+i]==3?'':'none';});}
+function tcGet(q){return get('/t'+(q?'?'+q:'')).then(function(r){return r.json();}).then(function(j){SND.TC=j;tcSeen(j.n,j.k);tcPaint();return j;});}
+setInterval(function(){var vis=!document.hidden&&document.querySelector('#tabs .on')&&document.querySelector('#tabs .on').dataset.t=='snd';if(SND.on||vis)tcGet('').catch(function(){});},350);
+$('sndAct').onclick=function(){if(SND.on)sndOff();else sndOn();};
+$('sndV').oninput=function(){SND.cfg.v=+this.value;$('sndVv').textContent=SND.cfg.v+' %';if(SND.gain)SND.gain.gain.value=SND.cfg.v/100;sndSave();};
+$('sndT').onchange=function(){SND.cfg.t=this.value;sndSave();if(this.value&&SND.on)sndPlay(this.value==='*'?'*':+this.value);};
+$('sndL').onchange=function(){SND.cfg.l=this.value;sndSave();if(this.value&&SND.on)sndPlay(this.value==='*'?'*':+this.value);};
+$('sndAdd').onclick=function(){$('sndF').click();};
+$('sndF').onchange=function(){var fs=[].slice.call(this.files||[]);this.value='';if(!fs.length)return;var big=fs.filter(function(f){return f.size>8e6;});if(big.length)toast('Algunos archivos pesan m\u00e1s de 8 MB y no se agregaron',2500);
+ fs=fs.filter(function(f){return f.size<=8e6;});sndTx('readwrite',function(st){fs.forEach(function(f){st.add({name:f.name.replace(/\.[^.]+$/,''),blob:f});});}).then(function(){toast(fs.length+' sonido(s) agregado(s)',1500);sndLoad();}).catch(function(){toast('No se pudieron guardar',2000);});};
+$('sndWl').onclick=function(){if(SND.wl){try{SND.wl.release();}catch(e){}SND.wl=null;sndPaint();return;}if(!navigator.wakeLock){toast('Este navegador no puede mantener la pantalla encendida',2500);return;}
+ navigator.wakeLock.request('screen').then(function(l){SND.wl=l;l.addEventListener('release',function(){if(SND.wl===l&&!document.hidden){}});sndPaint();}).catch(function(){toast('No se pudo',1500);});};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&SND.wl&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(l){SND.wl=l;}).catch(function(){});}});
+$('tcOn').onclick=function(){if(SND.TC)tcGet('on='+(SND.TC.on?0:1));};
+$('tcSe').oninput=function(){$('tcSv').textContent=this.value+' %';};$('tcSe').onchange=function(){tcGet('se='+this.value);};
+$('tcCal').onclick=function(){tcGet('cal=1').then(function(){toast('Recalibrado',1200);});};
+['0','1'].forEach(function(i){$('tcA'+i).onchange=function(){tcGet('a'+i+'='+this.value);};$('tcP'+i).onchange=function(){tcGet('p'+i+'='+this.value);};});
+$('tcS1').onclick=function(){tcGet('sim=1');};$('tcS2').onclick=function(){tcGet('sim=2');};
+sndLoad();tcGet('').catch(function(){});
 </script><div id="ldTo" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c1c22;border:1px solid #555;color:#eee;padding:10px 16px;border-radius:12px;z-index:9;font-size:15px"></div></body></html>

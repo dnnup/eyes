@@ -72,6 +72,9 @@
         var p = dec.decode(line.slice(2)).trim().split(' ');
         hdr = { id: +p[0], code: +p[1], type: p.slice(4).join(' ') || 'text/plain' };
         need = +p[2] || 0;
+      } else if (line[0] === 3) {                                // <0x03>... aviso del ESP32 (por ejemplo "T 1 5" = toque corto numero 5)
+        var ev = dec.decode(line.slice(1)).trim();
+        try { window.dispatchEvent(new CustomEvent('espev', { detail: ev })); } catch (e) { }
       } else {
         var s = dec.decode(line).replace(/\r$/, '');
         if (s) { USB.log.push(s); if (USB.log.length > 80) USB.log.shift(); }
