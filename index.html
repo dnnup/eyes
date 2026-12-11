@@ -140,6 +140,8 @@ details.off{opacity:.4;pointer-events:none}
 .tcPad{position:relative;flex:0 0 96px;height:96px;border:1px solid #555;border-radius:10px;background:radial-gradient(circle,#2a2a2a 0,#151515 70%);touch-action:none}.tcPad:before,.tcPad:after{content:"";position:absolute;background:#333}.tcPad:before{left:50%;top:0;bottom:0;width:1px}.tcPad:after{top:50%;left:0;right:0;height:1px}
 .tcPad i{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#e33;border:2px solid #fff;z-index:1;pointer-events:none}
 .tcSt .sld{flex:1;margin:0}.tcSt input[type=range]{width:100%}.tcSt>button{flex:0 0 38px;padding:8px 0}
+
+.tcL{display:none;background:#161616;border:1px solid #333;border-radius:12px;padding:8px;margin:6px 0}.tcL .grid2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tcL .grid2 button{flex:0 0 auto;padding:8px 10px;font-size:14px}
 </style></head><body>
 <h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B170</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
@@ -335,9 +337,9 @@ details.off{opacity:.4;pointer-events:none}
 <small class="hint">Con la pantalla apagada los sonidos siguen funcionando mientras est&eacute;n activos (la p&aacute;gina reproduce un audio casi mudo para que el sistema no la duerma). Si tu tablet la duerme igual, usa &laquo;Mantener la pantalla encendida&raquo; con el brillo al m&iacute;nimo.</small>
 <div class="lab">Al tocar la cabeza</div>
 <div class="sld"><div class="sh"><span>Toque corto: sonido</span></div><select id="sndT"></select></div>
-<div class="sld"><div class="sh"><span>Toque corto: los ojos</span></div><select id="tcA0"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option></select><select id="tcP0"></select><div class="tcQ" id="tcQ0" style="display:none"></div></div>
+<div class="sld"><div class="sh"><span>Toque corto: los ojos</span></div><select id="tcA0"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option></select><select id="tcP0" style="display:none"></select><div class="tcL" id="tcL0"></div><div class="tcQ" id="tcQ0" style="display:none"></div></div>
 <div class="sld"><div class="sh"><span>Toque largo (mantener ~1 s): sonido</span></div><select id="sndL"></select></div>
-<div class="sld"><div class="sh"><span>Toque largo: los ojos</span></div><select id="tcA1"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option></select><select id="tcP1"></select><div class="tcQ" id="tcQ1" style="display:none"></div></div>
+<div class="sld"><div class="sh"><span>Toque largo: los ojos</span></div><select id="tcA1"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option></select><select id="tcP1" style="display:none"></select><div class="tcL" id="tcL1"></div><div class="tcQ" id="tcQ1" style="display:none"></div></div>
 <div class="row"><button id="tcS1">Simular toque corto</button><button id="tcS2">Simular toque largo</button></div>
 <small class="hint">La reacci&oacute;n de los ojos la hace el ESP32: funciona aunque no haya tablet. El sonido necesita la p&aacute;gina abierta con los sonidos activos.</small>
 <div class="lab">Mis sonidos</div><div id="sndList"></div>
@@ -1124,15 +1126,15 @@ function sndOff(){SND.on=false;if(SND.keep)SND.keep.pause();sndPaint();}
 function sndBuf(r){if(SND.buf[r.id])return Promise.resolve(SND.buf[r.id]);return r.blob.arrayBuffer().then(function(ab){return new Promise(function(ok,no){SND.ctx.decodeAudioData(ab,ok,no);});}).then(function(bf){SND.buf[r.id]=bf;return bf;});}
 function sndPlay(id,test){if(!SND.ctx||SND.ctx.state=='closed'){if(test){sndOn();}if(!SND.ctx)return;}
  var L=SND.list;if(!L.length)return;var r=(id==='*')?L[Math.floor(Math.random()*L.length)]:L.filter(function(x){return x.id==id;})[0];if(!r)return;
- SND.ctx.resume();sndBuf(r).then(function(bf){var s=SND.ctx.createBufferSource();s.buffer=bf;s.connect(SND.gain);s.start();}).catch(function(){toast('No se pudo reproducir \u00ab'+r.name+'\u00bb',2000);});}
-function tcFire(type){var k=type==2?'l':'t',v=SND.cfg[k];if(SND.on&&v!=='')sndPlay(v==='*'?'*':+v);toast(type==2?'Toque largo':'Toque',900);}
+ SND.ctx.resume();sndBuf(r).then(function(bf){var s=SND.ctx.createBufferSource();s.buffer=bf;s.connect(SND.gain);if(!test){SND.busy=true;s.onended=function(){SND.busy=false;};}s.start();}).catch(function(){toast('No se pudo reproducir \u00ab'+r.name+'\u00bb',2000);});}
+function tcFire(type){var k=type==2?'l':'t',v=SND.cfg[k];if(SND.busy)return;if(SND.on&&v!=='')sndPlay(v==='*'?'*':+v);toast(type==2?'Toque largo':'Toque',900);}
 function tcSeen(n,k){if(SND.lastN<0){SND.lastN=n;return;}if(n>SND.lastN){SND.lastN=n;tcFire(k);}}
 window.addEventListener('espev',function(e){var p=String(e.detail||'').split(' ');if(p[0]=='T')tcSeen(+p[2],+p[1]);});
 function tcPaint(){var T=SND.TC;if(!T)return;$('tcOn').className='sw'+(T.on?' on':'');$('tcBox').style.display=T.on?'':'none';
  if(document.activeElement!==$('tcSe'))$('tcSe').value=T.se;$('tcSv').textContent=T.se+' %';
  var thr=T.b*(1+T.se/100),pc=T.b>0?Math.max(0,Math.min(100,(T.v-T.b)/Math.max(1,thr-T.b)*100)):0;$('tcBar').querySelector('i').style.width=pc+'%';
  $('tcInfo').textContent=T.on?('Lectura '+T.v+' \u00b7 sin tocar '+T.b+' \u00b7 toque desde '+Math.round(thr)+(T.t?' \u00b7 TOCANDO':'')):'';
- ['0','1'].forEach(function(i){var a=$('tcA'+i),p=$('tcP'+i);if(document.activeElement!==a)a.value=T.a[+i];var opts='<option value="-1">(elige un preset)</option>'+(PR&&PR.l||[]).map(function(x){return '<option value="'+x[0]+'">'+prEsc(x[1])+'</option>';}).join('');if(p.dataset.o!==opts){p.innerHTML=opts;p.dataset.o=opts;}if(document.activeElement!==p)p.value=T.p[+i];p.style.display=T.a[+i]==3?'':'none';var qb=$('tcQ'+i);qb.style.display=T.a[+i]==4?'':'none';if(T.q&&!tqDrag&&!tqTm[+i]&&(TQ[+i]===null||JSON.stringify(T.q[+i])!==JSON.stringify(TQ[+i])||TQB[+i]!==T.bk[+i])){TQ[+i]=(T.q[+i]&&T.q[+i].length?T.q[+i]:[[0,0,5]]).map(function(x){return x.slice();});TQB[+i]=T.bk[+i]|0;if(T.a[+i]==4)tqDraw(+i);}else if(T.a[+i]==4&&qb.innerHTML==='')tqDraw(+i);});}
+ ['0','1'].forEach(function(i){var a=$('tcA'+i),p=$('tcP'+i);if(document.activeElement!==a)a.value=T.a[+i];var opts='<option value="-1">(elige un preset)</option>'+(PR&&PR.l||[]).map(function(x){return '<option value="'+x[0]+'">'+prEsc(x[1])+'</option>';}).join('');if(p.dataset.o!==opts){p.innerHTML=opts;p.dataset.o=opts;}if(document.activeElement!==p)p.value=T.p[+i];p.style.display='none';tlDraw(+i);var qb=$('tcQ'+i);qb.style.display=T.a[+i]==4?'':'none';if(T.q&&!tqDrag&&!tqTm[+i]&&(TQ[+i]===null||JSON.stringify(T.q[+i])!==JSON.stringify(TQ[+i])||TQB[+i]!==T.bk[+i])){TQ[+i]=(T.q[+i]&&T.q[+i].length?T.q[+i]:[[0,0,5]]).map(function(x){return x.slice();});TQB[+i]=T.bk[+i]|0;if(T.a[+i]==4)tqDraw(+i);}else if(T.a[+i]==4&&qb.innerHTML==='')tqDraw(+i);});}
 function tcGet(q){return get('/t'+(q?'?'+q:'')).then(function(r){return r.json();}).then(function(j){SND.TC=j;tcSeen(j.n,j.k);tcPaint();return j;});}
 setInterval(function(){var vis=!document.hidden&&document.querySelector('#tabs .on')&&document.querySelector('#tabs .on').dataset.t=='snd';if(SND.on||vis)tcGet('').catch(function(){});},350);
 $('sndAct').onclick=function(){if(SND.on)sndOff();else sndOn();};
@@ -1156,19 +1158,28 @@ var TQ=[null,null,null],TQB=[0,0,0],tqTm=[0,0,0],tqDrag=false;
 function tqSend(i){clearTimeout(tqTm[i]);tqTm[i]=setTimeout(function(){var q=TQ[i].map(function(st){return st[0]+','+st[1]+','+st[2];}).join(';');if(i==2){prCmd('q='+encodeURIComponent(q||'0,0,0')+'&qb='+TQB[2],function(){tqTm[2]=0;});setTimeout(function(){tqTm[2]=0;},1500);return;}tcGet('q'+i+'='+encodeURIComponent(q)+'&bk'+i+'='+TQB[i]).then(function(){tqTm[i]=0;});},250);}
 function tqDraw(i){var box=$('tcQ'+i),L=TQ[i];if(!box||!L)return;
  var h='<div class="swr"><span>Parpadear al empezar</span><button class="sw'+(TQB[i]?' on':'')+'" data-bk="1"></button></div>';
- L.forEach(function(st,j){h+='<div class="tcSt" data-j="'+j+'"><div class="tcPad"><i style="left:'+tqPos(st[0])+';top:'+tqPos(st[1])+'"></i></div><div class="sld"><div class="sh"><span>Paso '+(j+1)+': '+tqWhere(st)+'</span><output>'+(st[2]/10).toFixed(1)+' s</output></div><input type="range" min="1" max="50" value="'+st[2]+'"><div class="ends"><span>0.1 s</span><span>5 s</span></div></div><button data-del="'+j+'">&#10005;</button></div>';});
- h+='<div class="row">'+(L.length<4?'<button data-add="1">&#65291; Agregar paso</button>':'')+(L.length?'<button data-try="1">&#9654; Probar</button>':'')+'</div><small class="hint">Arrastra el punto rojo de cada paso a donde quieras que miren. Al final regresan a donde estaban.</small>';
+ L.forEach(function(st,j){h+='<div class="tcSt" data-j="'+j+'"><div class="tcPad"><i style="left:'+tqPos(st[0])+';top:'+tqPos(st[1])+'"></i></div><div class="sld"><div class="sh"><span>Paso '+(j+1)+': '+tqWhere(st)+'</span><output>dura '+(st[2]/10).toFixed(1)+' s</output></div><input type="range" min="1" max="50" value="'+st[2]+'"><div class="ends"><span>dura 0.1 s</span><span>5 s</span></div></div><button data-del="'+j+'">&#10005;</button></div>';});
+ h+='<div class="row">'+(L.length<4?'<button data-add="1">&#65291; Agregar paso</button>':'')+(L.length?'<button data-try="1">&#9654; Probar</button>':'')+'</div><small class="hint">Cada paso tiene dos controles: el <b>cuadro</b> (arrastra el punto rojo a donde quieres que miren) y la <b>barra</b> (cu&aacute;nto dura ese paso). Los pasos se hacen uno tras otro, de arriba a abajo. Al final regresan a donde estaban.</small>';
  box.innerHTML=h;
  box.querySelector('[data-bk]').onclick=function(){TQB[i]=TQB[i]?0:1;tqDraw(i);tqSend(i);};
  var ad=box.querySelector('[data-add]');if(ad)ad.onclick=function(){L.push([0,0,5]);tqDraw(i);tqSend(i);};
  var tb=box.querySelector('[data-try]');if(tb)tb.onclick=function(){var f=function(){if(i==2)prCmd('try=1');else tcGet('sim='+(i+1));};if(tqTm[i]){setTimeout(f,450);}else f();};
  box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){L.splice(+b.dataset.del,1);if(!L.length&&i<2)L.push([0,0,5]);tqDraw(i);tqSend(i);};});
  box.querySelectorAll('.tcSt').forEach(function(row){var j=+row.dataset.j,pad=row.querySelector('.tcPad'),dot=pad.querySelector('i'),rg=row.querySelector('input'),lab=row.querySelector('.sh span'),out=row.querySelector('output');
-  rg.oninput=function(){L[j][2]=+rg.value;out.textContent=(L[j][2]/10).toFixed(1)+' s';};rg.onchange=function(){tqSend(i);};
+  rg.oninput=function(){L[j][2]=+rg.value;out.textContent='dura '+(L[j][2]/10).toFixed(1)+' s';};rg.onchange=function(){tqSend(i);};
   function mv(e){var r=pad.getBoundingClientRect();var x=Math.round(Math.max(-100,Math.min(100,((e.clientX-r.left)/r.width)*200-100))),y=Math.round(Math.max(-100,Math.min(100,((e.clientY-r.top)/r.height)*200-100)));if(Math.abs(x)<8)x=0;if(Math.abs(y)<8)y=0;L[j][0]=x;L[j][1]=y;dot.style.left=tqPos(x);dot.style.top=tqPos(y);lab.textContent='Paso '+(j+1)+': '+tqWhere(L[j]);}
   pad.addEventListener('pointerdown',function(e){e.preventDefault();tqDrag=true;try{pad.setPointerCapture(e.pointerId);}catch(x){}mv(e);});
   pad.addEventListener('pointermove',function(e){if(tqDrag){e.preventDefault();mv(e);}});
   ['pointerup','pointercancel'].forEach(function(ev){pad.addEventListener(ev,function(){if(tqDrag){tqDrag=false;tqSend(i);}});});});}
 function tqPos(v){return 'calc(11px + '+((v+100)/200).toFixed(3)+' * (100% - 22px))';}
 function tqWhere(st){var x=st[0],y=st[1],h=x<-25?'izquierda':(x>25?'derecha':''),v=y<-25?'arriba':(y>25?'abajo':'');return (v&&h)?(v+' '+h):(v||h||'centro');}
+
+var TLsel=[null,null];
+function tlDraw(i){var T=SND.TC,box=$('tcL'+i);if(!T||!box)return;box.style.display=T.a[i]==3?'block':'none';if(T.a[i]!=3)return;
+ var sel=(T.pl&&T.pl[i]&&T.pl[i].length)?T.pl[i]:(T.p[i]>=0?[T.p[i]]:[]),L=(PR&&PR.l)||[],key=JSON.stringify([sel,T.po[i],L.map(function(p){return p[0]+p[1];})]);if(box.dataset.k===key)return;box.dataset.k=key;
+ var h='<small class="hint">Marca uno o varios presets: cada toque pone el siguiente.</small><div class="grid2">'+(L.length?L.map(function(p){return '<button data-id="'+p[0]+'" class="'+(sel.indexOf(p[0])>=0?'on':'')+'">'+prEsc(p[1])+'</button>';}).join(''):'<small class="hint">A\u00fan no tienes presets (cr\u00e9alos en la pesta\u00f1a Presets).</small>')+'</div>'+
+  '<div class="row"><button data-o="0" class="'+(!T.po[i]?'on':'')+'">En orden</button><button data-o="1" class="'+(T.po[i]?'on':'')+'">Al azar</button></div>';
+ box.innerHTML=h;
+ box.querySelectorAll('[data-id]').forEach(function(b){b.onclick=function(){var id=+b.dataset.id,k=sel.indexOf(id);if(k>=0)sel.splice(k,1);else if(sel.length<8)sel.push(id);else{toast('M\u00e1ximo 8 presets',1500);return;}box.dataset.k='';tcGet('pl'+i+'='+(sel.join(',')||'x'));};});
+ box.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){box.dataset.k='';tcGet('po'+i+'='+b.dataset.o);};});}
 </script><div id="ldTo" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1c1c22;border:1px solid #555;color:#eee;padding:10px 16px;border-radius:12px;z-index:9;font-size:15px"></div></body></html>
