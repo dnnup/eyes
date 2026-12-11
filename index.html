@@ -134,7 +134,7 @@ details.off{opacity:.4;pointer-events:none}
 
 #secSnd select{width:100%;padding:9px;margin:4px 0;background:#111;color:#eee;border:1px solid #444;border-radius:8px;font-size:15px}
 #tcBar{height:14px;background:#222;border-radius:7px;overflow:hidden;margin:6px 0}#tcBar i{display:block;height:100%;width:0;background:#c33;transition:width .1s}
-#sndSt{display:block;margin:6px 0;font-size:14px}.sndR{display:flex;align-items:center;gap:6px;margin:6px 0;background:#1b1b1b;border-radius:10px;padding:6px 8px}.sndR b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:normal}.sndR button{flex:0 0 44px;padding:8px 0}.sndWs{flex:0 0 74px;padding:6px 2px;font-size:14px}
+#sndSt{display:block;margin:6px 0;font-size:14px}.sndR{display:flex;align-items:center;gap:6px;margin:6px 0;background:#1b1b1b;border-radius:10px;padding:6px 8px}.sndR b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:normal}.sndR button{flex:0 0 44px;padding:8px 0}#prQw{display:none!important}.sqC{background:#1b1b1b;border-radius:12px;padding:8px 10px;margin:6px 0}.sqC b{display:block;font-size:15px}.sqC small{color:#999}.sqC.run{outline:2px solid #3c8}#sqEd{background:#161a20;border:1px solid #345;border-radius:12px;padding:8px 10px;margin:8px 0}#sqNm{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin:4px 0;background:#222;color:#eee;border:1px solid #444;border-radius:8px}.sqS{background:#1e1e1e;border-radius:10px;padding:6px 8px;margin:6px 0}.sqS .sqH{display:flex;align-items:center;gap:6px}.sqS .sqH b{flex:0 0 auto;font-size:14px}.sqS select{flex:1;min-width:0;font-size:15px;padding:6px}.sqS .sqH button{flex:0 0 40px;padding:6px 0}.sqS output{font-size:13px;color:#bbb}#sqF button.on{background:#2a5;color:#fff}.sndWs{flex:0 0 74px;padding:6px 2px;font-size:14px}
 
 .tcQ{background:#161616;border:1px solid #333;border-radius:12px;padding:8px;margin:6px 0}.tcSt{display:flex;gap:8px;align-items:center;margin:6px 0;background:#1d1d1d;border-radius:10px;padding:6px}
 .tcPad{position:relative;flex:0 0 96px;height:96px;border:1px solid #555;border-radius:10px;background:radial-gradient(circle,#2a2a2a 0,#151515 70%);touch-action:none}.tcPad:before,.tcPad:after{content:"";position:absolute;background:#333}.tcPad:before{left:50%;top:0;bottom:0;width:1px}.tcPad:after{top:50%;left:0;right:0;height:1px}
@@ -143,7 +143,7 @@ details.off{opacity:.4;pointer-events:none}
 
 .tcL{display:none;background:#161616;border:1px solid #333;border-radius:12px;padding:8px;margin:6px 0}.tcL .grid2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tcL .grid2 button{flex:0 0 auto;padding:8px 10px;font-size:14px}
 </style></head><body>
-<h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B174</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
+<h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B175</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
 <div class="eyec" id="el"><div class="ring"><img id="gl" alt=""><img id="ql" class="ov" alt=""></div><div class="tx"><b>Izquierdo</b><span id="nl">&nbsp;</span><small id="tl">&nbsp;</small></div></div>
 <div class="eyec" id="er"><div class="ring"><img id="gr" alt=""><img id="qr" class="ov" alt=""></div><div class="tx"><b>Derecho</b><span id="nr">&nbsp;</span><small id="tr">&nbsp;</small></div></div></div>
@@ -311,6 +311,14 @@ details.off{opacity:.4;pointer-events:none}
 <div id="prQw" style="display:none"><div class="lab">Pasos de mirada de este preset</div><small class="hint">Opcional: cuando este preset se ponga (Aplicar, Ver, mirada autom&aacute;tica o al tocar la cabeza), los ojos hacen estos pasos y luego se quedan en la mirada del preset. D&eacute;jalo sin pasos si no quieres movimiento.</small><div class="tcQ" id="tcQ2"></div></div>
 <small class="hint" id="prInfo"></small>
 <div id="prL"></div>
+<div class="lab">Secuencias de presets</div>
+<small class="hint">Una secuencia pone tus presets uno tras otro, cada uno el tiempo que quieras. Ejemplo: paso 1 &laquo;Bizcos (persianas)&raquo; 1.5 s, paso 2 &laquo;Centrados (emote)&raquo; 2 s. Primero crea los presets (arriba) y luego j&uacute;ntalos aqu&iacute;. Tambi&eacute;n se pueden poner al tocar la cabeza (pesta&ntilde;a Sonido).</small>
+<div id="sqL"></div>
+<div class="row"><button id="sqNew">&#65291; Nueva secuencia</button></div>
+<div id="sqEd" style="display:none"><b id="sqTt" style="display:block;margin-bottom:4px">Secuencia</b><input id="sqNm" maxlength="23" placeholder="Nombre (por ejemplo: Sorpresa)">
+<div id="sqSt"></div><div class="row"><button id="sqAdd">&#65291; Agregar paso</button></div>
+<div class="lab">Al terminar</div><div class="row" id="sqF"><button data-f="0">Volver a como estaba</button><button data-f="1">Quedarse en el &uacute;ltimo</button><button data-f="2">Repetir</button></div>
+<div class="row"><button id="sqTry">&#9654; Probar</button><button id="sqSv">Guardar</button><button id="sqCx">Cancelar</button></div></div>
 <small class="hint">Un preset guarda todo lo que se ve: modo de cada ojo, dise&ntilde;o, expresi&oacute;n, colores, efectos, p&aacute;rpados, persianas y mirada. &laquo;Ver&raquo; lo muestra 4 segundos y regresa. &laquo;Izq.&raquo; / &laquo;Der.&raquo; lo ponen solo en ese ojo. &laquo;Auto&raquo; lo mete en la mirada autom&aacute;tica (hasta 16). Se acomodan solos por modo.</small></div>
 <div id="scDlg"><b style="display:block;font-size:16px;margin-bottom:6px">Atajos (hasta 5)</b><div id="scSel"></div><small class="hint">Se guardan en este tel&eacute;fono o tablet. Los presets aparecen al final de la lista.</small><div class="row" style="margin-top:8px"><button id="scOk">Listo</button></div></div>
 <div id="cpk"><div id="cpkB"><div id="cpkSV"><i></i></div>
@@ -337,9 +345,9 @@ details.off{opacity:.4;pointer-events:none}
 <small class="hint">Con la pantalla apagada los sonidos siguen funcionando mientras est&eacute;n activos (la p&aacute;gina reproduce un audio casi mudo para que el sistema no la duerma). Si tu tablet la duerme igual, usa &laquo;Mantener la pantalla encendida&raquo; con el brillo al m&iacute;nimo.</small>
 <div class="lab">Al tocar la cabeza</div>
 <div class="sld"><div class="sh"><span>Toque corto: sonido</span></div><select id="sndT"></select></div>
-<div class="sld"><div class="sh"><span>Toque corto: los ojos</span></div><select id="tcA0"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option></select><select id="tcP0" style="display:none"></select><div class="tcL" id="tcL0"></div><div class="tcQ" id="tcQ0" style="display:none"></div></div>
+<div class="sld"><div class="sh"><span>Toque corto: los ojos</span></div><select id="tcA0"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option><option value="5">Hacen una secuencia</option></select><select id="tcP0" style="display:none"></select><select id="tcS0" style="display:none;margin-top:6px"></select><div class="tcL" id="tcL0"></div><div class="tcQ" id="tcQ0" style="display:none"></div></div>
 <div class="sld"><div class="sh"><span>Toque largo (mantener ~1 s): sonido</span></div><select id="sndL"></select></div>
-<div class="sld"><div class="sh"><span>Toque largo: los ojos</span></div><select id="tcA1"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option></select><select id="tcP1" style="display:none"></select><div class="tcL" id="tcL1"></div><div class="tcQ" id="tcQ1" style="display:none"></div></div>
+<div class="sld"><div class="sh"><span>Toque largo: los ojos</span></div><select id="tcA1"><option value="0">Nada</option><option value="1">Parpadean</option><option value="2">Se cierran 1 segundo</option><option value="3">Muestran un preset</option><option value="4">Mirada personalizada</option><option value="5">Hacen una secuencia</option></select><select id="tcP1" style="display:none"></select><select id="tcS1" style="display:none;margin-top:6px"></select><div class="tcL" id="tcL1"></div><div class="tcQ" id="tcQ1" style="display:none"></div></div>
 <div class="row"><button id="tcS1">Simular toque corto</button><button id="tcS2">Simular toque largo</button></div>
 <small class="hint">La reacci&oacute;n de los ojos la hace el ESP32: funciona aunque no haya tablet. El sonido necesita la p&aacute;gina abierta con los sonidos activos.</small>
 <div class="lab">Mis sonidos</div><small class="hint">El n&uacute;mero de cada sonido es qu&eacute; tan seguido sale cuando el toque est&aacute; en &laquo;Al azar&raquo;: 10 = muy seguido, 1 = casi nunca, Nunca = no sale (con todos en 5, todos salen igual).</small><div id="sndList"></div>
@@ -357,7 +365,7 @@ details.off{opacity:.4;pointer-events:none}
 <div class="sld" id="pFp"><div class="sh"><span>L&iacute;mite de FPS</span><output id="vFp">60</output></div><input type="range" id="fpsS" min="10" max="60" step="5" value="60"><div class="ends"><span>menos calor</span><span>m&aacute;s fluido</span></div></div>
 <div class="acts"><button id="scB"><span>Apagar pantallas</span></button><button id="wfB"><span>Apagar WiFi</span></button></div>
 <small class="hint">«Apagar pantallas» deja de dibujar (menos calor); se vuelven a prender aquí o manteniendo presionado el botón de la placa. El WiFi se apaga solo 5 min después de cerrar esta página.</small>
-<small class="hint">Versión B174 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
+<small class="hint">Versión B175 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
 </details>
 <details><summary>Copiar o cambiar de ojo</summary><div class="lab">Qué copiar</div><div class="row" id="cpW"><button data-w="1">Iris (diseño)</button><button data-w="2" id="cpWL">Contorno</button><button data-w="3">Todo</button></div><small class="hint">Iris: el diseño (Sharingan, Rinnegan...), su tamaño y posición. Contorno / Expresión / Persianas: la forma del ojo del modo que estés usando. Todo: las dos cosas.</small><div class="row cp" style="margin:8px 0 12px"><button id="c1">IZQ &rarr; DER</button><button id="c2">DER &rarr; IZQ</button><button id="c3">&#8644; Cambiar</button></div></details>
 <details><summary>Ajustes avanzados</summary>
@@ -868,7 +876,7 @@ var sclTm=0;$('sclC').oninput=function(){var c=parseInt(this.value.slice(1),16);
 $('bkB').onclick=function(){req('/lid?eye='+eye+'&bk=1');};$('bkA').onclick=function(){if(!S||!S.ld||!S.bl)return;var v=(S.ld.ab||S.bl.a)?0:1;S.ld.ab=v;S.bl.a=v;ldT0=Date.now();ldPaint();req('/lid?ab='+v+'&qa='+v);};
 $('ldC').onclick=function(){lkSet(0,0);sel().forEach(function(o){o.lx=0;o.ly=0;});req('/lid?eye='+eye+'&x=0&y=0');};
 function poll(){if(busy||sending||pend||document.hidden)return;busy=true;
- get('/s').then(function(r){return r.text();}).then(function(t){var j=JSON.parse(t),k=t.replace(/"(up|fh|mh|lm|tp|fps|tt)":-?[0-9]+,?/g,''),same=!!(S&&k===poll.k&&Date.now()>(poll.f||0));poll.k=k;S=j;if(!poll.fwOk){poll.fwOk=1;if((j.fw||0)<173)setTimeout(function(){alert('La placa tiene un firmware viejo'+(j.fw?' (B'+j.fw+')':'')+'. La p\u00e1gina es B174: sube otra vez el firmware al ESP32 (cerrando y abriendo el Arduino IDE antes) o los emotes nuevos no funcionan.');},500);}if(S.l.p==7&&S.l.ns)S.l.p=S.l.ns==4?14:(S.l.ns==3?13:(S.l.ns==2?12:11));if(S.r.p==7&&S.r.ns)S.r.p=S.r.ns==4?14:(S.r.ns==3?13:(S.r.ns==2?12:11));if(same){link(true);if(S.tp!==undefined)$('hs').textContent=Math.round(S.tp/10)+' \u00b0C \u00b7 '+(S.fps>=10?Math.round(S.fps/10)+' FPS':'quieto')+(S.tt?' \u00b7 enfriando':'');}else{link(true);paint();}}).catch(function(){link(false);}).then(function(){busy=false;});}
+ get('/s').then(function(r){return r.text();}).then(function(t){var j=JSON.parse(t),k=t.replace(/"(up|fh|mh|lm|tp|fps|tt)":-?[0-9]+,?/g,''),same=!!(S&&k===poll.k&&Date.now()>(poll.f||0));poll.k=k;S=j;if(!poll.fwOk){poll.fwOk=1;if((j.fw||0)<175)setTimeout(function(){alert('La placa tiene un firmware viejo'+(j.fw?' (B'+j.fw+')':'')+'. La p\u00e1gina es B175: sube otra vez el firmware al ESP32 (cerrando y abriendo el Arduino IDE antes) o los emotes nuevos no funcionan.');},500);}if(S.l.p==7&&S.l.ns)S.l.p=S.l.ns==4?14:(S.l.ns==3?13:(S.l.ns==2?12:11));if(S.r.p==7&&S.r.ns)S.r.p=S.r.ns==4?14:(S.r.ns==3?13:(S.r.ns==2?12:11));if(same){link(true);if(S.tp!==undefined)$('hs').textContent=Math.round(S.tp/10)+' \u00b0C \u00b7 '+(S.fps>=10?Math.round(S.fps/10)+' FPS':'quieto')+(S.tt?' \u00b7 enfriando':'');}else{link(true);paint();}}).catch(function(){link(false);}).then(function(){busy=false;});}
 function tryGet(u,n){return get(u).catch(function(e){if(n<=1)throw e;return new Promise(function(r){setTimeout(r,200);}).then(function(){return tryGet(u,n-1);});});}
 var fastUntil=0;
 function req(u){fastUntil=Date.now()+4000;poll.f=Date.now()+4000;chain=chain.then(function(){return tryGet(u,4);}).catch(function(){}).then(poll);return chain;}
@@ -996,6 +1004,35 @@ $('prBs').onclick=function(){if(!PR)return;var q='sv=1';if(PR.ed==-2){var n=prom
  prCmd(q,function(){toast('Preset guardado',1600);});};
 $('prBc').onclick=function(){if(!PR)return;if(!confirm(PR.ed==-2?'\u00bfCancelar el preset nuevo? Los ojos vuelven a como estaban.':'\u00bfCancelar los cambios? Los ojos vuelven a como estaban antes de editar.'))return;prCmd('cx=1',null,true);};
 prLoad();setInterval(function(){if(!document.hidden&&(!PR||PR.ed!=-1))prLoad();},6000);
+var SQ={d:null,ed:-1,st:[],f:0,tm:0};
+function sqGet(q){return get('/sq'+(q?'?'+q:'')).then(function(r){return r.json();}).then(function(j){SQ.d=j;sqDraw();if(window.tcPaint)tcPaint();if(j.r>=0&&!SQ.tm)SQ.tm=setTimeout(function(){SQ.tm=0;sqGet('').catch(function(){});},700);return j;});}
+function sqPN(id){var n='(preset borrado)';(PR&&PR.l||[]).forEach(function(x){if(x[0]==id)n=x[1];});return n;}
+function sqDraw(){var D=SQ.d;if(!D)return;var h='';D.s.forEach(function(q,i){if(!q.u)return;var t=0;q.p.forEach(function(x){t+=x[1];});var run=D.r==i;
+ h+='<div class="sqC'+(run?' run':'')+'"><b>'+prEsc(q.nm)+'</b><small>'+q.p.length+' paso'+(q.p.length==1?'':'s')+' &middot; '+(t/10).toFixed(1)+' s &middot; '+['vuelve a como estaba','se queda en el último','se repite'][q.f]+(q.p.length?': '+q.p.map(function(x){return prEsc(sqPN(x[0]));}).join(' → '):'')+'</small><div class="row">'+(run?'<button data-sx="1">&#9632; Parar</button>':'<button data-sp="'+i+'">&#9654; Reproducir</button>')+'<button data-se="'+i+'">Editar</button><button data-sd="'+i+'">Borrar</button></div></div>';});
+ $('sqL').innerHTML=h||'<small class="hint">Todavía no hay secuencias.</small>';
+ $('sqL').querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){if(PR&&PR.ed!=-1){toast('Primero guarda o cancela el preset',2000);return;}sqGet('play='+b.dataset.sp).catch(function(){});};});
+ $('sqL').querySelectorAll('[data-sx]').forEach(function(b){b.onclick=function(){sqGet('stop=1').catch(function(){});};});
+ $('sqL').querySelectorAll('[data-se]').forEach(function(b){b.onclick=function(){var i=+b.dataset.se,q=SQ.d.s[i];sqOpen(i,q.nm,q.p.map(function(x){return x.slice();}),q.f);};});
+ $('sqL').querySelectorAll('[data-sd]').forEach(function(b){b.onclick=function(){var i=+b.dataset.sd;if(!confirm('¿Borrar la secuencia «'+SQ.d.s[i].nm+'»?'))return;if(SQ.ed==i)sqClose();sqGet('del='+i).catch(function(){});};});}
+function sqOpen(i,nm,st,f){SQ.ed=i;SQ.st=st;SQ.f=f;$('sqNm').value=nm;$('sqTt').textContent=nm?'Editando «'+nm+'»':'Secuencia nueva';$('sqEd').style.display='block';sqEdDraw();$('sqEd').scrollIntoView({block:'nearest'});}
+function sqClose(){SQ.ed=-1;$('sqEd').style.display='none';}
+function sqEdDraw(){var L=PR&&PR.l||[];var h='';SQ.st.forEach(function(x,i){var o=L.map(function(p){return '<option value="'+p[0]+'"'+(p[0]==x[0]?' selected':'')+'>'+prEsc(p[1])+'</option>';}).join('');if(!L.some(function(p){return p[0]==x[0];}))o='<option value="'+x[0]+'" selected>(preset borrado)</option>'+o;
+ h+='<div class="sqS"><div class="sqH"><b>Paso '+(i+1)+'</b><select data-i="'+i+'">'+o+'</select><button data-u="'+i+'" title="Subir">&#8593;</button><button data-x="'+i+'" title="Quitar">&#10005;</button></div><input type="range" min="1" max="100" value="'+Math.min(100,x[1])+'" data-t="'+i+'"><output>dura '+(x[1]/10).toFixed(1)+' s</output></div>';});
+ $('sqSt').innerHTML=h||'<small class="hint">Toca &laquo;Agregar paso&raquo; y elige el preset de cada paso.</small>';
+ $('sqSt').querySelectorAll('[data-i]').forEach(function(e){e.onchange=function(){SQ.st[+e.dataset.i][0]=+e.value;};});
+ $('sqSt').querySelectorAll('[data-t]').forEach(function(e){e.oninput=function(){var i=+e.dataset.t;SQ.st[i][1]=+e.value;e.nextSibling.textContent='dura '+(e.value/10).toFixed(1)+' s';};});
+ $('sqSt').querySelectorAll('[data-u]').forEach(function(e){e.onclick=function(){var i=+e.dataset.u;if(i<1)return;var t=SQ.st[i];SQ.st[i]=SQ.st[i-1];SQ.st[i-1]=t;sqEdDraw();};});
+ $('sqSt').querySelectorAll('[data-x]').forEach(function(e){e.onclick=function(){SQ.st.splice(+e.dataset.x,1);sqEdDraw();};});
+ $('sqF').querySelectorAll('button').forEach(function(b){b.className=(+b.dataset.f==SQ.f)?'on':'';});
+ $('sqAdd').disabled=SQ.st.length>=12;}
+function sqQ(){return 'k='+SQ.ed+'&nm='+encodeURIComponent($('sqNm').value.trim()||('Secuencia '+(SQ.ed+1)))+'&f='+SQ.f+'&p='+SQ.st.map(function(x){return x[0]+'.'+x[1];}).join(',');}
+$('sqNew').onclick=function(){if(!SQ.d){sqGet('').catch(function(){});toast('Cargando…',1200);return;}var i=-1;SQ.d.s.forEach(function(q,k){if(i<0&&!q.u)i=k;});if(i<0){toast('Ya tienes 8 secuencias: borra una para hacer otra',2500);return;}if(!(PR&&PR.l&&PR.l.length)){toast('Primero crea algunos presets',2500);return;}sqOpen(i,'',[[PR.l[0][0],15]],0);};
+$('sqAdd').onclick=function(){var L=PR&&PR.l||[];if(!L.length){toast('Primero crea algunos presets',2000);return;}var last=SQ.st.length?SQ.st[SQ.st.length-1]:null;SQ.st.push([last?last[0]:L[0][0],last?last[1]:15]);sqEdDraw();};
+$('sqF').querySelectorAll('button').forEach(function(b){b.onclick=function(){SQ.f=+b.dataset.f;sqEdDraw();};});
+$('sqSv').onclick=function(){if(SQ.ed<0)return;if(!SQ.st.length){toast('Agrega al menos un paso',2000);return;}sqGet(sqQ()).then(function(){sqClose();toast('Secuencia guardada',1500);}).catch(function(){toast('No se pudo guardar',2000);});};
+$('sqTry').onclick=function(){if(SQ.ed<0||!SQ.st.length)return;if(PR&&PR.ed!=-1){toast('Primero guarda o cancela el preset',2000);return;}var i=SQ.ed;sqGet(sqQ()).then(function(){return sqGet('play='+i);}).catch(function(){});};
+$('sqCx').onclick=function(){sqClose();};
+sqGet('').catch(function(){});
 
 (function(){
  var bar=document.createElement('div');bar.id='scBar';$('mbar').appendChild(bar);
@@ -1141,7 +1178,7 @@ function sndPlay(id,test){if(!SND.ctx||SND.ctx.state=='closed'){if(test){sndOn()
 function tcFire(type){var k=type==2?'l':'t',v=SND.cfg[k];if(SND.busy)return;if(SND.on&&v!=='')sndPlay(isNaN(v)?v:+v);toast(type==2?'Toque largo':'Toque',900);}
 function tcSeen(n,k){if(SND.lastN<0){SND.lastN=n;return;}if(n>SND.lastN){SND.lastN=n;tcFire(k);}}
 window.addEventListener('espev',function(e){var p=String(e.detail||'').split(' ');if(p[0]=='T')tcSeen(+p[2],+p[1]);});
-function tcPaint(){var T=SND.TC;if(!T)return;$('tcOn').className='sw'+(T.on?' on':'');$('tcBox').style.display=T.on?'':'none';
+function tcPaint(){var T=SND.TC;if(!T)return;['0','1'].forEach(function(i){var s=$('tcS'+i),on=T.a[+i]==5;s.style.display=on?'':'none';if(!on)return;var o='<option value="-1">(elige una secuencia)</option>'+((typeof SQ!='undefined'&&SQ.d)?SQ.d.s.map(function(q,k){return q.u?'<option value="'+k+'">'+prEsc(q.nm)+'</option>':'';}).join(''):'');if(s.dataset.o!==o){s.innerHTML=o;s.dataset.o=o;}if(document.activeElement!==s)s.value=String(T.sq?T.sq[+i]:-1);});$('tcOn').className='sw'+(T.on?' on':'');$('tcBox').style.display=T.on?'':'none';
  if(document.activeElement!==$('tcSe'))$('tcSe').value=T.se;$('tcSv').textContent=T.se+' %';
  var thr=T.b*(1+T.se/100),pc=T.b>0?Math.max(0,Math.min(100,(T.v-T.b)/Math.max(1,thr-T.b)*100)):0;$('tcBar').querySelector('i').style.width=pc+'%';
  $('tcInfo').textContent=T.on?('Lectura '+T.v+' \u00b7 sin tocar '+T.b+' \u00b7 toque desde '+Math.round(thr)+(T.t?' \u00b7 TOCANDO':'')):'';
@@ -1163,7 +1200,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&SND
 $('tcOn').onclick=function(){if(SND.TC)tcGet('on='+(SND.TC.on?0:1));};
 $('tcSe').oninput=function(){$('tcSv').textContent=this.value+' %';};$('tcSe').onchange=function(){tcGet('se='+this.value);};
 $('tcCal').onclick=function(){tcGet('cal=1').then(function(){toast('Recalibrado',1200);});};
-['0','1'].forEach(function(i){$('tcA'+i).onchange=function(){tcGet('a'+i+'='+this.value);};$('tcP'+i).onchange=function(){tcGet('p'+i+'='+this.value);};});
+['0','1'].forEach(function(i){$('tcS'+i).onchange=function(){tcGet('s'+i+'='+this.value);};$('tcA'+i).onchange=function(){tcGet('a'+i+'='+this.value);};$('tcP'+i).onchange=function(){tcGet('p'+i+'='+this.value);};});
 $('tcS1').onclick=function(){tcGet('sim=1');};$('tcS2').onclick=function(){tcGet('sim=2');};
 sndLoad().then(function(){var f='';try{f=localStorage.getItem('etPack')||'';}catch(e){}if(!f&&!sndHasET()&&!/^192\.168\./.test(location.hostname))sndPackET(true);});tcGet('').catch(function(){});
 
