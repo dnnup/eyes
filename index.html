@@ -143,7 +143,7 @@ details.off{opacity:.4;pointer-events:none}
 
 .tcL{display:none;background:#161616;border:1px solid #333;border-radius:12px;padding:8px;margin:6px 0}.tcL .grid2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tcL .grid2 button{flex:0 0 auto;padding:8px 10px;font-size:14px}
 </style></head><body>
-<h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B170</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
+<h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B171</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
 <div class="eyec" id="el"><div class="ring"><img id="gl" alt=""><img id="ql" class="ov" alt=""></div><div class="tx"><b>Izquierdo</b><span id="nl">&nbsp;</span><small id="tl">&nbsp;</small></div></div>
 <div class="eyec" id="er"><div class="ring"><img id="gr" alt=""><img id="qr" class="ov" alt=""></div><div class="tx"><b>Derecho</b><span id="nr">&nbsp;</span><small id="tr">&nbsp;</small></div></div></div>
@@ -343,7 +343,7 @@ details.off{opacity:.4;pointer-events:none}
 <div class="row"><button id="tcS1">Simular toque corto</button><button id="tcS2">Simular toque largo</button></div>
 <small class="hint">La reacci&oacute;n de los ojos la hace el ESP32: funciona aunque no haya tablet. El sonido necesita la p&aacute;gina abierta con los sonidos activos.</small>
 <div class="lab">Mis sonidos</div><div id="sndList"></div>
-<div class="row"><button id="sndAdd">&#65291; Agregar sonidos (mp3, wav...)</button></div><input type="file" id="sndF" accept="audio/*" multiple style="display:none">
+<div class="row"><button id="sndEt">&#128125; Agregar sonidos E.T. (15)</button></div><div class="row"><button id="sndAdd">&#65291; Agregar sonidos (mp3, wav...)</button></div><input type="file" id="sndF" accept="audio/*" multiple style="display:none">
 <div class="lab">Sensor t&aacute;ctil (GP9)</div>
 <div class="swr"><span>Sensor encendido</span><button id="tcOn" class="sw"></button></div>
 <div id="tcBox"><div id="tcBar"><i></i></div><small class="hint" id="tcInfo"></small>
@@ -357,7 +357,7 @@ details.off{opacity:.4;pointer-events:none}
 <div class="sld" id="pFp"><div class="sh"><span>L&iacute;mite de FPS</span><output id="vFp">60</output></div><input type="range" id="fpsS" min="10" max="60" step="5" value="60"><div class="ends"><span>menos calor</span><span>m&aacute;s fluido</span></div></div>
 <div class="acts"><button id="scB"><span>Apagar pantallas</span></button><button id="wfB"><span>Apagar WiFi</span></button></div>
 <small class="hint">«Apagar pantallas» deja de dibujar (menos calor); se vuelven a prender aquí o manteniendo presionado el botón de la placa. El WiFi se apaga solo 5 min después de cerrar esta página.</small>
-<small class="hint">Versión B170 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
+<small class="hint">Versión B171 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
 </details>
 <details><summary>Copiar o cambiar de ojo</summary><div class="lab">Qué copiar</div><div class="row" id="cpW"><button data-w="1">Iris (diseño)</button><button data-w="2" id="cpWL">Contorno</button><button data-w="3">Todo</button></div><small class="hint">Iris: el diseño (Sharingan, Rinnegan...), su tamaño y posición. Contorno / Expresión / Persianas: la forma del ojo del modo que estés usando. Todo: las dos cosas.</small><div class="row cp" style="margin:8px 0 12px"><button id="c1">IZQ &rarr; DER</button><button id="c2">DER &rarr; IZQ</button><button id="c3">&#8644; Cambiar</button></div></details>
 <details><summary>Ajustes avanzados</summary>
@@ -802,7 +802,7 @@ $('ldS').oninput=function(){var v=+this.value;ldSet('sep',v);$('vS').textContent
 $('fpsS').oninput=function(){var v=+this.value;ldSet('fpl',v);$('vFp').textContent=v;};
 $('briS').oninput=function(){var v=+this.value;ldSet('bri',v);$('vBr').textContent=v+' %';};
 $('ldSV').oninput=function(){var v=+this.value;ldSet('sev',v);$('vSV').textContent=v+' px';};$('sevRz').onclick=function(){ldSet('sev',0);ldFill();};
-var toTm=0;function toast(t,ms){var e=$('ldTo');e.textContent=t;e.style.display='block';clearTimeout(toTm);toTm=setTimeout(function(){e.style.display='none';},ms||1600);}
+var toTm=0;function toast(t,ms){var e=$('ldTo');if(!e)return;e.textContent=t;e.style.display='block';clearTimeout(toTm);toTm=setTimeout(function(){e.style.display='none';},ms||1600);}
 q('phG').forEach(function(b){b.onclick=function(){if(!S||!S.ld)return;var v=+b.dataset.p;toast('Cargando ojo de foto… (libera la memoria del otro modo)',2200);if(!S.bl)S.bl={};[0,1].forEach(function(i){if(eye!=2&&eye!=i)return;S.bl['mm'+i]=0;S.bl['pp'+i]=1;S.ld['ks'+i]=0;});S.bl.pe=v;ldPaint();req('/lid?eye='+eye+'&pe='+v+'&md=3');};});q('hsR').forEach(function(b){b.onclick=function(){if(!S)return;if(!S.bl)S.bl={};S.bl.hs=+b.dataset.v;ldPaint();req('/lid?hs='+b.dataset.v);};});q('hpR').forEach(function(b){b.onclick=function(){if(!S)return;if(!S.bl)S.bl={};S.bl.hp=+b.dataset.v;S.bl.hd=1;ldPaint();req('/lid?hp='+b.dataset.v+'&hd=1');};});
 $('hdS').onclick=function(){if(!S)return;if(!S.bl)S.bl={};S.bl.hd=S.bl.hd?0:1;ldPaint();req('/lid?hd='+S.bl.hd);};$('hzS').oninput=function(){var v=+this.value;if(!S.bl)S.bl={};S.bl.hz=v;$('vhz').textContent=v+' %';ldSet('hz',v);};
 $('phC').onchange=function(){var c=parseInt(this.value.slice(1),16);if(S&&S.bl)S.bl.pk=c;req('/lid?pks='+c);};$('phO').onclick=function(){if(S&&S.bl)S.bl.pk=0;req('/lid?pks=0');};
@@ -1105,15 +1105,23 @@ try{var c0=JSON.parse(localStorage.getItem('sndCfg')||'null');if(c0)SND.cfg=Obje
 function sndSave(){try{localStorage.setItem('sndCfg',JSON.stringify(SND.cfg));}catch(e){}}
 function sndDb(){return new Promise(function(ok,no){if(SND.db){ok(SND.db);return;}if(!window.indexedDB){no('sin IndexedDB');return;}var r=indexedDB.open('sonidos',1);r.onupgradeneeded=function(){r.result.createObjectStore('snd',{keyPath:'id',autoIncrement:true});};r.onsuccess=function(){SND.db=r.result;ok(SND.db);};r.onerror=function(){no(r.error);};});}
 function sndTx(mode,fn){return sndDb().then(function(db){return new Promise(function(ok,no){var t=db.transaction('snd',mode),st=t.objectStore('snd'),res=fn(st);t.oncomplete=function(){ok(res&&res.result!==undefined?res.result:res);};t.onerror=function(){no(t.error);};});});}
-function sndLoad(){return sndTx('readonly',function(st){return st.getAll();}).then(function(all){SND.list=(all||[]).map(function(r){return {id:r.id,name:r.name,blob:r.blob};});sndPaint();}).catch(function(){sndPaint();});}
+function sndLoad(){return sndTx('readonly',function(st){return st.getAll();}).then(function(all){SND.list=(all||[]).map(function(r){return {id:r.id,name:r.name,blob:r.blob,g:r.g||''};});sndPaint();}).catch(function(){sndPaint();});}
+var SND_ET=['01_et_telefono_casa','02_ouch','03_merry_christmas','04_et_loves_christmas','05_santa_telefono_casa','06_happy_holidays','07_santa_bring_candy','08_et_loves_chocolate','09_one_for_you_two_for_et','10_hello_little_human','11_et_needs_wifi','12_chino_et_llamar_casa','13_chino_feliz_navidad','14_chino_et_le_gustan_dulces','15_chino_hola_terricola'];
+function sndHasET(){return SND.list.some(function(r){return r.g=='ET';});}
+function sndPackET(auto){if(sndHasET()){if(!auto)toast('Los sonidos E.T. ya est\u00e1n',1500);return Promise.resolve();}
+ return Promise.all(SND_ET.map(function(n){return fetch('sonidos%20ET/'+n+'.mp3').then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return {name:'E.T. '+n.replace(/^\d+_/,'').replace(/_/g,' '),blob:b,g:'ET'};});}))
+ .then(function(rs){return sndTx('readwrite',function(st){rs.forEach(function(x){st.add(x);});});})
+ .then(function(){try{localStorage.setItem('etPack','1');}catch(e){}if(SND.cfg.t===''||SND.cfg.t==='*'){SND.cfg.t='g:ET';sndSave();}return sndLoad();})
+ .then(function(){toast('Se agregaron los 15 sonidos E.T.',2000);})
+ .catch(function(){if(!auto)toast('No se encontraron los sonidos E.T. (abre la app desde la tablet / GitHub)',3000);});}
 function sndPaint(){var L=SND.list;
  $('sndList').innerHTML=L.length?L.map(function(r){return '<div class="sndR"><b>'+prEsc(r.name)+'</b><button data-p="'+r.id+'">&#9654;</button><button data-d="'+r.id+'">&#10005;</button></div>';}).join(''):'<small class="hint">A\u00fan no hay sonidos. Toca \u00ab\uff0b Agregar sonidos\u00bb y elige archivos de la tablet.</small>';
  $('sndList').querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){sndPlay(+b.dataset.p,true);};});
  $('sndList').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var id=+b.dataset.d,r=L.filter(function(x){return x.id==id;})[0];if(!confirm('\u00bfBorrar el sonido \u00ab'+(r?r.name:'')+'\u00bb?'))return;sndTx('readwrite',function(st){st.delete(id);}).then(function(){delete SND.buf[id];sndLoad();});};});
- ['sndT','sndL'].forEach(function(id){var k=id=='sndT'?'t':'l',cur=String(SND.cfg[k]);var o='<option value="">Ninguno</option><option value="*">Al azar (cualquiera)</option>'+L.map(function(r){return '<option value="'+r.id+'">'+prEsc(r.name)+'</option>';}).join('');$(id).innerHTML=o;$(id).value=cur;if($(id).value!==cur)$(id).value='';});
+ ['sndT','sndL'].forEach(function(id){var k=id=='sndT'?'t':'l',cur=String(SND.cfg[k]);var gs={};L.forEach(function(r){if(r.g)gs[r.g]=(gs[r.g]||0)+1;});var o='<option value="">Ninguno</option><option value="*">Al azar (cualquiera)</option>'+Object.keys(gs).map(function(g){return '<option value="g:'+g+'">Al azar: solo sonidos '+(g=='ET'?'E.T.':prEsc(g))+' ('+gs[g]+')</option>';}).join('')+L.map(function(r){return '<option value="'+r.id+'">'+prEsc(r.name)+'</option>';}).join('');$(id).innerHTML=o;$(id).value=cur;if($(id).value!==cur)$(id).value='';});
  $('sndV').value=SND.cfg.v;$('sndVv').textContent=SND.cfg.v+' %';
  $('sndAct').textContent=SND.on?'\u2705 Sonidos activos (tocar para apagar)':'\uD83D\uDD0A Activar sonidos';
- $('sndWl').className='sw'+(SND.wl?' on':'');}
+ $('sndWl').className='sw'+(SND.wl?' on':'');$('sndEt').style.display=sndHasET()?'none':'';}
 function sndKeepWav(){var sr=8000,n=sr*2,b=new ArrayBuffer(44+n*2),d=new DataView(b);function w(o,t){for(var i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i));}
  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
  for(var i=0;i<n;i++)d.setInt16(44+i*2,(i&1)?2:-2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));}
@@ -1125,9 +1133,9 @@ function sndOn(){if(SND.on)return;try{var AC=window.AudioContext||window.webkitA
 function sndOff(){SND.on=false;if(SND.keep)SND.keep.pause();sndPaint();}
 function sndBuf(r){if(SND.buf[r.id])return Promise.resolve(SND.buf[r.id]);return r.blob.arrayBuffer().then(function(ab){return new Promise(function(ok,no){SND.ctx.decodeAudioData(ab,ok,no);});}).then(function(bf){SND.buf[r.id]=bf;return bf;});}
 function sndPlay(id,test){if(!SND.ctx||SND.ctx.state=='closed'){if(test){sndOn();}if(!SND.ctx)return;}
- var L=SND.list;if(!L.length)return;var r=(id==='*')?L[Math.floor(Math.random()*L.length)]:L.filter(function(x){return x.id==id;})[0];if(!r)return;
+ var L=SND.list;if(!L.length)return;var r;if(id==='*'||/^g:/.test(id)){var P=id==='*'?L:L.filter(function(x){return 'g:'+x.g==id;});if(P.length>1)P=P.filter(function(x){return x.id!==SND.lastId;});r=P[Math.floor(Math.random()*P.length)];}else r=L.filter(function(x){return x.id==id;})[0];if(!r)return;SND.lastId=r.id;
  SND.ctx.resume();sndBuf(r).then(function(bf){var s=SND.ctx.createBufferSource();s.buffer=bf;s.connect(SND.gain);if(!test){SND.busy=true;s.onended=function(){SND.busy=false;};}s.start();}).catch(function(){toast('No se pudo reproducir \u00ab'+r.name+'\u00bb',2000);});}
-function tcFire(type){var k=type==2?'l':'t',v=SND.cfg[k];if(SND.busy)return;if(SND.on&&v!=='')sndPlay(v==='*'?'*':+v);toast(type==2?'Toque largo':'Toque',900);}
+function tcFire(type){var k=type==2?'l':'t',v=SND.cfg[k];if(SND.busy)return;if(SND.on&&v!=='')sndPlay(isNaN(v)?v:+v);toast(type==2?'Toque largo':'Toque',900);}
 function tcSeen(n,k){if(SND.lastN<0){SND.lastN=n;return;}if(n>SND.lastN){SND.lastN=n;tcFire(k);}}
 window.addEventListener('espev',function(e){var p=String(e.detail||'').split(' ');if(p[0]=='T')tcSeen(+p[2],+p[1]);});
 function tcPaint(){var T=SND.TC;if(!T)return;$('tcOn').className='sw'+(T.on?' on':'');$('tcBox').style.display=T.on?'':'none';
@@ -1139,8 +1147,9 @@ function tcGet(q){return get('/t'+(q?'?'+q:'')).then(function(r){return r.json()
 setInterval(function(){var vis=!document.hidden&&document.querySelector('#tabs .on')&&document.querySelector('#tabs .on').dataset.t=='snd';if(SND.on||vis)tcGet('').catch(function(){});},350);
 $('sndAct').onclick=function(){if(SND.on)sndOff();else sndOn();};
 $('sndV').oninput=function(){SND.cfg.v=+this.value;$('sndVv').textContent=SND.cfg.v+' %';if(SND.gain)SND.gain.gain.value=SND.cfg.v/100;sndSave();};
-$('sndT').onchange=function(){SND.cfg.t=this.value;sndSave();if(this.value&&SND.on)sndPlay(this.value==='*'?'*':+this.value);};
-$('sndL').onchange=function(){SND.cfg.l=this.value;sndSave();if(this.value&&SND.on)sndPlay(this.value==='*'?'*':+this.value);};
+$('sndT').onchange=function(){SND.cfg.t=this.value;sndSave();if(this.value&&SND.on)sndPlay(isNaN(this.value)?this.value:+this.value);};
+$('sndL').onchange=function(){SND.cfg.l=this.value;sndSave();if(this.value&&SND.on)sndPlay(isNaN(this.value)?this.value:+this.value);};
+$('sndEt').onclick=function(){sndPackET(false);};
 $('sndAdd').onclick=function(){$('sndF').click();};
 $('sndF').onchange=function(){var fs=[].slice.call(this.files||[]);this.value='';if(!fs.length)return;var big=fs.filter(function(f){return f.size>8e6;});if(big.length)toast('Algunos archivos pesan m\u00e1s de 8 MB y no se agregaron',2500);
  fs=fs.filter(function(f){return f.size<=8e6;});sndTx('readwrite',function(st){fs.forEach(function(f){st.add({name:f.name.replace(/\.[^.]+$/,''),blob:f});});}).then(function(){toast(fs.length+' sonido(s) agregado(s)',1500);sndLoad();}).catch(function(){toast('No se pudieron guardar',2000);});};
@@ -1152,7 +1161,7 @@ $('tcSe').oninput=function(){$('tcSv').textContent=this.value+' %';};$('tcSe').o
 $('tcCal').onclick=function(){tcGet('cal=1').then(function(){toast('Recalibrado',1200);});};
 ['0','1'].forEach(function(i){$('tcA'+i).onchange=function(){tcGet('a'+i+'='+this.value);};$('tcP'+i).onchange=function(){tcGet('p'+i+'='+this.value);};});
 $('tcS1').onclick=function(){tcGet('sim=1');};$('tcS2').onclick=function(){tcGet('sim=2');};
-sndLoad();tcGet('').catch(function(){});
+sndLoad().then(function(){var f='';try{f=localStorage.getItem('etPack')||'';}catch(e){}if(!f&&!sndHasET()&&!/^192\.168\./.test(location.hostname))sndPackET(true);});tcGet('').catch(function(){});
 
 var TQ=[null,null,null],TQB=[0,0,0],tqTm=[0,0,0],tqDrag=false;
 function tqSend(i){clearTimeout(tqTm[i]);tqTm[i]=setTimeout(function(){var q=TQ[i].map(function(st){return st[0]+','+st[1]+','+st[2];}).join(';');if(i==2){prCmd('q='+encodeURIComponent(q||'0,0,0')+'&qb='+TQB[2],function(){tqTm[2]=0;});setTimeout(function(){tqTm[2]=0;},1500);return;}tcGet('q'+i+'='+encodeURIComponent(q)+'&bk'+i+'='+TQB[i]).then(function(){tqTm[i]=0;});},250);}
