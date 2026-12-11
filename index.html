@@ -143,7 +143,7 @@ details.off{opacity:.4;pointer-events:none}
 
 .tcL{display:none;background:#161616;border:1px solid #333;border-radius:12px;padding:8px;margin:6px 0}.tcL .grid2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tcL .grid2 button{flex:0 0 auto;padding:8px 10px;font-size:14px}
 </style></head><body>
-<h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B171</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
+<h1>Sharingan <small style="font-size:11px;color:#777;font-weight:normal">B172</small> <i class="dot" id="cn"></i><small id="cm"></small><span id="hs"></span></h1>
 <div class="row">
 <div class="eyec" id="el"><div class="ring"><img id="gl" alt=""><img id="ql" class="ov" alt=""></div><div class="tx"><b>Izquierdo</b><span id="nl">&nbsp;</span><small id="tl">&nbsp;</small></div></div>
 <div class="eyec" id="er"><div class="ring"><img id="gr" alt=""><img id="qr" class="ov" alt=""></div><div class="tx"><b>Derecho</b><span id="nr">&nbsp;</span><small id="tr">&nbsp;</small></div></div></div>
@@ -331,7 +331,7 @@ details.off{opacity:.4;pointer-events:none}
 <div id="secSnd">
 <div class="lab">Sonidos (en este tel&eacute;fono o tablet)</div>
 <div class="row"><button id="sndAct">&#128266; Activar sonidos</button></div>
-<small id="sndSt" class="hint">Los sonidos suenan en el aparato donde tienes abierta esta p&aacute;gina. Toca &laquo;Activar sonidos&raquo; cada vez que abras la p&aacute;gina (el navegador lo pide).</small>
+<small id="sndSt" class="hint">Los sonidos suenan en el aparato donde tienes abierta esta p&aacute;gina. Se activan solos al tocar &laquo;Conectar USB&raquo; o cualquier parte de la p&aacute;gina. Si los apagas con el bot&oacute;n se quedan apagados hasta que los vuelvas a activar.</small>
 <div class="sld"><div class="sh"><span>Volumen</span><output id="sndVv"></output></div><input type="range" id="sndV" min="0" max="100"></div>
 <div class="swr"><span>Mantener la pantalla encendida</span><button id="sndWl" class="sw"></button></div>
 <small class="hint">Con la pantalla apagada los sonidos siguen funcionando mientras est&eacute;n activos (la p&aacute;gina reproduce un audio casi mudo para que el sistema no la duerma). Si tu tablet la duerme igual, usa &laquo;Mantener la pantalla encendida&raquo; con el brillo al m&iacute;nimo.</small>
@@ -357,7 +357,7 @@ details.off{opacity:.4;pointer-events:none}
 <div class="sld" id="pFp"><div class="sh"><span>L&iacute;mite de FPS</span><output id="vFp">60</output></div><input type="range" id="fpsS" min="10" max="60" step="5" value="60"><div class="ends"><span>menos calor</span><span>m&aacute;s fluido</span></div></div>
 <div class="acts"><button id="scB"><span>Apagar pantallas</span></button><button id="wfB"><span>Apagar WiFi</span></button></div>
 <small class="hint">«Apagar pantallas» deja de dibujar (menos calor); se vuelven a prender aquí o manteniendo presionado el botón de la placa. El WiFi se apaga solo 5 min después de cerrar esta página.</small>
-<small class="hint">Versión B171 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
+<small class="hint">Versión B172 · Botón de la placa: 1 clic = ojo completo, 2 = párpados, 3 = persianas, 4 = WiFi, mantener = apagar/prender pantallas.</small>
 </details>
 <details><summary>Copiar o cambiar de ojo</summary><div class="lab">Qué copiar</div><div class="row" id="cpW"><button data-w="1">Iris (diseño)</button><button data-w="2" id="cpWL">Contorno</button><button data-w="3">Todo</button></div><small class="hint">Iris: el diseño (Sharingan, Rinnegan...), su tamaño y posición. Contorno / Expresión / Persianas: la forma del ojo del modo que estés usando. Todo: las dos cosas.</small><div class="row cp" style="margin:8px 0 12px"><button id="c1">IZQ &rarr; DER</button><button id="c2">DER &rarr; IZQ</button><button id="c3">&#8644; Cambiar</button></div></details>
 <details><summary>Ajustes avanzados</summary>
@@ -1130,7 +1130,7 @@ function sndOn(){if(SND.on)return;try{var AC=window.AudioContext||window.webkitA
  try{if(navigator.mediaSession){navigator.mediaSession.metadata=new MediaMetadata({title:'Sharingan',artist:'Sonidos activos'});}}catch(e){}
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
  SND.on=true;sndPaint();toast('Sonidos activos',1400);}
-function sndOff(){SND.on=false;if(SND.keep)SND.keep.pause();sndPaint();}
+function sndOff(){SND.on=false;SND.cfg.off=1;sndSave();if(SND.keep)SND.keep.pause();sndPaint();}
 function sndBuf(r){if(SND.buf[r.id])return Promise.resolve(SND.buf[r.id]);return r.blob.arrayBuffer().then(function(ab){return new Promise(function(ok,no){SND.ctx.decodeAudioData(ab,ok,no);});}).then(function(bf){SND.buf[r.id]=bf;return bf;});}
 function sndPlay(id,test){if(!SND.ctx||SND.ctx.state=='closed'){if(test){sndOn();}if(!SND.ctx)return;}
  var L=SND.list;if(!L.length)return;var r;if(id==='*'||/^g:/.test(id)){var P=id==='*'?L:L.filter(function(x){return 'g:'+x.g==id;});if(P.length>1)P=P.filter(function(x){return x.id!==SND.lastId;});r=P[Math.floor(Math.random()*P.length)];}else r=L.filter(function(x){return x.id==id;})[0];if(!r)return;SND.lastId=r.id;
@@ -1145,7 +1145,8 @@ function tcPaint(){var T=SND.TC;if(!T)return;$('tcOn').className='sw'+(T.on?' on
  ['0','1'].forEach(function(i){var a=$('tcA'+i),p=$('tcP'+i);if(document.activeElement!==a)a.value=T.a[+i];var opts='<option value="-1">(elige un preset)</option>'+(PR&&PR.l||[]).map(function(x){return '<option value="'+x[0]+'">'+prEsc(x[1])+'</option>';}).join('');if(p.dataset.o!==opts){p.innerHTML=opts;p.dataset.o=opts;}if(document.activeElement!==p)p.value=T.p[+i];p.style.display='none';tlDraw(+i);var qb=$('tcQ'+i);qb.style.display=T.a[+i]==4?'':'none';if(T.q&&!tqDrag&&!tqTm[+i]&&(TQ[+i]===null||JSON.stringify(T.q[+i])!==JSON.stringify(TQ[+i])||TQB[+i]!==T.bk[+i])){TQ[+i]=(T.q[+i]&&T.q[+i].length?T.q[+i]:[[0,0,5]]).map(function(x){return x.slice();});TQB[+i]=T.bk[+i]|0;if(T.a[+i]==4)tqDraw(+i);}else if(T.a[+i]==4&&qb.innerHTML==='')tqDraw(+i);});}
 function tcGet(q){return get('/t'+(q?'?'+q:'')).then(function(r){return r.json();}).then(function(j){SND.TC=j;tcSeen(j.n,j.k);tcPaint();return j;});}
 setInterval(function(){var vis=!document.hidden&&document.querySelector('#tabs .on')&&document.querySelector('#tabs .on').dataset.t=='snd';if(SND.on||vis)tcGet('').catch(function(){});},350);
-$('sndAct').onclick=function(){if(SND.on)sndOff();else sndOn();};
+$('sndAct').onclick=function(){if(SND.on)sndOff();else{SND.cfg.off=0;sndSave();sndOn();}};
+(function(){function au(){if(!SND.on&&!SND.cfg.off)sndOn();}['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,au,true);});})();
 $('sndV').oninput=function(){SND.cfg.v=+this.value;$('sndVv').textContent=SND.cfg.v+' %';if(SND.gain)SND.gain.gain.value=SND.cfg.v/100;sndSave();};
 $('sndT').onchange=function(){SND.cfg.t=this.value;sndSave();if(this.value&&SND.on)sndPlay(isNaN(this.value)?this.value:+this.value);};
 $('sndL').onchange=function(){SND.cfg.l=this.value;sndSave();if(this.value&&SND.on)sndPlay(isNaN(this.value)?this.value:+this.value);};
